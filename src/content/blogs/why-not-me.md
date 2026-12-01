@@ -5,7 +5,7 @@ desc: "Learn what is senior fall risk and how families can address it. Explore p
 category: "Blog"
 img: ../../assets/Blog/BlogImage30.jpg
 slug: "senior-fall-risk-denial-why-not-me-mentality"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-06-03
 ---

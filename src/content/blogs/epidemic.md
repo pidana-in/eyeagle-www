@@ -5,7 +5,7 @@ desc: "Why falls in the elderly are a silent epidemic, how they impact families,
 category: "Blog"
 img: ../../assets/Blog/BlogImage2.jpg
 slug: "why-falls-are-the-biggest-threat-to-seniors"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-06-25
 ---

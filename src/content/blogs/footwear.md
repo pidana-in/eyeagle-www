@@ -5,7 +5,7 @@ desc: "Winter increases fall risks inside homes. Learn how winter footwear safet
 category: "Blog"
 img: ../../assets/Blog/BlogImage22.jpg
 slug: "winter-footwear-safety-at-home"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-01-23
 ---

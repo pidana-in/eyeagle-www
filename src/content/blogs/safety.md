@@ -5,7 +5,7 @@ desc: "Worried about elderly safety at home? Know how to keep your aging parents
 category: "Blog"
 img: ../../assets/Blog/BlogImage3.jpg
 slug: "how-to-ensure-safety-for-parents-living-alone"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-06-30
 ---

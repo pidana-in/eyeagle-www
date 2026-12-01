@@ -5,7 +5,7 @@ desc: "Read on to know about caring for elderly parents while living abroad and 
 category: "Blog"
 img: ../../assets/Blog/BlogImage39.png
 slug: "caring-for-elderly-parents-while-working-abroad"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-08-27
 ---

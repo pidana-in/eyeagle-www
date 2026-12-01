@@ -5,7 +5,7 @@ desc: "Practical ways to make home safer for ageing parents and help family resp
 category: "Blog"
 img: ../../assets/Blog/BlogImage40.png
 slug: "track-food-delivery-but-not-parents-safety"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-09-09
 ---

@@ -5,7 +5,7 @@ desc: "Discover how simple bathroom safety features improved comfort, reduced fa
 category: "Blog"
 img: ../../assets/Blog/BlogImage31.jpg
 slug: "bathroom-safety-features-at-home"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-06-03
 ---
