@@ -5,7 +5,7 @@ desc: "Protect elderly loved ones this monsoon with practical bathroom safety ti
 category: "Blog"
 img: ../../assets/Blog/BlogImage34.jpg
 slug: "monsoon-bathroom-safety-tips-for-seniors"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-07-02
 ---

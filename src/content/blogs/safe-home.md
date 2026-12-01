@@ -5,7 +5,7 @@ desc: "Learn how to turn your home into a safe home in 2026 with practical home 
 category: "Blog"
 img: ../../assets/Blog/BlogImage20.jpg
 slug: "how-to-make-your-home-safe"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-01-12
 ---

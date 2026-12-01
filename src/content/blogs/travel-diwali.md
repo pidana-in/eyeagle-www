@@ -5,7 +5,7 @@ desc: "Plan a safe, stress-free Diwali with smart travel tips and home safety id
 category: "Blog"
 img: ../../assets/Blog/BlogDiwali2.jpg
 slug: "diwali-travel-safety-tips-for-seniors"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-10-16
 ---

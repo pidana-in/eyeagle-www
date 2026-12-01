@@ -5,7 +5,7 @@ desc: "Encourage open conversations about aging to build trust, support seniorsâ
 category: "Blog"
 img: ../../assets/Blog/BlogImage16.jpg
 slug: "importance-of-open-conversations-about-aging"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-11-21
 ---

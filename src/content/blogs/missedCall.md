@@ -5,7 +5,7 @@ desc: "A quiet winter morning, a missed call, and a moment that changed everythi
 category: "Blog"
 img: ../../assets/Blog/BlogImage21.jpg
 slug: "that-missed-call-on-a-winter-morning"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-01-13
 ---

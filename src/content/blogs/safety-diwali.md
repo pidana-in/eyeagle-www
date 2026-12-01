@@ -5,7 +5,7 @@ desc: "Learn why senior safety during Diwali is important and how you can implem
 category: "Blog"
 img: ../../assets/Blog/BlogDiwali1.jpg
 slug: "senior-safety-during-diwali"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-10-16
 ---

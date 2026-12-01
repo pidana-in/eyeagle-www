@@ -5,7 +5,7 @@ desc: "Discover the must-do health checkups after 60, from heart and diabetes to
 category: "Blog"
 img: ../../assets/Blog/BlogImage13.jpg
 slug: "regular-health-checkups-for-seniors"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-10-23
 ---

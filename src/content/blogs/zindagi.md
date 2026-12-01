@@ -5,7 +5,7 @@ desc: "Falls are one of the biggest risks to senior safety. Learn practical stra
 category: "Blog"
 img: ../../assets/Blog/BlogImage26.jpg
 slug: "importance-of-elderly-fall-prevention"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-03-16
 ---

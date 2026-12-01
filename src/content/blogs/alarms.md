@@ -5,7 +5,7 @@ desc: "Real stories of bathroom falls show why a fall alarm for seniors is a mus
 category: "Blog"
 img: ../../assets/Blog/BlogImage5.jpg
 slug: "why-fall-alarms-for-seniors-matter"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-07-24
 ---

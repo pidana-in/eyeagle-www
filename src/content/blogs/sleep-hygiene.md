@@ -5,7 +5,7 @@ desc: "Why sleep hygiene for seniors is essential for healthy aging. Know how be
 category: "Blog"
 img: ../../assets/Blog/BlogImage15.jpg
 slug: "sleep-hygiene-for-seniors"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-11-11
 ---

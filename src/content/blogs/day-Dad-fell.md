@@ -5,7 +5,7 @@ desc: "Learn about bathroom falls among the elderly, home safety for elderly par
 category: "Blog"
 img: ../../assets/Blog/BlogImage36.jpg
 slug: "elderly-fall-story-home-safety-wake-up-call"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-07-21
 ---

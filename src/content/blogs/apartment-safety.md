@@ -5,7 +5,7 @@ desc: "A guide to apartment safety for elderly India, covering flat modification
 category: "Blog"
 img: ../../assets/Blog/BlogImage38.png
 slug: "apartment-safety-for-elderly-india"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-08-24
 ---

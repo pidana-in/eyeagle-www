@@ -5,7 +5,7 @@ desc: "A complete guide to protecting our elders at home with safety tips, elder
 category: "Blog"
 img: ../../assets/Blog/BlogImage28.jpg
 slug: "protecting-elders-at-home-safety-guide"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-04-01
 ---

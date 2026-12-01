@@ -5,7 +5,7 @@ desc: "Practice Holi safety at home with these tips. Learn how to prevent slippe
 category: "Blog"
 img: ../../assets/Blog/HoliBanner.jpg
 slug: "holi-safety-at-home"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-02-27
 ---

@@ -5,7 +5,7 @@ desc: "Learn simple tech tools & routines for caring elderly parents from a dist
 category: "Blog"
 img: ../../assets/Blog/BlogImage6.jpg
 slug: "caring-elderly-parents-from-afar"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-08-14
 ---

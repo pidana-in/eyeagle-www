@@ -5,7 +5,7 @@ desc: "Start the New Year with simple home safety tips that prevent accidents an
 category: "Blog"
 img: ../../assets/Blog/BlogImage18.jpg
 slug: "new-year-safer-home-safety-tips"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-12-19
 ---
