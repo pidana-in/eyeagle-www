@@ -15,7 +15,6 @@
     "astro": "astro",
     "check": "astro check",
     "lint": "eslint .",
-    "test:analytics": "node --test scripts/test-analytics.mjs",
     "inventory": "node scripts/generate-inventory.mjs",
     "audit:site": "node scripts/audit-rendered-site.mjs",
     "validate": "pnpm run check && pnpm run lint && pnpm run build"

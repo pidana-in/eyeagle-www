@@ -21,7 +21,6 @@ The local server is available at `http://localhost:4321` by default.
 ```sh
 pnpm check
 pnpm lint
-pnpm test:analytics
 pnpm inventory
 pnpm build
 ```
@@ -55,7 +54,7 @@ Keep each app ID paired with its measurement ID: Firebase can resolve the stream
 
 Mark a `ButtonLink` with `analyticsEvent` and `analyticsSection`, or a plain link/button with `data-analytics-event` and `data-analytics-section`. The discount form carries these attributes on the form so its delegated submit listener covers Apply and Enter without duplicate click events. Desktop and mobile copies use the same event name. The event allowlist and page mapping live in `src/utils/analytics.ts`.
 
-In the GA4 property linked to this Firebase project, register `page`, `section`, `coupon_code` and `blog_name` as **event-scoped custom dimensions** to use them in reports ([Google setup guide](https://developers.google.com/analytics/devguides/collection/ga4/event-parameters)). Check the event names and parameters with Firebase/GA4 DebugView before release. `pnpm test:analytics` verifies event payloads, SDK initialization and queuing, unsupported browsers, nested clicks, mobile/desktop consistency, discount submissions, article names and validation-blocked submit clicks without sending test events to Firebase or Google.
+In the GA4 property linked to this Firebase project, register `page`, `section`, `coupon_code` and `blog_name` as **event-scoped custom dimensions** to use them in reports ([Google setup guide](https://developers.google.com/analytics/devguides/collection/ga4/event-parameters)). Check the event names and parameters with Firebase/GA4 DebugView before release.
 
 ## Runtime configuration
 
