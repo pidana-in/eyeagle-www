@@ -80,8 +80,8 @@ const contactRoutes = [...ACTION_CARDS, PARTNER_CARD];
                 <ButtonLink
                   href={card.ctaHref}
                   target={card.target}
-                  analyticsEvent={index === 1 ? "whatsapp_us_click" : undefined}
-                  analyticsSection={index === 1 ? "whatsapp_card" : undefined}
+                  analyticsEvent={index === 1 ? "whatsapp_us_click" : index === 2 ? "discuss_a_partnership_click" : undefined}
+                  analyticsSection={index === 1 ? "whatsapp_card" : index === 2 ? "partnership_card" : undefined}
                   class={
                     index === 1
                       ? styles.primaryCardAction
@@ -119,7 +119,12 @@ const contactRoutes = [...ACTION_CARDS, PARTNER_CARD];
                 {card.lines ? (
                   <div class={styles.contactRows}>
                     {card.lines.map((line) => (
-                      <a class={styles.contactRow} href={line.href}>
+                      <a
+                        class={styles.contactRow}
+                        href={line.href}
+                        data-analytics-event={line.href.startsWith("mailto:") ? "email_us_click" : line.href.startsWith("tel:") ? "call_us_click" : undefined}
+                        data-analytics-section="contact_details_card"
+                      >
                         <span>
                           <small>
                             {line.href.startsWith("mailto:")
@@ -157,7 +162,7 @@ const contactRoutes = [...ACTION_CARDS, PARTNER_CARD];
           <h2 id="closing-title">Ready to discuss what your family needs?</h2>
         </div>
         <div class={styles.closingActions}>
-          <ButtonLink href="/inquiry" analyticsEvent="send_an_enquiry_click" analyticsSection="closing">Send an enquiry</ButtonLink>
+          <ButtonLink href="/inquiry" analyticsEvent="send_an_enquiry_click" analyticsSection="banner_bottom">Send an enquiry</ButtonLink>
           <a class={styles.closingLink} href={PHONE_TEL_LINK}
             >Call the team <span aria-hidden="true">↗</span></a
           >
