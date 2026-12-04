@@ -41,6 +41,27 @@ function browser(page = "home") {
   return { doc, logEvent, control, click, events, listeners };
 }
 
+function discountBrowser(value = " welcome-10 ") {
+  const b = browser("store");
+  b.control.tagName = "BUTTON";
+  b.control.dataset = {};
+  const input = { value, readOnly: false, disabled: false };
+  const form = {
+    marked: true,
+    inert: false,
+    dataset: { analyticsSection: "order_summary" },
+    querySelector: () => input,
+    closest(selector) {
+      return selector.startsWith("form[") ? (this.marked ? this : null) : (this.inert ? {} : null);
+    },
+  };
+  const submit = (overrides = {}) => {
+    const event = { target: form, submitter: b.control, ...overrides };
+    b.listeners.filter(({ type }) => type === "submit").forEach(({ listener }) => listener(event));
+  };
+  return { ...b, input, form, submit };
+}
+
 test("uses clean page names without query strings, order IDs or form data", () => {
   assert.equal(getAnalyticsPage("/"), "home");
   assert.equal(getAnalyticsPage("/about-us/"), "about");
@@ -55,8 +76,64 @@ test("uses clean page names without query strings, order IDs or form data", () =
 
 test("sends Firebase logEvent arguments with only page and section", () => {
   const sent = [];
-  sendCtaEvent("send_enquiry_click", { page: "inquiry", section: "form", email: "private@example.com" }, (...args) => sent.push(args));
+  sendCtaEvent("send_enquiry_click", { page: "inquiry", section: "form", email: "private@example.com", coupon_code: "WELCOME10", blog_name: "A safer home" }, (...args) => sent.push(args));
   assert.deepEqual(sent, [["send_enquiry_click", { page: "inquiry", section: "form" }]]);
+});
+
+test("discount attempts include only the normalized coupon code and placement", () => {
+  const sent = [];
+  sendCtaEvent("apply_discount_click", { page: "store", section: "order_summary", coupon_code: " welcome-10 ", email: "private@example.com" }, (...args) => sent.push(args));
+  assert.deepEqual(sent, [["apply_discount_click", { page: "store", section: "order_summary", coupon_code: "WELCOME-10" }]]);
+});
+
+test("discount tracking rejects empty, malformed, oversized and misplaced coupon values", () => {
+  const sent = [];
+  const logEvent = (...args) => sent.push(args);
+  for (const coupon_code of [undefined, "", "  ", "private@example.com", "TWO WORDS", "A".repeat(51)]) {
+    sendCtaEvent("apply_discount_click", { page: "store", section: "order_summary", coupon_code }, logEvent);
+  }
+  sendCtaEvent("apply_discount_click", { page: "home", section: "hero", coupon_code: "WELCOME10" }, logEvent);
+  sendCtaEvent("apply_discount_click", { page: "store", section: "sticky_bar", coupon_code: "WELCOME10" }, logEvent);
+  assert.deepEqual(sent, []);
+});
+
+test("Apply and Enter each send one coupon event through the submit listener", () => {
+  const b = discountBrowser();
+  installCtaTracking(b.logEvent, b.doc);
+  installCtaTracking(b.logEvent, b.doc);
+  b.click();
+  b.submit();
+  b.input.value = "family_20";
+  b.submit({ submitter: null });
+  assert.deepEqual(b.events(), [
+    ["apply_discount_click", { page: "store", section: "order_summary", coupon_code: "WELCOME-10" }],
+    ["apply_discount_click", { page: "store", section: "order_summary", coupon_code: "FAMILY_20" }],
+  ]);
+});
+
+test("coupon removal, disabled controls, unmarked forms and automatic prefills do not send attempts", () => {
+  const b = discountBrowser();
+  installCtaTracking(b.logEvent, b.doc);
+  assert.deepEqual(b.events(), []);
+  b.input.readOnly = true;
+  b.submit();
+  b.input.readOnly = false;
+  b.input.disabled = true;
+  b.submit();
+  b.input.disabled = false;
+  b.control.disabled = true;
+  b.submit();
+  b.control.disabled = false;
+  b.control.ariaDisabled = "true";
+  b.submit();
+  b.control.ariaDisabled = null;
+  b.form.inert = true;
+  b.submit();
+  b.form.inert = false;
+  b.form.marked = false;
+  b.submit();
+  b.submit({ target: null });
+  assert.deepEqual(b.events(), []);
 });
 
 test("uses the staging Firebase app and stream from the environment", () => {
@@ -103,12 +180,91 @@ test("analytics failures do not break a CTA", () => {
   assert.doesNotThrow(() => sendCtaEvent("get_eyeagle_click", { page: "home", section: "hero" }, logEvent));
 });
 
-test("excludes blog events and the removed lower-priority actions", () => {
+test("all seven bottom-banner placements accept the sheet's banner_bottom section", () => {
+  for (const [page, name] of [
+    ["home", "get_eyeagle_click"],
+    ["membership", "get_eyeagle_click"],
+    ["about", "get_eyeagle_click"],
+    ["protection", "become_a_member_click"],
+    ["contact", "send_an_enquiry_click"],
+    ["membership", "talk_to_the_team_click"],
+    ["protection", "talk_to_our_team_click"],
+  ]) {
+    const b = browser(page);
+    b.control.dataset = { analyticsEvent: name, analyticsSection: "banner_bottom" };
+    installCtaTracking(b.logEvent, b.doc);
+    b.click();
+    assert.deepEqual(b.events(), [[name, { page, section: "banner_bottom" }]]);
+  }
+});
+
+test("Get App uses the same event across About and App download placements", () => {
+  for (const [page, section] of [["about", "closing"], ["app", "download"]]) {
+    const b = browser(page);
+    b.control.dataset = { analyticsEvent: "get_app_click", analyticsSection: section };
+    installCtaTracking(b.logEvent, b.doc);
+    b.click();
+    assert.deepEqual(b.events(), [["get_app_click", { page, section }]]);
+  }
+});
+
+test("the blog bottom banner tracks Configure your kit with its exact placement", () => {
+  const b = browser("blog");
+  b.control.dataset = { analyticsEvent: "configure_your_kit_click", analyticsSection: "bottom_banner" };
+  installCtaTracking(b.logEvent, b.doc);
+  b.click();
+  assert.deepEqual(b.events(), [["configure_your_kit_click", { page: "blog", section: "bottom_banner" }]]);
+});
+
+test("Contact partnership, phone and email actions keep their distinct placements", () => {
+  for (const [event, section] of [
+    ["discuss_a_partnership_click", "partnership_card"],
+    ["call_us_click", "contact_details_card"],
+    ["email_us_click", "contact_details_card"],
+  ]) {
+    const b = browser("contact");
+    b.control.dataset = { analyticsEvent: event, analyticsSection: section };
+    installCtaTracking(b.logEvent, b.doc);
+    b.click();
+    assert.deepEqual(b.events(), [[event, { page: "contact", section }]]);
+  }
+});
+
+test("blog clicks use the clicked title for featured, grid and related articles", () => {
+  for (const [page, section, title] of [
+    ["blog", "featured_article", "A safer home"],
+    ["blog", "article_grid", "Supporting parents from afar"],
+    ["blog_article", "related_articles", "Bathroom safety"],
+  ]) {
+    const b = browser(page);
+    b.control.dataset = { analyticsEvent: "blog_click", analyticsSection: section, analyticsBlogName: title };
+    installCtaTracking(b.logEvent, b.doc);
+    assert.deepEqual(b.events(), []);
+    b.click();
+    b.click({ type: "auxclick", button: 1 });
+    const expected = ["blog_click", { page, section, blog_name: title }];
+    assert.deepEqual(b.events(), [expected, expected]);
+  }
+});
+
+test("blog names are normalized, limited to 100 characters, and kept event-specific", () => {
+  const sent = [];
+  const logEvent = (...args) => sent.push(args);
+  sendCtaEvent("blog_click", { page: "blog", section: "article_grid", blog_name: "  A safer\n  home  ", coupon_code: "WELCOME10", email: "private@example.com" }, logEvent);
+  assert.deepEqual(sent[0], ["blog_click", { page: "blog", section: "article_grid", blog_name: "A safer home" }]);
+  sendCtaEvent("blog_click", { page: "blog", section: "article_grid", blog_name: "🦅".repeat(101) }, logEvent);
+  assert.equal(Array.from(sent[1][1].blog_name).length, 100);
+  assert.equal(sent[1][1].blog_name, "🦅".repeat(100));
+  for (const blog_name of [undefined, "", " \n "]) sendCtaEvent("blog_click", { page: "blog", section: "article_grid", blog_name }, logEvent);
+  assert.equal(sent.length, 2);
+});
+
+test("excludes superseded event names and the removed lower-priority actions", () => {
   const sent = [];
   for (const event of [
-    "open_featured_blog_click", "eyeagle_device_click", "apply_discount_click",
-    "share_setup_with_family_click", "compare_with_alternatives_click", "get_app_click",
-    "google_play_click", "notify_me_click", "discuss_a_partnership_click", "email_support_click",
+    "open_featured_blog_click", "eyeagle_device_click",
+    "share_setup_with_family_click", "compare_with_alternatives_click", "get_ios_app_click",
+    "google_play_click", "notify_me_click", "email_support_click",
   ]) sendCtaEvent(event, { page: "home", section: "hero" }, (...args) => sent.push(args));
   assert.deepEqual(sent, []);
 });
@@ -204,11 +360,35 @@ test("initializes Firebase once and flushes clicks queued while the SDK loads", 
 test("takes a snapshot of queued parameters so later UI changes do not change the event", async () => {
   const sent = [];
   const tracker = createFirebaseTracker(firebaseConfig, async () => (...args) => sent.push(args));
-  const parameters = { page: "home", section: "hero", email: "private@example.com" };
+  const parameters = { page: "home", section: "hero", email: "private@example.com", coupon_code: "WELCOME10", blog_name: "A safer home" };
   tracker.track("get_eyeagle_click", parameters);
   parameters.page = "store";
   await tracker.initialize();
   assert.deepEqual(sent, [["get_eyeagle_click", { page: "home", section: "hero" }]]);
+});
+
+test("coupon codes survive SDK loading and are captured at submission time", async () => {
+  const sent = [];
+  const tracker = createFirebaseTracker(firebaseConfig, async () => (...args) => sent.push(args));
+  const parameters = { page: "store", section: "order_summary", coupon_code: "WELCOME10", email: "private@example.com" };
+  tracker.track("apply_discount_click", parameters);
+  parameters.coupon_code = "CHANGED";
+  await tracker.initialize();
+  assert.deepEqual(sent, [["apply_discount_click", { page: "store", section: "order_summary", coupon_code: "WELCOME10" }]]);
+  tracker.track("apply_discount_click", { page: "store", section: "order_summary", coupon_code: "NEXT20" });
+  assert.equal(sent[1][1].coupon_code, "NEXT20");
+});
+
+test("the clicked blog title survives SDK loading and later parameter changes", async () => {
+  const sent = [];
+  const tracker = createFirebaseTracker(firebaseConfig, async () => (...args) => sent.push(args));
+  const parameters = { page: "blog", section: "featured_article", blog_name: "A safer home", coupon_code: "WELCOME10", email: "private@example.com" };
+  tracker.track("blog_click", parameters);
+  parameters.blog_name = "Changed title";
+  await tracker.initialize();
+  assert.deepEqual(sent, [["blog_click", { page: "blog", section: "featured_article", blog_name: "A safer home" }]]);
+  tracker.track("blog_click", { page: "blog_article", section: "related_articles", blog_name: "Another story" });
+  assert.equal(sent[1][1].blog_name, "Another story");
 });
 
 test("unsupported browsers drop pending events without repeated initialization", async () => {

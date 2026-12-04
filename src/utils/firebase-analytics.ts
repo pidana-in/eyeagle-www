@@ -54,8 +54,11 @@ export function createFirebaseTracker(
       logSafely(name, parameters);
       return;
     }
-    // Capture the two agreed attributes at click time, while the SDK loads.
-    pending.push({ name, parameters: { page: parameters.page, section: parameters.section } });
+    // Snapshot only the agreed attributes while the SDK loads.
+    const snapshot: CtaParameters = { page: parameters.page, section: parameters.section };
+    if (name === "apply_discount_click" && parameters.coupon_code) snapshot.coupon_code = parameters.coupon_code;
+    if (name === "blog_click" && parameters.blog_name) snapshot.blog_name = parameters.blog_name;
+    pending.push({ name, parameters: snapshot });
     void initialize();
   };
 
