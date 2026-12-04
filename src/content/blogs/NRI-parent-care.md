@@ -5,7 +5,7 @@ desc: "Caring from distance for NRIs. Read about how one caregiver balanced work
 category: "Blog"
 img: ../../assets/Blog/BlogImage32.jpg
 slug: "caring-from-distance"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-06-22
 ---

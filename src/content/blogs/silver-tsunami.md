@@ -5,7 +5,7 @@ desc: "Explore how India’s Silver Tsunami demands better senior safety, health
 category: "Blog"
 img: ../../assets/Blog/BlogImage17.jpg
 slug: "silver-tsunami-india-safer-future-for-seniors"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-11-21
 ---

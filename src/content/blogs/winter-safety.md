@@ -5,7 +5,7 @@ desc: "Cold weather increases fall risks for seniors. Learn practical winter bat
 category: "Blog"
 img: ../../assets/Blog/BlogImage23.jpg
 slug: "winter-bathroom-safety-for-seniors"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-02-05
 ---

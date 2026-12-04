@@ -5,7 +5,7 @@ desc: "Many seniors have undiagnosed illnesses that increase fall and injury ris
 category: "Blog"
 img: ../../assets/Blog/BlogImage24.jpg
 slug: "senior-hidden-illness-and-home-safety"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-02-27
 ---

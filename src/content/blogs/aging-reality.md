@@ -5,7 +5,7 @@ desc: "Learn why safer homes are essential for India’s seniors and how simple 
 category: "Blog"
 img: ../../assets/Blog/BlogImage27.jpg
 slug: "senior-home-safety-india"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-03-16
 ---

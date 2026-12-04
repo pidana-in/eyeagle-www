@@ -5,7 +5,7 @@ desc: "The cost of a senior fall in India could be ₹2-5 lakh once surgery, hos
 category: "Blog"
 img: ../../assets/Blog/BlogImage41.png
 slug: "the-cost-of-a-senior-fall-in-india"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-09-21
 ---

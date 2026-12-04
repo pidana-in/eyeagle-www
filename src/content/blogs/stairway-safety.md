@@ -5,7 +5,7 @@ desc: "Improve stairway safety at home with simple fixes. Learn practical stair 
 category: "Blog"
 img: ../../assets/Blog/BlogImage29.jpg
 slug: "stairway-safety-tips-prevent-accidents"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-04-01
 ---

@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import netlify from "@astrojs/netlify";
-import partytown from "@astrojs/partytown";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -49,11 +48,6 @@ export default defineConfig({
       filter: (page) => {
         const pathname = new URL(page).pathname.replace(/\/$/, "") || "/";
         return !sitemapExcludedPaths.has(pathname);
-      },
-    }),
-    partytown({
-      config: {
-        forward: ["dataLayer.push"],
       },
     }),
   ],

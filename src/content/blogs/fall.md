@@ -5,7 +5,7 @@ desc: "Discover how EyEagle - an emergency alert device for the elderly can prot
 category: "Blog"
 img: ../../assets/Blog/BlogImage1.jpg
 slug: "falls-kill-more-seniors-than-you-think"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-05-26
 ---

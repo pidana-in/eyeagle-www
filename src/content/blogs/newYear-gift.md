@@ -5,7 +5,7 @@ desc: "Looking for a meaningful New Year gift? Discover why practical safety gif
 category: "Blog"
 img: ../../assets/Blog/BlogImage19.jpg
 slug: "thoughtful-new-year-gift-safety-over-showpieces"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-12-26
 ---

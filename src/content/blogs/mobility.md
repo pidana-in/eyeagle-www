@@ -5,7 +5,7 @@ desc: "Know gentle mobility tips for seniors, including safe stretching routines
 category: "Blog"
 img: ../../assets/Blog/BlogImage14.jpg
 slug: "mobility-tips-for-seniors"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-10-27
 ---

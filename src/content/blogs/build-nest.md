@@ -5,7 +5,7 @@ desc: "Living abroad while your parents are in India? Learn how to build a trust
 category: "Blog"
 img: ../../assets/Blog/BlogImage43.png
 slug: "build-trusted-support-network-with-eyeagle"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-10-26
 ---

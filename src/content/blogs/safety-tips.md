@@ -5,7 +5,7 @@ desc: "Create a senior-friendly bathroom at home with simple steps, essential mo
 category: "Blog"
 img: ../../assets/Blog/BlogImage4.jpg
 slug: "step-by-step-bathroom-safety-tips-for-seniors"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2025-07-24
 ---

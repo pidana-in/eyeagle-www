@@ -5,7 +5,7 @@ desc: The “kuch nahi hoga” mentality in Indian households often ignores real
 category: "Blog"
 img: ../../assets/Blog/BlogImage35.jpg
 slug: "kuch-nahi-hoga-the-most-dangerous-sentence-in-indian-households"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-07-21
 ---

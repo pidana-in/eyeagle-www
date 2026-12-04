@@ -5,7 +5,7 @@ desc: "Heading home to India? Use your trip to set up a safety plan for parents 
 category: "Blog"
 img: ../../assets/Blog/BlogImage44.png
 slug: "parents-living-alone-in-india-safety-guide"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-11-03
 ---

@@ -5,7 +5,7 @@ desc: "Discover how the EyEagle fall alert device helps families protect elderly
 category: "Blog"
 img: ../../assets/Blog/BlogImage33.jpg
 slug: "how-eyeagle-works-when-you-are-miles-away"
-author: "Dr. Ambika Chaurasia"
+author: "Saswata Subhadarsini"
 authorRole: "Consultant"
 date: 2026-07-01
 ---
