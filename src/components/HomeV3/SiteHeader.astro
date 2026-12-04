@@ -23,6 +23,7 @@ const {
   variant = "figmaHome",
 } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const actionEvent = actionLabel === "Become a member" ? "become_a_member_click" : undefined;
 
 const defaultNavigation = [
   { label: "App", href: "/app" },
@@ -72,13 +73,13 @@ const isActive = (href: string) =>
 
     {showAction && (
       <div class={styles.desktopAction}>
-        <ButtonLink href={actionHref} size="small">{actionLabel}</ButtonLink>
+        <ButtonLink href={actionHref} size="small" analyticsEvent={actionEvent} analyticsSection="header">{actionLabel}</ButtonLink>
       </div>
     )}
 
     {(showAction || showNavigation) && (
       <div class={styles.mobileActions}>
-        {showAction && <ButtonLink href={actionHref} size="small">{actionLabel}</ButtonLink>}
+        {showAction && <ButtonLink href={actionHref} size="small" analyticsEvent={actionEvent} analyticsSection="header">{actionLabel}</ButtonLink>}
         {showNavigation && (
           <button
             aria-controls="mobile-navigation"
@@ -123,7 +124,7 @@ const isActive = (href: string) =>
 
       <div class={styles.mobileMenuFooter}>
         <p>Device, app and human response.</p>
-        {showAction && <ButtonLink href={actionHref} size="large" tabindex={-1}>{actionLabel}</ButtonLink>}
+        {showAction && <ButtonLink href={actionHref} size="large" tabindex={-1} analyticsEvent={actionEvent} analyticsSection="header">{actionLabel}</ButtonLink>}
       </div>
     </div>
   )}

@@ -42,6 +42,8 @@ const secondaryExternal = /^https?:\/\//.test(ctaSection.secondaryCta.href);
         <div class="flex flex-col sm:flex-row gap-4">
           <a
             href={ctaSection.primaryCta.href}
+            data-analytics-event={ctaSection.primaryCta.analyticsEvent}
+            data-analytics-section="closing"
             target={primaryExternal ? "_blank" : undefined}
             rel={primaryExternal ? "noopener noreferrer" : undefined}
             class="rounded-full bg-primary px-6 py-3 text-sm font-semibold hover:bg-red-700 transition text-center w-full sm:w-auto"
@@ -50,6 +52,8 @@ const secondaryExternal = /^https?:\/\//.test(ctaSection.secondaryCta.href);
           </a>
           <a
             href={ctaSection.secondaryCta.href}
+            data-analytics-event={ctaSection.secondaryCta.analyticsEvent}
+            data-analytics-section="closing"
             target={secondaryExternal ? "_blank" : undefined}
             rel={secondaryExternal ? "noopener noreferrer" : undefined}
             class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold hover:bg-white/10 transition text-center w-full sm:w-auto"

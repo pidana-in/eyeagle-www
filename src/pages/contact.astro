@@ -36,8 +36,8 @@ const contactRoutes = [...ACTION_CARDS, PARTNER_CARD];
           <h1 id="contact-title">{HERO.heading}</h1>
           <p class={styles.intro}>{HERO.description}</p>
           <div class={styles.heroActions}>
-            <ButtonLink href="/inquiry">Send an enquiry</ButtonLink>
-            <a class={styles.secondaryLink} href={PHONE_TEL_LINK}>
+            <ButtonLink href="/inquiry" analyticsEvent="send_an_enquiry_click" analyticsSection="hero">Send an enquiry</ButtonLink>
+            <a class={styles.secondaryLink} href={PHONE_TEL_LINK} data-analytics-event="call_the_team_click" data-analytics-section="hero">
               Call the team <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -80,6 +80,8 @@ const contactRoutes = [...ACTION_CARDS, PARTNER_CARD];
                 <ButtonLink
                   href={card.ctaHref}
                   target={card.target}
+                  analyticsEvent={index === 1 ? "whatsapp_us_click" : undefined}
+                  analyticsSection={index === 1 ? "whatsapp_card" : undefined}
                   class={
                     index === 1
                       ? styles.primaryCardAction
@@ -155,7 +157,7 @@ const contactRoutes = [...ACTION_CARDS, PARTNER_CARD];
           <h2 id="closing-title">Ready to discuss what your family needs?</h2>
         </div>
         <div class={styles.closingActions}>
-          <ButtonLink href="/inquiry">Send an enquiry</ButtonLink>
+          <ButtonLink href="/inquiry" analyticsEvent="send_an_enquiry_click" analyticsSection="closing">Send an enquiry</ButtonLink>
           <a class={styles.closingLink} href={PHONE_TEL_LINK}
             >Call the team <span aria-hidden="true">↗</span></a
           >
