@@ -1,6 +1,5 @@
 ---
-import ButtonLink from "./ButtonLink.astro";
-import SiteLogo from "./SiteLogo.astro";
+import SiteBrand from "./SiteBrand.astro";
 import styles from "../../styles/HomeV3/site-header.module.css";
 
 interface Props {
@@ -14,7 +13,6 @@ interface Props {
 }
 
 const {
-  solidAtTop = false,
   actionHref = "/store",
   actionLabel = "Become a member",
   showAction = true,
@@ -24,167 +22,111 @@ const {
 } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const actionEvent = actionLabel === "Become a member" ? "become_a_member_click" : undefined;
-
-const defaultNavigation = [
+const compactActionLabel = actionLabel === "Become a member" ? "Join now" : actionLabel;
+const navigation = navigationItems ?? [
   { label: "App", href: "/app" },
   { label: "Membership", href: "/membership" },
   { label: "Blog", href: "/blog" },
   { label: "Our Story", href: "/about-us" },
   { label: "Contact Us", href: "/contact" },
-] as const;
-const navigation = navigationItems ?? defaultNavigation;
-
-const isActive = (href: string) =>
-  currentPath === href || (href === "/blog" && currentPath.startsWith("/blogs/"));
+];
+const isActive = (href: string) => currentPath === href || (href === "/blog" && currentPath.startsWith("/blogs/"));
 ---
 
-<header
-  class={styles.header}
-  data-fixed="true"
-  data-menu-open="false"
-  data-overlay="true"
-  data-solid-at-top={String(solidAtTop)}
-  data-compact-action="true"
-  data-variant={variant}
-  data-home-v3-header
->
+<header class={styles.header} data-home-v3-header data-menu-open="false" data-overlay="false" data-show-navigation={String(showNavigation)} data-variant={variant}>
   <div class={styles.bar}>
-    <a class={styles.brand} href="/" aria-label="EyEagle home">
-      <span aria-hidden="true" class={styles.logoLayer} data-logo-light data-visible="true">
-        <SiteLogo inverse />
-      </span>
-      <span aria-hidden="true" class={styles.logoLayer} data-logo-dark data-visible="false">
-        <SiteLogo />
-      </span>
-    </a>
-
+    <a class={styles.brand} href="/" aria-label="EyEagle home"><SiteBrand /></a>
     {showNavigation && (
       <nav class={styles.desktopNav} aria-label="Primary navigation">
-        {navigation.map((item) => (
-          <a
-            aria-current={isActive(item.href) ? "page" : undefined}
-            class={styles.navLink}
-            data-active={String(isActive(item.href))}
-            href={item.href}
-          >{item.label}</a>
-        ))}
+        {navigation.map(item => <a class={styles.navLink} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
       </nav>
     )}
-
-    {showAction && (
-      <div class={styles.desktopAction}>
-        <ButtonLink href={actionHref} size="small" analyticsEvent={actionEvent} analyticsSection="header">{actionLabel}</ButtonLink>
-      </div>
-    )}
-
+    {showAction && <div class={styles.desktopAction}><a class={styles.cta} href={actionHref} data-analytics-event={actionEvent} data-analytics-section="header">{actionLabel}</a></div>}
     {(showAction || showNavigation) && (
       <div class={styles.mobileActions}>
-        {showAction && <ButtonLink href={actionHref} size="small" analyticsEvent={actionEvent} analyticsSection="header">{actionLabel}</ButtonLink>}
+        {showAction && (
+          <a class={styles.cta} href={actionHref} data-analytics-event={actionEvent} data-analytics-section="header">
+            <span class={styles.fullLabel}>{actionLabel}</span><span class={styles.shortLabel}>{compactActionLabel}</span>
+          </a>
+        )}
         {showNavigation && (
-          <button
-            aria-controls="mobile-navigation"
-            aria-expanded="false"
-            aria-label="Open navigation"
-            class={styles.menuButton}
-            data-home-v3-menu-button
-            type="button"
-          >
-            <span class={styles.menuLine}></span>
-            <span class={styles.menuLine}></span>
+          <button class={styles.menuButton} type="button" data-menu-open aria-label="Open navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation">
+            <svg class={styles.icon} aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" /></svg>
           </button>
         )}
       </div>
     )}
   </div>
-
   {showNavigation && (
-    <div
-      aria-hidden="true"
-      class={styles.mobileMenu}
-      data-home-v3-mobile-menu
-      data-open="false"
-      id="mobile-navigation"
-      inert
-    >
+    <dialog class={styles.drawer} id="mobile-navigation" data-navigation-drawer aria-label="EyEagle navigation">
+      <div class={styles.drawerTop}>
+        <button class={styles.closeButton} type="button" data-menu-close aria-label="Close navigation" autofocus>
+          <svg class={styles.icon} aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
+        </button>
+      </div>
       <nav class={styles.mobileNav} aria-label="Mobile navigation">
-        {navigation.map((item, index) => (
-          <a
-            aria-current={isActive(item.href) ? "page" : undefined}
-            class={styles.mobileLink}
-            data-active={String(isActive(item.href))}
-            data-mobile-nav-link
-            href={item.href}
-            style={`--link-index: ${index}`}
-            tabindex="-1"
-          >
-            <span>{item.label}</span><img alt="" aria-hidden="true" class={styles.mobileLinkIcon} height="24" src="/figma-home/arrow-outward.svg" width="24" />
+        {navigation.map(item => (
+          <a class={styles.mobileLink} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+            <span>{item.label}</span>
+            <svg class={styles.icon} aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" /></svg>
           </a>
         ))}
       </nav>
-
-      <div class={styles.mobileMenuFooter}>
-        <p>Device, app and human response.</p>
-        {showAction && <ButtonLink href={actionHref} size="large" tabindex={-1} analyticsEvent={actionEvent} analyticsSection="header">{actionLabel}</ButtonLink>}
-      </div>
-    </div>
+      {showAction && <div class={styles.drawerFooter}><a class={styles.cta} href={actionHref} data-analytics-event={actionEvent} data-analytics-section="header">{actionLabel}</a></div>}
+    </dialog>
   )}
 </header>
 
 <script>
-  import { onScroll } from "../../scripts/scroll-ticker";
+  document.querySelectorAll("[data-home-v3-header]").forEach(header => {
+    if (!(header instanceof HTMLElement)) return;
+    const trigger = header.querySelector("[data-menu-open]");
+    const dialog = header.querySelector("[data-navigation-drawer]");
+    if (!(trigger instanceof HTMLButtonElement) || !(dialog instanceof HTMLDialogElement)) return;
+    let previousOverflow = "";
 
-  const header = document.querySelector<HTMLElement>("[data-home-v3-header]");
-  const menuButton = header?.querySelector<HTMLButtonElement>("[data-home-v3-menu-button]");
-  const mobileMenu = header?.querySelector<HTMLElement>("[data-home-v3-mobile-menu]");
-  const lightLogo = header?.querySelector<HTMLElement>("[data-logo-light]");
-  const darkLogo = header?.querySelector<HTMLElement>("[data-logo-dark]");
-  const mobileLinks = Array.from(header?.querySelectorAll<HTMLElement>("[data-mobile-nav-link]") ?? []);
-  const mobileMenuLinks = Array.from(mobileMenu?.querySelectorAll<HTMLElement>("a") ?? []);
-  const solidAtTop = header?.dataset.solidAtTop === "true";
-  let menuOpen = false;
-
-  const setMenuOpen = (open: boolean) => {
-    if (!header || !menuButton || !mobileMenu) return;
-    menuOpen = open;
-    header.dataset.menuOpen = String(open);
-    menuButton.setAttribute("aria-expanded", String(open));
-    menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-    mobileMenu.dataset.open = String(open);
-    mobileMenu.setAttribute("aria-hidden", String(!open));
-    mobileMenu.toggleAttribute("inert", !open);
-    document.body.dataset.menuOpen = String(open);
-    document.querySelector("main")?.toggleAttribute("inert", open);
-    document.querySelector("footer")?.toggleAttribute("inert", open);
-    mobileMenuLinks.forEach((element) => element.setAttribute("tabindex", open ? "0" : "-1"));
-    updateHeader();
-    if (open) requestAnimationFrame(() => mobileLinks[0]?.focus());
-    else menuButton.focus();
-  };
-
-  // The header stays put; only its treatment changes, from transparent over
-  // the top of the page to solid once anything has scrolled under it.
-  const updateHeader = () => {
-    if (!header) return;
-    const overlay = Math.max(window.scrollY, 0) < 32 && !solidAtTop;
-    header.dataset.overlay = String(overlay);
-    lightLogo?.setAttribute("data-visible", String(overlay && !menuOpen));
-    darkLogo?.setAttribute("data-visible", String(!overlay || menuOpen));
-  };
-
-  menuButton?.addEventListener("click", () => setMenuOpen(!menuOpen));
-  mobileLinks.forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
-  window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menuOpen) setMenuOpen(false);
-    if (event.key !== "Tab" || !menuOpen || !header) return;
-    const focusable = Array.from(header.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]'))
-      .filter((element) => element.offsetParent !== null);
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    trigger.addEventListener("click", event => {
+      if (dialog.open) return;
+      dialog.toggleAttribute("data-instant", event.detail === 0);
+      previousOverflow = document.body.style.overflow;
+      dialog.showModal();
+      trigger.setAttribute("aria-expanded", "true");
+      header.dataset.menuOpen = "true";
+      document.body.dataset.menuOpen = "true";
+      document.body.style.overflow = "hidden";
+    });
+    const closeButton = dialog.querySelector("[data-menu-close]");
+    if (closeButton instanceof HTMLButtonElement) {
+      closeButton.addEventListener("click", event => {
+        dialog.toggleAttribute("data-instant", event.detail === 0);
+        dialog.close();
+      });
+    }
+    dialog.addEventListener("cancel", () => dialog.setAttribute("data-instant", ""));
+    dialog.addEventListener("click", event => {
+      if (event.target instanceof Element && event.target.closest("a[href]")) {
+        dialog.close();
+        return;
+      }
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+        dialog.removeAttribute("data-instant");
+        dialog.close();
+      }
+    });
+    dialog.addEventListener("close", () => {
+      trigger.setAttribute("aria-expanded", "false");
+      header.dataset.menuOpen = "false";
+      document.body.dataset.menuOpen = "false";
+      document.body.style.overflow = previousOverflow;
+      if (trigger.getClientRects().length) trigger.focus({ preventScroll: true });
+    });
+    window.matchMedia("(min-width: 1001px)").addEventListener("change", event => {
+      if (event.matches && dialog.open) {
+        dialog.setAttribute("data-instant", "");
+        dialog.close();
+      }
+    });
   });
-  // Shares the site's scroll ticker, which keeps updating when animation
-  // frames stop: a header that is always on screen must never be left
-  // transparent over content that has scrolled under it.
-  onScroll(updateHeader);
 </script>

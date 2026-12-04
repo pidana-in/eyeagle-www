@@ -1,0 +1,11 @@
+---
+import styles from "../../styles/HomeV3/site-brand.module.css";
+
+const { inverse = false, size = "header" } = Astro.props;
+const tone = inverse ? "light" : "dark";
+---
+
+<span class={styles.logo} data-size={size}>
+  <img class={styles.shield} src={`/brand/eyeagle-shield-${tone}.svg`} alt="" width="28" height="28" />
+  <img class={styles.wordmark} src={`/brand/eyeagle-wordmark-${tone}.svg`} alt="" width="108" height="20" />
+</span>
