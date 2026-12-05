@@ -1,0 +1,73 @@
+---
+import { Image } from "astro:assets";
+import santaArtwork from "../../assets/Christmas/santa-sleigh.png";
+---
+
+<div class="christmas-charm" data-christmas-charm hidden>
+  <canvas class="christmas-snow" data-christmas-snow aria-hidden="true"></canvas>
+
+  <div class="christmas-santa" data-christmas-santa aria-hidden="true">
+    <div class="santa-flight">
+      <div class="santa-trail">
+        <span class="santa-sparkle" style="--sparkle-size: 6px; --sparkle-y: -8px; --sparkle-drift: 8px; --sparkle-delay: -0.2s;"></span>
+        <span class="santa-sparkle" style="--sparkle-size: 3px; --sparkle-y: 1px; --sparkle-drift: 15px; --sparkle-delay: -0.9s;"></span>
+        <span class="santa-sparkle" style="--sparkle-size: 5px; --sparkle-y: 7px; --sparkle-drift: 4px; --sparkle-delay: -0.5s;"></span>
+        <span class="santa-sparkle" style="--sparkle-size: 3px; --sparkle-y: -3px; --sparkle-drift: -7px; --sparkle-delay: -1.3s;"></span>
+        <span class="santa-sparkle" style="--sparkle-size: 7px; --sparkle-y: 3px; --sparkle-drift: 12px; --sparkle-delay: -1.6s;"></span>
+        <span class="santa-sparkle" style="--sparkle-size: 4px; --sparkle-y: -11px; --sparkle-drift: -3px; --sparkle-delay: -0.7s;"></span>
+      </div>
+      <Image
+        src={santaArtwork}
+        alt=""
+        width={720}
+        format="webp"
+        quality={90}
+        loading="eager"
+        decoding="async"
+        draggable="false"
+      />
+    </div>
+  </div>
+
+  <button class="christmas-toggle" data-christmas-toggle type="button" aria-pressed="true" aria-label="Pause Christmas effects">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2V22M3.34 7L20.66 17M3.34 17L20.66 7M8.5 4L12 7.5L15.5 4M8.5 20L12 16.5L15.5 20M3.5 11L8.2 9.8L7 5M17 19L15.8 14.2L20.5 13M7 19L8.2 14.2L3.5 13M20.5 11L15.8 9.8L17 5" /></svg>
+    <span data-christmas-label>Snow on</span>
+    <span class="christmas-toggle-state" aria-hidden="true"></span>
+  </button>
+</div>
+
+<script>
+  import { initChristmasCharm } from "../../scripts/christmas-charm";
+  initChristmasCharm();
+</script>
+
+<style>
+  .christmas-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90; pointer-events: none; }
+  .christmas-santa { position: fixed; left: 0; bottom: max(64px, env(safe-area-inset-bottom)); width: 300px; height: auto; z-index: 91; pointer-events: none; visibility: hidden; transform: translateX(-400px); }
+  .christmas-santa[data-travelling="true"] { visibility: visible; }
+  .christmas-santa img { display: block; width: 100%; height: auto; user-select: none; }
+  .santa-flight { position: relative; }
+  [data-travelling="true"] .santa-flight { animation: santa-float 1800ms ease-in-out infinite alternate; }
+  .santa-trail { position: absolute; left: 9%; bottom: 19%; }
+  .santa-sparkle { position: absolute; left: 0; top: var(--sparkle-y); width: var(--sparkle-size); height: var(--sparkle-size); background: #f5d391; opacity: 0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+  .santa-sparkle:nth-child(even) { border-radius: 50%; clip-path: none; background: #fff0cd; }
+  [data-travelling="true"] .santa-sparkle { animation: santa-sparkle 1800ms linear var(--sparkle-delay) infinite; }
+  [data-motion-paused="true"] .santa-flight, [data-motion-paused="true"] .santa-sparkle { animation-play-state: paused; }
+  .christmas-toggle { position: fixed; left: 18px; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 101; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 8px 12px; border: 1px solid #deded9; border-radius: 30px; background: #fffdf8f5; color: #57594d; box-shadow: 0 2px 10px #302d2210; font-family: var(--type-body-family); font-size: 11px !important; line-height: 16px; cursor: pointer; transition: background var(--motion-duration-ui) var(--motion-ease-standard); }
+  .christmas-toggle-state { width: 5px; height: 5px; border-radius: 50%; background: #778762; }
+  .christmas-toggle[aria-pressed="false"] .christmas-toggle-state { background: #aaa99f; }
+  [data-paused="true"] .christmas-snow, [data-paused="true"] .christmas-santa { visibility: hidden; }
+  :global(body[data-menu-open="true"]) .christmas-charm { visibility: hidden; }
+  :global(body[data-menu-open="true"]) .christmas-santa { visibility: hidden; }
+  @media (hover: hover) and (pointer: fine) { .christmas-toggle:hover { background: #f2f1e9; } }
+  /* On phones the hero copy and primary action fill the lower screen. */
+  @media (max-width: 600px) { .christmas-santa { width: 200px; bottom: max(56px, calc(100svh - 360px), env(safe-area-inset-bottom)); } .christmas-toggle { left: 12px; bottom: max(20px, env(safe-area-inset-bottom)); min-height: 36px; padding: 7px 10px; gap: 6px; } }
+  @media (prefers-reduced-motion: reduce) { .christmas-santa { display: none; } .santa-flight, .santa-sparkle { animation: none !important; } }
+  @keyframes santa-float { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+  @keyframes santa-sparkle {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.9); }
+    15% { opacity: 0.8; }
+    60% { opacity: 0.5; }
+    100% { opacity: 0; transform: translate(-52px, var(--sparkle-drift)) scale(0.5); }
+  }
+</style>
