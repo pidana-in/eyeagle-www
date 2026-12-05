@@ -13,6 +13,7 @@ interface Props {
 }
 
 const {
+  solidAtTop = false,
   actionHref = "/store",
   actionLabel = "Become a member",
   showAction = true,
@@ -33,9 +34,12 @@ const navigation = navigationItems ?? [
 const isActive = (href: string) => currentPath === href || (href === "/blog" && currentPath.startsWith("/blogs/"));
 ---
 
-<header class={styles.header} data-home-v3-header data-menu-open="false" data-overlay="false" data-show-navigation={String(showNavigation)} data-variant={variant}>
+<header class={styles.header} data-home-v3-header data-menu-open="false" data-overlay={String(!solidAtTop)} data-solid-at-top={String(solidAtTop)} data-show-navigation={String(showNavigation)} data-variant={variant}>
   <div class={styles.bar}>
-    <a class={styles.brand} href="/" aria-label="EyEagle home"><SiteBrand /></a>
+    <a class={styles.brand} href="/" aria-label="EyEagle home">
+      <span class={styles.brandTone} data-brand-tone="dark"><SiteBrand /></span>
+      <span class={styles.brandTone} data-brand-tone="light"><SiteBrand inverse /></span>
+    </a>
     {showNavigation && (
       <nav class={styles.desktopNav} aria-label="Primary navigation">
         {navigation.map(item => <a class={styles.navLink} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
@@ -78,10 +82,19 @@ const isActive = (href: string) => currentPath === href || (href === "/blog" && 
 </header>
 
 <script>
+  import { onScroll } from "../../scripts/scroll-ticker";
+
   document.querySelectorAll("[data-home-v3-header]").forEach(header => {
     if (!(header instanceof HTMLElement)) return;
+    const solidAtTop = header.dataset.solidAtTop === "true";
     const trigger = header.querySelector("[data-menu-open]");
     const dialog = header.querySelector("[data-navigation-drawer]");
+    const updateHeader = () => {
+      const menuOpen = dialog instanceof HTMLDialogElement && dialog.open;
+      header.dataset.overlay = String(!solidAtTop && Math.max(window.scrollY, 0) < 32 && !menuOpen);
+    };
+    // The shared ticker also handles restored scroll positions and throttled tabs.
+    onScroll(updateHeader);
     if (!(trigger instanceof HTMLButtonElement) || !(dialog instanceof HTMLDialogElement)) return;
     let previousOverflow = "";
 
@@ -94,6 +107,7 @@ const isActive = (href: string) => currentPath === href || (href === "/blog" && 
       header.dataset.menuOpen = "true";
       document.body.dataset.menuOpen = "true";
       document.body.style.overflow = "hidden";
+      updateHeader();
     });
     const closeButton = dialog.querySelector("[data-menu-close]");
     if (closeButton instanceof HTMLButtonElement) {
@@ -120,6 +134,7 @@ const isActive = (href: string) => currentPath === href || (href === "/blog" && 
       header.dataset.menuOpen = "false";
       document.body.dataset.menuOpen = "false";
       document.body.style.overflow = previousOverflow;
+      updateHeader();
       if (trigger.getClientRects().length) trigger.focus({ preventScroll: true });
     });
     window.matchMedia("(min-width: 1001px)").addEventListener("change", event => {

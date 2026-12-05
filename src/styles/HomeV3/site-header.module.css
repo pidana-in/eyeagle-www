@@ -11,14 +11,30 @@
   position: fixed;
   z-index: 100;
   inset: 0 0 auto;
-  border-bottom: 1px solid var(--nav-line);
-  background: var(--nav-surface);
+  isolation: isolate;
+  border-bottom: 1px solid transparent;
+  background: transparent;
   color: var(--nav-text);
   font-family: "Geist", Arial, sans-serif;
 }
+.header::before { position: absolute; z-index: -1; inset: 0 0 -1px; border-bottom: 1px solid var(--nav-line); background: var(--nav-surface); opacity: 1; content: ""; pointer-events: none; transition: opacity var(--motion-duration-ui) ease; }
+.header[data-overlay="true"]::before { opacity: 0; }
+.header[data-overlay="true"] .bar {
+  --nav-text: #f7f7f8;
+  --nav-muted: rgb(255 255 255 / 80%);
+  --nav-link-hover: #fff;
+  --nav-hover: rgb(255 255 255 / 14%);
+  --nav-action: #f5f5f6;
+  --nav-action-text: #202124;
+  --nav-action-hover: #d9dce0;
+}
 .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 32px; max-width: 1440px; height: 76px; margin-inline: auto; padding: 12px 32px; }
 .header[data-show-navigation="false"] .bar { display: flex; justify-content: space-between; }
-.brand { display: inline-flex; align-items: center; width: fit-content; min-height: 44px; border-radius: 4px; }
+.brand { display: inline-grid; align-items: center; width: fit-content; min-height: 44px; border-radius: 4px; }
+.brandTone { display: inline-flex; grid-area: 1 / 1; opacity: 1; transition: opacity var(--motion-duration-ui) ease; }
+.brandTone[data-brand-tone="light"] { opacity: 0; }
+.header[data-overlay="true"] .brandTone[data-brand-tone="dark"] { opacity: 0; }
+.header[data-overlay="true"] .brandTone[data-brand-tone="light"] { opacity: 1; }
 .desktopNav { display: flex; align-items: center; gap: 28px; white-space: nowrap; }
 .navLink { display: inline-flex; align-items: center; min-height: 44px; color: var(--nav-muted); font-size: 15px; font-weight: 450; line-height: 20px; transition: color 140ms ease; }
 .desktopAction { justify-self: end; }
@@ -91,6 +107,6 @@
   .bar { gap: 8px; padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cta, .menuButton, .closeButton, .navLink, .mobileLink, .drawer, .drawer::backdrop { transition: none; }
+  .header::before, .brandTone, .cta, .menuButton, .closeButton, .navLink, .mobileLink, .drawer, .drawer::backdrop { transition: none; }
   .cta:active, .menuButton:active, .closeButton:active { transform: none; }
 }
