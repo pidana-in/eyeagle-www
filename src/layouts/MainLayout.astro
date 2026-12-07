@@ -10,6 +10,7 @@ import SitePatterns from "../components/common/SitePatterns.astro";
 import SiteHeader from "../components/HomeV3/SiteHeader.astro";
 import SiteFooter from "../components/HomeV3/SiteFooter.astro";
 import { getAnalyticsPage } from "../utils/analytics";
+import ChristmasCharm from "../components/common/ChristmasCharm.astro";
 
 type SchemaType = "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
 
@@ -215,6 +216,7 @@ const structuredData = JSON.stringify({ "@context": "https://schema.org", "@grap
     {showChrome && <SiteFooter />}
     <slot name="footer" />
     <SitePatterns />
+    {["/", "/app", "/membership", "/protection", "/about-us"].includes(normalizedPath) && <ChristmasCharm />}
 
     <script>
       import "../scripts/analytics";
