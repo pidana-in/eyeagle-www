@@ -1,13 +1,14 @@
 import { onScroll } from "./scroll-ticker";
+import type { AnimationItem } from "lottie-web";
 
-type Flake = { x: number; y: number; radius: number; speed: number; phase: number; opacity: number; settles: boolean };
+type Flake = { x: number; y: number; radius: number; speed: number; phase: number; rotation: number; spin: number; opacity: number; settles: boolean };
 type Shelf = { element: HTMLElement; x: number; y: number; width: number; height: number; roof: Float32Array; snow: Float32Array; visible: boolean };
 
 const BIN = 3;
 const MAX_HEADING_DEPTH = 4;
 const MAX_GROUND_DEPTH = 17;
 
-/** A seasonal, decorative layer. No dependencies, tracking, or network requests. */
+/** Local seasonal artwork and snowfall; the Lottie player loads on demand. */
 export function initChristmasCharm() {
   const root = document.querySelector<HTMLElement>("[data-christmas-charm]");
   const canvas = root?.querySelector<HTMLCanvasElement>("[data-christmas-snow]");
@@ -18,6 +19,34 @@ export function initChristmasCharm() {
 
   const context = canvas.getContext("2d");
   if (!context) return;
+
+  // Draw the crystal once, then reuse the small sprite for every flake.
+  const crystal = document.createElement("canvas");
+  crystal.width = crystal.height = 64;
+  const crystalContext = crystal.getContext("2d");
+  if (!crystalContext) return;
+  crystalContext.translate(32, 32);
+  crystalContext.lineCap = "round";
+  crystalContext.lineJoin = "round";
+  crystalContext.beginPath();
+  for (let arm = 0; arm < 6; arm++) {
+    crystalContext.save();
+    crystalContext.rotate(arm * Math.PI / 3);
+    crystalContext.moveTo(0, 0);
+    crystalContext.lineTo(0, -26);
+    for (const branch of [12, 20]) {
+      crystalContext.moveTo(-6, -branch + 5);
+      crystalContext.lineTo(0, -branch);
+      crystalContext.lineTo(6, -branch + 5);
+    }
+    crystalContext.restore();
+  }
+  crystalContext.strokeStyle = "rgba(109,139,153,0.4)";
+  crystalContext.lineWidth = 4;
+  crystalContext.stroke();
+  crystalContext.strokeStyle = "#fffefa";
+  crystalContext.lineWidth = 2.8;
+  crystalContext.stroke();
 
   const today = new Date();
   const preview = new URLSearchParams(location.search).get("christmas");
@@ -37,6 +66,9 @@ export function initChristmasCharm() {
   let elapsed = 0;
   let nextSanta = 4500;
   let santaAnimation: Animation | undefined;
+  let santaPlayer: AnimationItem | undefined;
+  let santaLoading: Promise<void> | undefined;
+  const santaFetch = new AbortController();
   let reverse = false;
   let resizeTimer: ReturnType<typeof setTimeout> | undefined;
   let disposed = false;
@@ -45,8 +77,9 @@ export function initChristmasCharm() {
   const makeFlake = (scatter = false): Flake => {
     const near = Math.random() > 0.35;
     return { x: Math.random() * width, y: scatter ? Math.random() * height : -8 - Math.random() * 80,
-      radius: near ? 1.3 + Math.random() * 1.9 : 0.6 + Math.random(),
+      radius: near ? 6 + Math.random() * 4 : 2.4 + Math.random() * 2.4,
       speed: near ? 28 + Math.random() * 28 : 15 + Math.random() * 16,
+      rotation: Math.random() * Math.PI * 2, spin: (Math.random() > 0.5 ? 1 : -1) * (0.1 + Math.random() * 0.2),
       phase: Math.random() * Math.PI * 2, opacity: near ? 0.65 + Math.random() * 0.3 : 0.25 + Math.random() * 0.25, settles: near };
   };
 
@@ -138,6 +171,7 @@ export function initChristmasCharm() {
   const updateFlake = (flake: Flake, delta: number) => {
     const oldY = flake.y;
     flake.phase += delta * 0.55;
+    flake.rotation += delta * flake.spin;
     flake.x += (5 + Math.sin(flake.phase) * 9) * delta;
     flake.y += flake.speed * delta;
     if (flake.x > width + 8) flake.x = -8;
@@ -149,7 +183,7 @@ export function initChristmasCharm() {
         if (roof < 0) continue;
         const landing = shelf.y + roof - shelf.snow[bin];
         if (oldY + flake.radius <= landing && flake.y + flake.radius >= landing && landing > 85) {
-          deposit(shelf.snow, bin, MAX_HEADING_DEPTH, flake.radius * 0.45);
+          deposit(shelf.snow, bin, MAX_HEADING_DEPTH, Math.min(1.1, flake.radius * 0.45));
           Object.assign(flake, makeFlake());
           return;
         }
@@ -157,7 +191,7 @@ export function initChristmasCharm() {
     }
     const bin = Math.max(0, Math.min(ground.length - 1, Math.floor(flake.x / BIN)));
     if (flake.y >= height - ground[bin]) {
-      if (flake.settles) deposit(ground, bin, MAX_GROUND_DEPTH, flake.radius * 0.7);
+      if (flake.settles) deposit(ground, bin, MAX_GROUND_DEPTH, Math.min(2, flake.radius * 0.7));
       Object.assign(flake, makeFlake());
     }
   };
@@ -198,21 +232,57 @@ export function initChristmasCharm() {
     paintSnow(0, height, undefined, ground, true);
     for (const flake of flakes) {
       if (moving) updateFlake(flake, delta);
+      context.save();
       context.globalAlpha = flake.opacity;
-      context.beginPath();
-      context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-      context.fillStyle = "#fffefa";
-      context.strokeStyle = "rgba(109,139,153,0.32)";
-      context.lineWidth = 0.5;
-      context.fill();
-      context.stroke();
+      context.translate(flake.x, flake.y);
+      context.rotate(flake.rotation);
+      context.drawImage(crystal, -flake.radius, -flake.radius, flake.radius * 2, flake.radius * 2);
+      context.restore();
     }
     context.globalAlpha = 1;
+  };
+
+  const loadSanta = () => {
+    if (santaLoading) return santaLoading;
+    santaLoading = (async () => {
+      const container = santa.querySelector<HTMLElement>("[data-santa-lottie]");
+      const path = santa.dataset.animationSrc;
+      if (!container || !path) return;
+      try {
+        const [module, response] = await Promise.all([
+          import("lottie-web/build/player/lottie_light"),
+          fetch(path, { signal: santaFetch.signal }),
+        ]);
+        if (!response.ok) throw new Error(`Santa animation returned ${response.status}`);
+        const animationData = await response.json();
+        if (disposed) return;
+        const player = module.default.loadAnimation({
+          container, renderer: "svg", loop: true, autoplay: false, animationData,
+          rendererSettings: { preserveAspectRatio: "xMidYMid meet" },
+        });
+        santaPlayer = player;
+        player.addEventListener("DOMLoaded", () => {
+          if (disposed) return;
+          santa.dataset.ready = "true";
+          if (canRun() && santaAnimation) player.play();
+        });
+        player.addEventListener("data_failed", () => {
+          santa.dataset.ready = "false";
+          player.destroy();
+          if (santaPlayer === player) santaPlayer = undefined;
+        });
+      } catch (error) {
+        // The original image remains available if an asset cannot be loaded.
+        if (!disposed) console.warn("Santa animation unavailable; using the still artwork.", error);
+      }
+    })();
+    return santaLoading;
   };
 
   const flySanta = () => {
     const size = santa.getBoundingClientRect().width;
     santa.dataset.travelling = "true";
+    santaPlayer?.goToAndPlay(0, true);
     // Flight height lives in CSS so it stays above the pause control and
     // respects the safe area at both desktop and mobile sizes.
     const from = reverse ? width + size : -size;
@@ -226,6 +296,7 @@ export function initChristmasCharm() {
       santa.dataset.travelling = "false";
       santaAnimation?.cancel();
       santaAnimation = undefined;
+      santaPlayer?.pause();
       reverse = !reverse;
       nextSanta = elapsed + 55000 + Math.random() * 15000;
     };
@@ -256,10 +327,13 @@ export function initChristmasCharm() {
     frame = 0;
     lastFrame = 0;
     if (canRun()) {
+      void loadSanta();
       santaAnimation?.play();
+      if (santaAnimation) santaPlayer?.play();
       frame = requestAnimationFrame(tick);
     } else {
       santaAnimation?.pause();
+      santaPlayer?.pause();
       // Reduced motion keeps a still winter dusting, with no falling flakes.
       if (motion.matches) {
         context.clearRect(0, 0, width, height);
@@ -278,6 +352,7 @@ export function initChristmasCharm() {
     resizeTimer = setTimeout(() => {
       santaAnimation?.cancel();
       santaAnimation = undefined;
+      santaPlayer?.pause();
       santa.dataset.travelling = "false";
       nextSanta = elapsed + 4500;
       resize();
@@ -310,6 +385,8 @@ export function initChristmasCharm() {
     cancelAnimationFrame(frame);
     clearTimeout(resizeTimer);
     santaAnimation?.cancel();
+    santaFetch.abort();
+    santaPlayer?.destroy();
     menuObserver.disconnect();
     stopScroll();
     toggle.removeEventListener("click", onToggle);
@@ -326,6 +403,7 @@ export function initChristmasCharm() {
     cancelAnimationFrame(frame);
     frame = 0;
     santaAnimation?.pause();
+    santaPlayer?.pause();
     root.dataset.motionPaused = "true";
   };
   const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) sync(); };
