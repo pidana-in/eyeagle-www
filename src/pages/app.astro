@@ -54,7 +54,7 @@ const faqs = [
         <p class={styles.eyebrow}>EyEagle App</p>
         <h1 id="app-title">Your family, connected when it matters.</h1>
         <p class={styles.heroText}>From an SOS to the people responding, Nest keeps everyone connected to what’s happening.</p>
-        <ButtonLink href="#download" size="large" class={styles.heroButton}>Download App <img src={arrowIcon.src} alt="" /></ButtonLink>
+        <ButtonLink href="#download" size="large" class={styles.heroButton} analyticsEvent="download_app_click" analyticsSection="hero">Download App <img src={arrowIcon.src} alt="" /></ButtonLink>
       </div>
       <div class={styles.heroMedia} data-reveal><Image alt="Three Nest app screens showing an SOS, family alerts and response status" class={styles.heroImage} fetchpriority="high" layout="full-width" loading="eager" quality={92} src={heroPhones} /></div>
     </section>
@@ -78,7 +78,7 @@ const faqs = [
     </section>
 
     <section class={styles.download} id="download" aria-labelledby="download-title">
-      <div data-reveal><h2 id="download-title">Everything around them, connected.</h2><p>Nest brings alerts, response, important information and support together in one place.</p><div class={styles.actions}><ButtonLink class={styles.downloadPrimary} href="/store" size="large">Get EyEagle <img src={arrowIcon.src} alt="" /></ButtonLink><ButtonLink class={styles.downloadSecondary} href={appStoreUrl} size="large" target="_blank" rel="noopener noreferrer" variant="inverse">Get App</ButtonLink></div></div>
+      <div data-reveal><h2 id="download-title">Everything around them, connected.</h2><p>Nest brings alerts, response, important information and support together in one place.</p><div class={styles.actions}><ButtonLink class={styles.downloadPrimary} href="/store" size="large">Get EyEagle <img src={arrowIcon.src} alt="" /></ButtonLink><ButtonLink class={styles.downloadSecondary} href={appStoreUrl} size="large" target="_blank" rel="noopener noreferrer" variant="inverse" analyticsEvent="get_app_click" analyticsSection="download">Get App</ButtonLink></div></div>
     </section>
 
     <FAQSection eyebrow="EyEagle Membership" items={faqs} />
