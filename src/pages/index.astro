@@ -92,11 +92,11 @@ const metaDesc = "EyEagle connects parents living independently with trusted fam
       <div class={styles.heroShade}></div>
       <div class={styles.heroContent}>
         <div class={styles.heroCopy}>
-          <h1 id="home-title">You can’t be <em class={styles.heroAccent}>in India</em>.<br />EyEagle always is.</h1>
+          <h1 id="home-title">You can’t always be <em class={styles.heroAccent}>in India</em>.<br />EyEagle can.</h1>
           <p>An emergency response system for parents living alone. 24x7, 365 Days.</p>
         </div>
         <div class={styles.actions}>
-          <ButtonLink class={styles.primaryButton} href="/store" size="large"><span>Get EyEagle</span><img alt="" height="24" src={`${assetRoot}/arrow-outward.svg`} width="24" /></ButtonLink>
+          <ButtonLink class={styles.primaryButton} href="/store" size="large" analyticsEvent="get_eyeagle_click" analyticsSection="hero"><span>Get EyEagle</span><img alt="" height="24" src={`${assetRoot}/arrow-outward.svg`} width="24" /></ButtonLink>
         </div>
       </div>
     </section>
@@ -173,13 +173,13 @@ const metaDesc = "EyEagle connects parents living independently with trusted fam
           ))}
         </div>
       </div>
-      <ButtonLink class={styles.membershipButton} href="/membership" size="large">Explore membership</ButtonLink>
+      <ButtonLink class={styles.membershipButton} href="/membership" size="large" analyticsEvent="explore_membership_click" analyticsSection="membership">Explore membership</ButtonLink>
     </section>
 
     <section class:list={[styles.section, styles.bathroomSection]} aria-labelledby="bathroom-title">
       <div class={styles.bathroomHeader} data-reveal>
         <div><p class={styles.eyebrow}>Bathroom protection</p><h2 id="bathroom-title">Make the Bathroom Safer.</h2></div>
-        <div><p>We assess the space, recommend practical changes and install the improvements your family chooses.</p><ButtonLink class={styles.bathroomButton} href="/protection" size="large">Explore bathroom protection</ButtonLink></div>
+        <div><p>We assess the space, recommend practical changes and install the improvements your family chooses.</p><ButtonLink class={styles.bathroomButton} href="/protection" size="large" analyticsEvent="explore_bathroom_protection_click" analyticsSection="bathroom_protection">Explore bathroom protection</ButtonLink></div>
       </div>
       <div class={styles.bathroomStage} data-reveal>
         <img alt="An older Indian woman using professionally installed bathroom safety supports" decoding="async" height="2160" loading="lazy" src={`${assetRoot}/bathroom-safety-opt.webp`} width="3840" />
@@ -219,7 +219,7 @@ const metaDesc = "EyEagle connects parents living independently with trusted fam
           <p class={styles.finalCtaEyebrow}>Before the emergency</p>
           <h2 id="final-cta-title">Put the Response Plan in Place.</h2>
           <p class={styles.finalCtaSupport}>Connect the people, preferences and support your parents may need—before they need it.</p>
-          <div class={styles.actions}><ButtonLink class={styles.primaryButton} href="/store" size="large"><span>Get EyEagle</span><img alt="" height="24" src={`${assetRoot}/arrow-outward.svg`} width="24" /></ButtonLink><ButtonLink class={styles.finalSecondaryButton} href="/contact" size="large" variant="inverse">Talk to the team</ButtonLink></div>
+          <div class={styles.actions}><ButtonLink class={styles.primaryButton} href="/store" size="large" analyticsEvent="get_eyeagle_click" analyticsSection="banner_bottom"><span>Get EyEagle</span><img alt="" height="24" src={`${assetRoot}/arrow-outward.svg`} width="24" /></ButtonLink><ButtonLink class={styles.finalSecondaryButton} href="/contact" size="large" variant="inverse">Talk to the team</ButtonLink></div>
         </div>
         <div class={styles.finalNetwork} data-reveal aria-label="EyEagle connects the parent’s home to trusted people, local help and its response team" role="img">
           <svg aria-hidden="true" viewBox="0 0 560 560">

@@ -1,5 +1,6 @@
 ---
 import styles from "../../styles/HomeV3/button-link.module.css";
+import type { CtaEventName } from "../../utils/analytics";
 
 interface Props {
   href: string;
@@ -9,6 +10,8 @@ interface Props {
   tabindex?: number;
   target?: "_blank" | "_self" | "_parent" | "_top";
   rel?: string;
+  analyticsEvent?: CtaEventName;
+  analyticsSection?: string;
 }
 
 const {
@@ -19,9 +22,11 @@ const {
   tabindex,
   target,
   rel,
+  analyticsEvent,
+  analyticsSection,
 } = Astro.props;
 ---
 
-<a class:list={[styles.button, styles[size], className]} data-variant={variant} href={href} tabindex={tabindex} target={target} rel={rel}>
+<a class:list={[styles.button, styles[size], className]} data-variant={variant} data-analytics-event={analyticsEvent} data-analytics-section={analyticsSection} href={href} tabindex={tabindex} target={target} rel={rel}>
   <slot />
 </a>

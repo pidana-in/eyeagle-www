@@ -9,6 +9,7 @@ import "../styles/legacy-theme.css";
 import SitePatterns from "../components/common/SitePatterns.astro";
 import SiteHeader from "../components/HomeV3/SiteHeader.astro";
 import SiteFooter from "../components/HomeV3/SiteFooter.astro";
+import { getAnalyticsPage } from "../utils/analytics";
 import ChristmasCharm from "../components/common/ChristmasCharm.astro";
 
 type SchemaType = "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
@@ -204,17 +205,9 @@ const structuredData = JSON.stringify({ "@context": "https://schema.org", "@grap
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/FavIcon.png" type="image/png" />
     <script type="application/ld+json" is:inline set:html={structuredData}></script>
-
-    <script type="text/partytown" is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${siteMeta.gtmId}`}></script>
-    <script type="text/partytown" is:inline define:vars={{ gtmId: siteMeta.gtmId }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag("js", new Date());
-      gtag("config", gtmId);
-    </script>
   </head>
 
-  <body class:list={["min-h-screen bg-[var(--color-surface)] text-gray-900 antialiased eyeagle-home-v3", bodyClass]}>
+  <body data-analytics-page={getAnalyticsPage(normalizedPath)} class:list={["min-h-screen bg-[var(--color-surface)] text-gray-900 antialiased eyeagle-home-v3", bodyClass]}>
     <a href="#main-content" class="sr-only z-100 rounded bg-[var(--color-surface)] px-4 py-3 text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>
 
     <slot name="header" />
@@ -224,6 +217,10 @@ const structuredData = JSON.stringify({ "@context": "https://schema.org", "@grap
     <slot name="footer" />
     <SitePatterns />
     {["/", "/app", "/membership", "/protection", "/about-us"].includes(normalizedPath) && <ChristmasCharm />}
+
+    <script>
+      import "../scripts/analytics";
+    </script>
 
     <script is:inline>
       const menuButton = document.querySelector("[data-menu-toggle]");
@@ -284,8 +281,9 @@ const structuredData = JSON.stringify({ "@context": "https://schema.org", "@grap
   }
   /* The site header is always on screen, so anchor jumps (and anything that
      pins) must clear it. Tracks the tallest bar (figmaHome) at each width. */
-  :root { --site-header-height: 80px; }
-  @media (max-width: 1080px) { :root { --site-header-height: 64px; } }
+  :root { --site-header-height: 76px; }
+  @media (max-width: 1000px) { :root { --site-header-height: 72px; } }
+  @media (max-width: 600px) { :root { --site-header-height: 68px; } }
   html { scroll-behavior: smooth; scroll-padding-top: calc(var(--site-header-height) + 16px); }
   body { min-height: 100%; overflow-x: hidden; background: var(--color-surface); color: var(--color-text); font-family: var(--type-font-family); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   [hidden] { display: none !important; }
