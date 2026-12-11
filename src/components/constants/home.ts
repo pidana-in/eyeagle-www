@@ -78,6 +78,7 @@ import blogImage42 from "../../assets/Blog/BlogImage42.png";
 import blogImage43 from "../../assets/Blog/BlogImage43.png";
 import blogImage44 from "../../assets/Blog/BlogImage44.png";
 import blogImage45 from "../../assets/Blog/BlogImage45.png";
+import blogImage46 from "../../assets/Blog/BlogImage46.png";
 
 export const bathroomData = [
   {
@@ -445,6 +446,12 @@ export const blogsData = [
     title: "Small Falls & Near-Misses: What Parents Aren’t Telling You",
     desc: "Learn why small falls and near-misses matter, how to talk to parents about home safety, and ways to reduce bathroom fall risks with EyEagle.",
     img: blogImage45,
+  },
+  {
+    slug: "interior-bathroom-locks-are-an-emergency-problem",
+    title: "Bathroom Locks & Aging Parents: An Emergency Risk | EyEagle",
+    desc: "A locked bathroom door can delay help for a parent living alone. See how EyEagle's Door Lock Sensor and 24x7 response team step in.",
+    img: blogImage46,
   },
 ];
 
