@@ -28,7 +28,7 @@ const articleHref = (article: CollectionEntry<"blogs">) => `/blogs/${article.dat
   <main class={styles.main} id="main-content">
     {featured && (
       <section class={styles.featured} aria-labelledby="featured-title" data-reveal data-reveal-visible="false">
-        <a class={styles.featuredLink} href={articleHref(featured)}>
+        <a class={styles.featuredLink} href={articleHref(featured)} data-analytics-event="blog_click" data-analytics-section="featured_article" data-analytics-blog-name={displayTitle(featured.data.title)}>
           <div class={styles.featuredMedia}><Image alt={featured.data.title} class={styles.fillImage} fetchpriority="high" layout="full-width" loading="eager" quality={84} src={featured.data.img} /></div>
           <div class={styles.featuredCopy}>
             <div class={styles.meta}><span>Featured</span><time datetime={featured.data.date.toISOString()}>{formatDate(featured.data.date)}</time></div>
@@ -50,7 +50,7 @@ const articleHref = (article: CollectionEntry<"blogs">) => `/blogs/${article.dat
       <div class={styles.storyGrid}>
         {stories.map((article, index) => (
           <article data-blog-story data-search={`${article.data.title} ${article.data.desc ?? ""}`.toLowerCase()} data-category={blogTopic(article.data.title)} class={styles.story} data-reveal data-reveal-visible="false" style={`--reveal-delay: ${Math.min(index % 3, 2) * 70}ms`}>
-            <a href={articleHref(article)}>
+            <a href={articleHref(article)} data-analytics-event="blog_click" data-analytics-section="article_grid" data-analytics-blog-name={displayTitle(article.data.title)}>
               <div class={styles.storyMedia}><Image alt={article.data.title} class={styles.fillImage} layout="full-width" src={article.data.img} /></div>
               <div class={styles.storyCopy}>
                 <div class={styles.storyMeta}><time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time><span>{article.data.author}</span></div>
@@ -69,7 +69,7 @@ const articleHref = (article: CollectionEntry<"blogs">) => `/blogs/${article.dat
 
     <section class={styles.closing} aria-labelledby="closing-title" data-reveal data-reveal-visible="false">
       <div><p class={styles.eyebrow}>A safer home starts here</p><h2 id="closing-title">Put a clear response behind one simple press.</h2></div>
-      <div class={styles.closingActions}><ButtonLink href="/store" size="large">Configure your kit</ButtonLink></div>
+      <div class={styles.closingActions}><ButtonLink href="/store" size="large" analyticsEvent="configure_your_kit_click" analyticsSection="bottom_banner">Configure your kit</ButtonLink></div>
     </section>
   </main>
   <SiteFooter slot="footer" />

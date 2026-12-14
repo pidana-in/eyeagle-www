@@ -1,6 +1,8 @@
 allowBuilds:
+  '@firebase/util': true
   '@parcel/watcher': true
   esbuild: true
+  protobufjs: true
   sharp: true
 autoInstallPeers: false
 minimumReleaseAgeExclude:

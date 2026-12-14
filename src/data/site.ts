@@ -9,7 +9,6 @@ export const siteMeta = {
   legalName: "PIDANA Technologies Pvt. Ltd.",
   defaultSocialImageAlt:
     "EyEagle home safety system supporting older adults and their families",
-  gtmId: "G-7HPVGH0CKQ",
 };
 
 export const navLinks = [

@@ -106,7 +106,7 @@ const articleHref = (entry: CollectionEntry<"blogs">) => `/blogs/${entry.data.sl
       <div class={styles.relatedGrid}>
         {relatedBlogs.map((item) => (
           <article class={styles.relatedStory}>
-            <a href={articleHref(item)}>
+            <a href={articleHref(item)} data-analytics-event="blog_click" data-analytics-section="related_articles" data-analytics-blog-name={displayTitle(item.data.title)}>
               <div class={styles.relatedMedia}><Image src={item.data.img} alt={item.data.title} class={styles.fillImage} layout="full-width" /></div>
               <time datetime={item.data.date.toISOString()}>{formatDate(item.data.date)}</time>
               <h3>{displayTitle(item.data.title)}</h3>

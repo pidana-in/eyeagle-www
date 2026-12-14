@@ -5,7 +5,7 @@
   "private": true,
   "packageManager": "pnpm@11.15.1",
   "engines": {
-    "node": ">=24.0.0 <25",
+    "node": ">=24.12.0 <25",
     "pnpm": ">=11.15.1 <12"
   },
   "scripts": {
@@ -22,13 +22,13 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.1",
     "@astrojs/netlify": "^8.2.6",
-    "@astrojs/partytown": "^2.1.8",
     "@astrojs/sitemap": "^3.7.4",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "@fontsource/instrument-serif": "^5.3.0",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.5",
+    "firebase": "^13.4.0",
     "lottie-web": "^5.13.0",
     "nodemailer": "^10.0.11",
     "tailwindcss": "^4.3.3"

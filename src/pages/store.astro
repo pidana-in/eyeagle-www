@@ -166,7 +166,7 @@ const faqItems = [
         <p class={styles.barName} data-bar-name>EyEagle Home System</p>
         <p class={styles.barPrice}><s class={styles.wasPrice} data-total-original data-inr={defaultTotalInr} hidden>{defaultTotal}</s> <strong data-total-price data-inr={defaultTotalInr}>{defaultTotal}</strong> <span>+ GST <small class={styles.inrAlt} data-total-price data-inr-alt={defaultTotalInr} data-suffix=" + GST" hidden></small></span></p>
         {orderingOpen ? (
-          <a class={styles.barAction} data-checkout href={defaultPurchase.checkoutUrl}><span class={styles.barActionLong}>Continue to checkout</span><span class={styles.barActionShort}>Checkout</span></a>
+          <a class={styles.barAction} data-checkout href={defaultPurchase.checkoutUrl} data-analytics-event="continue_to_checkout_click" data-analytics-section="sticky_bar"><span class={styles.barActionLong}>Continue to checkout</span><span class={styles.barActionShort}>Checkout</span></a>
         ) : (
           <a class={styles.barAction} href="#availability"><span class={styles.barActionLong}>Get availability updates</span><span class={styles.barActionShort}>Notify me</span></a>
         )}
@@ -341,7 +341,7 @@ const faqItems = [
           <p class={styles.summaryTotal}><s class={styles.wasPrice} data-total-original data-inr={defaultTotalInr} hidden>{defaultTotal}</s><strong data-total-price data-inr={defaultTotalInr}>{defaultTotal}</strong><span>+ GST · <span data-total-with-gst data-inr={defaultWithGstInr}>{defaultWithGst}</span> total with GST</span><small class={styles.inrAlt} data-total-price data-inr-alt={defaultTotalInr} data-suffix=" + GST" hidden></small></p>
           {orderingOpen ? (
             <>
-              <form class={styles.discountForm} data-discount-form novalidate>
+              <form class={styles.discountForm} data-discount-form data-analytics-event="apply_discount_click" data-analytics-section="order_summary" novalidate>
                 <label for="discount-code">Discount code</label>
                 <div class={styles.formRow}>
                   <input aria-describedby="discount-status" autocapitalize="characters" autocomplete="off" id="discount-code" maxlength="50" name="code" placeholder="Enter code" spellcheck="false" type="text" />
@@ -349,7 +349,7 @@ const faqItems = [
                 </div>
                 <p class={styles.formStatus} data-discount-status id="discount-status" role="status"></p>
               </form>
-              <a class={styles.primaryAction} data-checkout href={defaultPurchase.checkoutUrl}>Continue to checkout <span aria-hidden="true">↗</span></a>
+              <a class={styles.primaryAction} data-checkout href={defaultPurchase.checkoutUrl} data-analytics-event="continue_to_checkout_click" data-analytics-section="order_summary">Continue to checkout <span aria-hidden="true">↗</span></a>
               <p class={styles.checkoutError} data-config-error role="alert" hidden>We couldn’t prepare checkout for this configuration. Please review your choices or contact us.</p>
             </>
           ) : (
