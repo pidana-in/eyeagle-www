@@ -33,7 +33,7 @@ The [Website_V1 event sheet](https://docs.google.com/spreadsheets/d/1pLWl9QS4LXc
 
 `apply_discount_click` fires when a visitor submits a correctly formatted code using Apply or Enter in the store's discount box. It records an attempt, before Shopify checks whether the code is valid. The code is trimmed and uppercased, with the same 50-character limit and letters/digits/dashes/underscores accepted by the store. Empty or malformed entries, Remove, and codes restored automatically from a link or session do not send this event.
 
-Both live Get App buttons use `get_app_click`: About Us (`page: about`, `section: closing`) and the App page's App Store link (`page: app`, `section: download`). This replaces the former `get_ios_app_click` name for the App Store button. The separate Download App hero button keeps `download_app_click`. The blog listing's Configure your kit button uses `configure_your_kit_click` with `page: blog` and `section: bottom_banner`.
+Both live Get App buttons use `get_app_click`: About Us (`page: about`, `section: closing`) and the App page's OneLink download link (`page: app`, `section: download`). This replaces the former `get_ios_app_click` name. The separate Download App hero button keeps `download_app_click`. The blog listing's Configure your kit button uses `configure_your_kit_click` with `page: blog` and `section: bottom_banner`.
 
 `blog_click` records clicks on the featured story (`page: blog`, `section: featured_article`), article cards (`page: blog`, `section: article_grid`) and related stories (`page: blog_article`, `section: related_articles`). Each sends the clicked article's displayed title as `blog_name`, with whitespace normalized and a 100-character maximum following [GA4 collection limits](https://support.google.com/analytics/answer/9267744). The event is emitted on an article-opening click, including middle-click, rather than on display or scrolling.
 
@@ -41,12 +41,12 @@ On Contact, Discuss a partnership uses `discuss_a_partnership_click` in `partner
 
 The seven bottom-banner purchase/contact placements use `section: banner_bottom` to match the event sheet. The About Us Get App button retains `closing`, and the blog Configure your kit button retains `bottom_banner`, as specified in their individual sheet rows. Shared header/footer events send the current page name; shared footer button names follow the rendered footer variant.
 
-Set these two public variables in `.env.local` for local development, and in the appropriate Netlify deployment environment for staging or production:
+Set these two public variables in `.env.local` for local development, and in the hosting build environment for dev or production. On the existing Node dev deployment, the build file is `/srv/eyeagle/current/.env.production.local`:
 
-| Variable | Staging (`shop-dev.eyeagle.ai`) | Production (`eyeagle.ai`) |
+| Variable | Dev (`shop-dev.eyeagle.ai`) | Production (`eyeagle.ai`) |
 | --- | --- | --- |
-| `PUBLIC_FIREBASE_APP_ID` | `1:654054879812:web:8182098d8a9c1d9240c211` | `1:654054879812:web:3dc1232ab51f7b5440c211` |
-| `PUBLIC_FIREBASE_MEASUREMENT_ID` | `G-2961RM4Q3P` | `G-375DW75E9J` |
+| `PUBLIC_FIREBASE_APP_ID` | `1:654054879812:web:3dc1232ab51f7b5440c211` | `1:654054879812:web:ad2020c8e03c631e40c211` |
+| `PUBLIC_FIREBASE_MEASUREMENT_ID` | `G-375DW75E9J` | `G-9PV2HBM7X8` |
 
 Keep each app ID paired with its measurement ID: Firebase can resolve the stream from the app ID. Astro embeds these public values at build time, so rebuild/redeploy after changing them ([Astro environment variable guide](https://docs.astro.build/en/guides/environment-variables/)). Restart `pnpm dev` after local changes. If either value is missing, Analytics stays disabled and the website continues working; there is no default production stream. `.env.example` lists the required names, and local environment files are ignored by Git.
 
