@@ -1,0 +1,130 @@
+---
+interface Props {
+  class?: string;
+  kind: "sos" | "alert" | "responders";
+}
+
+const { class: className, kind } = Astro.props;
+const screens = "/playground/app-assets/nest-screens";
+const mockups = {
+  sos: {
+    background: "sos-bench",
+    screen: "before-sos",
+    alt: "Tap to send SOS on the EyEagle app’s Shield screen",
+  },
+  alert: {
+    background: "alert-still-life",
+    screen: "device-sos",
+    alt: "The EyEagle app’s red emergency alert screen showing a bathroom SOS",
+  },
+  responders: {
+    background: "responders-still-life",
+    screen: "after-sos",
+    alt: "The EyEagle app showing that an SOS has been triggered",
+  },
+};
+const mockup = mockups[kind];
+---
+
+<div class:list={["proof", className]}>
+  <div class:list={["mockup", kind]}>
+    <img class="background" src={`/playground/membership-assets/composed/${mockup.background}.webp`} width="760" height="570" alt="" loading="lazy" decoding="async" />
+    <div class="handset">
+      <div class="screen">
+        <img src={`${screens}/${mockup.screen}.webp`} width="824" height="1824" alt={mockup.alt} loading="lazy" decoding="async" />
+      </div>
+    </div>
+    {kind === "responders" && (
+      <img class="statusDetail" src={`${screens}/responder-status.webp`} width="904" height="272" alt="The EyEagle app’s responder list showing Cannot Attend, On my way and No Response" loading="lazy" decoding="async" />
+    )}
+  </div>
+</div>
+
+<style>
+  .proof {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    container-type: inline-size;
+  }
+
+  .mockup,
+  .background {
+    position: absolute;
+    inset: 0;
+  }
+
+  .mockup {
+    display: none;
+  }
+
+  :global([data-membership-art="option-2"]) .mockup,
+  :global([data-membership-art="option-3"]) .mockup,
+  :global([data-membership-art="option-4"]) .mockup {
+    display: block;
+  }
+
+  .background {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .handset {
+    --bezel: clamp(3px, 1.65cqw, 6px);
+    --device-radius: clamp(12px, 7.5cqw, 28px);
+    position: absolute;
+    width: 54%;
+    padding: var(--bezel);
+    border: 1px solid rgb(240 228 212 / 56%);
+    border-radius: var(--device-radius);
+    background: linear-gradient(145deg, #534d47, #211e1d 32%, #151416 68%, #61544b);
+    box-shadow: 7px 11px 16px rgb(23 15 10 / 43%);
+  }
+
+  .alert .handset {
+    top: -22%;
+    left: 50%;
+    transform: translateX(-50%) rotate(-13deg);
+  }
+
+  .sos .handset {
+    top: 50%;
+    left: 57%;
+    width: 56%;
+    transform: translate(-50%, -50%) rotate(9deg);
+  }
+
+  .screen {
+    overflow: hidden;
+    border: 1px solid #191617;
+    border-radius: calc(var(--device-radius) - var(--bezel));
+    background: #ff3645;
+  }
+
+  .sos .screen {
+    background: #f2f1ef;
+  }
+
+  .screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .responders .handset {
+    top: -13%;
+    right: 18%;
+    width: 48%;
+    transform: rotate(13deg);
+  }
+
+  .statusDetail {
+    position: absolute;
+    inset: 46% 6% auto;
+    width: 88%;
+    height: auto;
+    filter: drop-shadow(2px 6px 6px rgb(23 15 10 / 36%));
+    transform: rotate(-6deg);
+  }
+</style>

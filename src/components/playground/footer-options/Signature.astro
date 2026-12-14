@@ -1,0 +1,21 @@
+---
+import { playgroundRoutes as routes } from "../routes";
+import Brand from "./Brand.astro";
+import Arrow from "./Arrow.astro";
+import Groups from "./Groups.astro";
+import Legal from "./Legal.astro";
+import styles from "./footer-options.module.css";
+---
+<footer class={styles.footer} data-direction="signature" aria-label="EyEagle footer">
+  <div class={styles.inner}>
+    <div class={styles.signatureMain}>
+      <div class={styles.signatureIntro}>
+        <h2 class={styles.signatureTitle}>For the people<br />who mean everything.</h2>
+        <a class={styles.textAction} href={routes.store}>Become a member <Arrow /></a>
+      </div>
+      <Groups />
+    </div>
+    <div class={styles.signatureMark}><Brand large /></div>
+    <Legal />
+  </div>
+</footer>

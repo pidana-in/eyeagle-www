@@ -1,0 +1,211 @@
+---
+import MainLayout from "../../components/playground/homepage/layouts/MainLayout.astro";
+import ButtonLink from "../../components/playground/homepage/components/HomeV3/ButtonLink.astro";
+import arrowIcon from "../../components/playground/app/assets/arrow-up-right.svg";
+import styles from "../../components/playground/checkout/checkout-study.module.css";
+
+// Content and payment links from src/pages/plan.astro.
+const plans = [
+  {
+    id: "peace",
+    name: "Peace Of Mind",
+    badge: "Best long-term value",
+    upfront: "₹44,999",
+    upfrontCompare: "₹59,999",
+    savings: "₹15,000 off",
+    monthly: "₹999",
+    monthlyCompare: "₹1,299",
+    description: "For families who want the lowest monthly cost and long-term coverage.",
+    total: "₹80,963",
+    commitmentTitle: "No lock-in.",
+    commitmentCopy: "Cancel your monthly coverage anytime.",
+    cta: "Continue with Peace Of Mind",
+    href: "https://payments.cashfree.com/forms/eyeagle-ultimate",
+  },
+  {
+    id: "easy",
+    name: "Easy Start",
+    badge: "Lower upfront cost",
+    upfront: "₹24,999",
+    upfrontCompare: "₹39,999",
+    savings: "₹15,000 off",
+    monthly: "₹1,999",
+    monthlyCompare: "₹2,499",
+    description: "For families who want to begin with a smaller upfront payment.",
+    total: "₹96,963",
+    commitmentTitle: "12-month commitment.",
+    commitmentCopy: "Cancel anytime after month 12.",
+    cta: "Continue with Easy Start",
+    href: "https://shop.eyeagle.ai/products/eyeagle-package-prevention-app",
+  },
+] as const;
+
+const included = [
+  {
+    title: "Prevention kit",
+    description: "Grab bars, anti-skid mats, grip tape, corner guards and bathroom safety accessories based on audit needs.",
+  },
+  {
+    title: "SOS system",
+    description: "Bathroom SOS button, home alarm unit, emergency trigger, 4G connectivity and connected safety alerts.",
+  },
+  {
+    title: "Family support",
+    description: "EyEagle app access, trusted circle alerts, support team backup, maintenance and annual safety re-audit.",
+  },
+] as const;
+
+const trustItems = [
+  ["Free shipping", "across India"],
+  ["Professional", "installation support"],
+  ["18-month", "hardware warranty"],
+  ["24/7", "support"],
+] as const;
+
+const defaultPlan = plans[0];
+---
+
+<MainLayout
+  title="EyEagle Checkout | Select your plan"
+  desc="Choose an EyEagle bathroom safety kit membership plan for home protection, SOS alerts and app support."
+>
+  <main class:list={[styles.main, "study-paper-surface"]} id="main-content">
+    <section class={styles.hero} aria-labelledby="checkout-title">
+      <div class={styles.heroCopy} data-reveal>
+        <p class={styles.eyebrow}>EyEagle Bathroom Safety Kit</p>
+        <h1 id="checkout-title">
+          <span>One kit.</span>
+          <span><em>Two ways</em> to pay.</span>
+        </h1>
+        <p class={styles.heroDescription}>Both plans include the SOS alarm, bathroom safety accessories, installation guidance and family app support.</p>
+      </div>
+    </section>
+
+    <section class={styles.checkout} aria-label="Choose a plan">
+      <fieldset class={styles.plans} data-reveal>
+        <legend class={styles.srOnly}>Payment plan</legend>
+        {plans.map((plan, index) => (
+          <label class={styles.plan} data-plan={plan.id}>
+            <input
+              type="radio"
+              name="plan"
+              value={plan.id}
+              checked={index === 0}
+              data-name={plan.name}
+              data-upfront={plan.upfront}
+              data-monthly={plan.monthly}
+              data-total={plan.total}
+              data-commitment={`${plan.commitmentTitle} ${plan.commitmentCopy}`}
+              data-cta={plan.cta}
+              data-href={plan.href}
+            />
+            <span class={styles.planTop}>
+              <span class={styles.planName}>
+                <strong>{plan.name}</strong>
+                <span class={styles.badge}>{plan.badge}</span>
+              </span>
+              <i class={styles.radio} aria-hidden="true"></i>
+            </span>
+
+            <span class={styles.price}>
+              <strong>{plan.upfront}</strong>
+              <s>{plan.upfrontCompare}</s>
+              <span class={styles.saving}>{plan.savings}</span>
+            </span>
+            <span class={styles.priceNote}>one-time setup</span>
+
+            <span class={styles.monthly}>
+              <strong>+ {plan.monthly}</strong>
+              <s>{plan.monthlyCompare}</s>
+              <span>/ month ongoing safety coverage</span>
+            </span>
+
+            <span class={styles.planMeta}>
+              <span><b>{plan.commitmentTitle}</b> {plan.commitmentCopy}</span>
+              <span>{plan.description}</span>
+            </span>
+
+            <span class={styles.total}>
+              <span>3-year total</span>
+              <strong>{plan.total}</strong>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+
+      <aside class={styles.summary} aria-labelledby="summary-title" data-reveal>
+        <div class={styles.summaryMedia} aria-hidden="true"></div>
+        <p class={styles.eyebrow}>Your order</p>
+        <h2 id="summary-title" data-summary="name">{defaultPlan.name}</h2>
+        <dl class={styles.lines}>
+          <div><dt>Bathroom Safety Kit setup</dt><dd data-summary="upfront">{defaultPlan.upfront}</dd></div>
+          <div><dt>Safety coverage</dt><dd><span data-summary="monthly">{defaultPlan.monthly}</span> / month</dd></div>
+          <div><dt>Shipping</dt><dd>Free</dd></div>
+          <div class={styles.dueToday}><dt>Due today</dt><dd data-summary="upfront">{defaultPlan.upfront}</dd></div>
+        </dl>
+        <p class={styles.summaryNote}>
+          <span data-summary="commitment">{defaultPlan.commitmentTitle} {defaultPlan.commitmentCopy}</span>
+          3-year total <span data-summary="total">{defaultPlan.total}</span>.
+        </p>
+        <ButtonLink class={styles.primaryButton} href={defaultPlan.href} size="large" target="_blank" rel="noopener noreferrer">
+          <span data-summary="cta">{defaultPlan.cta}</span> <img src={arrowIcon.src} width="20" height="20" alt="" />
+        </ButtonLink>
+        <p class={styles.fine}>All prices inclusive of 18% GST.</p>
+      </aside>
+    </section>
+
+    <section class={styles.section} id="included" aria-labelledby="included-title">
+      <header class={styles.sectionHeading} data-reveal>
+        <p class={styles.eyebrow}>Included with either plan</p>
+        <h2 id="included-title">Same protection in both plans.</h2>
+        <p>Whichever payment plan you pick, EyEagle sets up the same bathroom safety kit and keeps the same emergency coverage active.</p>
+      </header>
+      <div class={styles.featureGrid}>
+        {included.map((item) => (
+          <article class={styles.feature} data-reveal>
+            <div class={styles.featureMedia} aria-hidden="true"></div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class={styles.trust} aria-label="Plan support details" data-reveal>
+      {trustItems.map(([title, copy]) => (
+        <div><strong>{title}</strong><span>{copy}</span></div>
+      ))}
+    </section>
+  </main>
+</MainLayout>
+
+<script>
+  const inputs = document.querySelectorAll<HTMLInputElement>('input[name="plan"]');
+  const button = document.querySelector<HTMLAnchorElement>('[data-summary="cta"]')?.closest("a");
+
+  const render = (input: HTMLInputElement) => {
+    const data = input.dataset;
+    for (const key of ["name", "upfront", "monthly", "total", "commitment", "cta"] as const) {
+      document.querySelectorAll(`[data-summary="${key}"]`).forEach((el) => { el.textContent = data[key] ?? ""; });
+    }
+    if (button && data.href) button.href = data.href;
+  };
+
+  inputs.forEach((input) => input.addEventListener("change", () => input.checked && render(input)));
+
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  if (!reducedMotion.matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.removeAttribute("data-reveal-pending");
+        observer.unobserve(target);
+      }
+    }, { threshold: 0.1 });
+
+    for (const element of document.querySelectorAll("[data-reveal]")) {
+      element.setAttribute("data-reveal-pending", "");
+      observer.observe(element);
+    }
+  }
+</script>

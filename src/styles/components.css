@@ -1,0 +1,279 @@
+@layer components {
+  .ey-container {
+    width: min(100% - (var(--ey-page-padding-mobile) * 2), var(--ey-container-wide));
+    margin-inline: auto;
+  }
+
+  .ey-container-page {
+    width: min(100% - (var(--ey-page-padding-mobile) * 2), var(--ey-container-page));
+    margin-inline: auto;
+  }
+
+  .ey-section {
+    padding-block: var(--ey-space-20);
+    padding-inline: var(--ey-page-padding-mobile);
+  }
+
+  .ey-section-y {
+    padding-block: var(--ey-section-y);
+  }
+
+  .ey-section-y-tight {
+    padding-block: var(--ey-section-y-tight);
+  }
+
+  .ey-section-b {
+    padding-bottom: var(--ey-section-y);
+  }
+
+  .ey-section-t-tight {
+    padding-top: var(--ey-section-y-tight);
+  }
+
+  .ey-section-header-gap {
+    margin-bottom: var(--ey-section-header-gap);
+  }
+
+  .ey-section-anchor-gap {
+    padding-top: var(--ey-section-anchor-gap);
+  }
+
+  .ey-text-brand {
+    color: var(--ey-color-brand-primary);
+  }
+
+  .ey-text-primary {
+    color: var(--ey-color-text-primary);
+  }
+
+  .ey-text-secondary {
+    color: var(--ey-color-text-secondary);
+  }
+
+  .ey-text-tertiary {
+    color: var(--ey-color-text-tertiary);
+  }
+
+  .ey-text-inverse {
+    color: var(--ey-color-text-inverse);
+  }
+
+  .ey-text-inverse-muted {
+    color: var(--ey-color-text-inverse-muted);
+  }
+
+  .ey-bg-default {
+    background: var(--ey-color-bg-default);
+  }
+
+  .ey-bg-page {
+    background: var(--ey-color-bg-page);
+  }
+
+  .ey-bg-warm {
+    background: var(--ey-color-bg-warm);
+  }
+
+  .ey-bg-dark {
+    background: var(--ey-color-bg-dark);
+  }
+
+  .ey-bg-black {
+    background: var(--ey-color-bg-black);
+  }
+
+  .ey-bg-brand {
+    background: var(--ey-color-brand-primary);
+  }
+
+  .ey-bg-brand-soft {
+    background: var(--ey-color-brand-primary-soft);
+  }
+
+  .ey-border-subtle {
+    border-color: var(--ey-color-border-subtle);
+  }
+
+  .ey-radius-sm {
+    border-radius: var(--ey-radius-sm);
+  }
+
+  .ey-radius-md {
+    border-radius: var(--ey-radius-md);
+  }
+
+  .ey-radius-lg {
+    border-radius: var(--ey-radius-lg);
+  }
+
+  .ey-radius-xl {
+    border-radius: var(--ey-radius-xl);
+  }
+
+  .ey-radius-2xl {
+    border-radius: var(--ey-radius-2xl);
+  }
+
+  .ey-radius-pill {
+    border-radius: var(--ey-radius-pill);
+  }
+
+  .ey-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ey-space-2);
+    min-height: 2.5rem;
+    padding: var(--ey-space-2) var(--ey-space-5);
+    border: 1px solid transparent;
+    border-radius: var(--ey-radius-pill);
+    font-family: var(--ey-font-sans);
+    font-size: var(--ey-type-button-size);
+    font-weight: var(--ey-font-medium);
+    line-height: var(--ey-type-button-line);
+    letter-spacing: var(--ey-tracking-default);
+    transition:
+      background-color var(--ey-duration-base) var(--ey-ease-standard),
+      border-color var(--ey-duration-base) var(--ey-ease-standard),
+      color var(--ey-duration-base) var(--ey-ease-standard);
+  }
+
+  .ey-button.ey-type-home-button {
+    font-size: var(--ey-type-home-button-size);
+    font-weight: var(--ey-type-home-button-weight);
+    line-height: var(--ey-type-home-button-line);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  .ey-button:focus-visible,
+  .ey-input:focus-visible {
+    outline: 2px solid var(--ey-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .ey-button-primary {
+    background: var(--ey-color-brand-primary);
+    color: var(--ey-color-text-inverse);
+  }
+
+  .ey-button-primary:hover {
+    background: var(--ey-color-brand-primary-hover);
+  }
+
+  .ey-button-secondary {
+    background: var(--ey-color-bg-default);
+    border-color: var(--ey-color-border-subtle);
+    color: var(--ey-color-text-primary);
+  }
+
+  .ey-card {
+    background: var(--ey-color-bg-default);
+    border: 1px solid var(--ey-card-border);
+    border-radius: var(--ey-card-radius);
+    box-shadow: var(--ey-card-shadow);
+  }
+
+  .ey-surface-raised {
+    box-shadow: var(--ey-shadow-raised);
+  }
+
+  .ey-image-raised {
+    box-shadow: var(--ey-shadow-image);
+  }
+
+  .ey-input {
+    width: 100%;
+    min-height: 3rem;
+    padding: var(--ey-space-3) var(--ey-space-4);
+    border: 1px solid var(--ey-color-border-input);
+    border-radius: var(--ey-radius-md);
+    background: var(--ey-color-bg-default);
+    color: var(--ey-color-text-primary);
+    font-family: var(--ey-font-sans);
+    font-size: var(--ey-type-body-tight-size);
+    line-height: var(--ey-type-body-tight-line);
+  }
+
+  .ey-input::placeholder {
+    color: var(--ey-color-text-tertiary);
+  }
+
+  .ey-section-reveal,
+  .ey-reveal,
+  .ey-reveal-scale {
+    opacity: 0;
+    will-change: opacity, transform;
+  }
+
+  .ey-section-reveal {
+    transform: translate3d(0, var(--ey-space-8), 0);
+    transition:
+      opacity 900ms var(--ey-ease-standard),
+      transform 900ms var(--ey-ease-standard);
+  }
+
+  .ey-reveal {
+    transform: translate3d(0, var(--ey-space-5), 0);
+    transition:
+      opacity 700ms var(--ey-ease-standard),
+      transform 700ms var(--ey-ease-standard);
+  }
+
+  .ey-reveal-scale {
+    transform: translate3d(0, var(--ey-space-4), 0) scale(0.985);
+    transition:
+      opacity 760ms var(--ey-ease-standard),
+      transform 760ms var(--ey-ease-standard);
+  }
+
+  .ey-section-reveal.is-visible,
+  .ey-reveal.is-visible,
+  .ey-reveal-scale.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  @layer components {
+    .ey-reveal,
+    .ey-section-reveal,
+    .ey-reveal-scale {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      will-change: auto;
+    }
+  }
+}
+
+@media (min-width: 48rem) {
+  @layer components {
+    .ey-container,
+    .ey-container-page {
+      width: min(100% - (var(--ey-page-padding-tablet) * 2), var(--ey-container-wide));
+    }
+  }
+}
+
+@media (min-width: 64rem) {
+  @layer components {
+    .ey-container,
+    .ey-container-page {
+      width: min(100% - (var(--ey-page-padding-desktop) * 2), var(--ey-container-wide));
+    }
+
+    .ey-container-page {
+      max-width: var(--ey-container-page);
+    }
+
+    .ey-section {
+      padding-block: var(--ey-space-25);
+      padding-inline: var(--ey-page-padding-desktop);
+    }
+  }
+}

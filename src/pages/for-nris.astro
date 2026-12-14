@@ -1,0 +1,1198 @@
+---
+import { Image } from "astro:assets";
+
+import MainLayout from "../layouts/MainLayout.astro";
+import { bookCallHref } from "../data/site";
+import HeroImage from "../assets/Aboutus/about-new-cta.png";
+import PreparedImage from "../assets/Aboutus/about-new-hero.png";
+import SeniorImage from "../assets/Protection/SeniorParent.png";
+
+const metaTitle = "For NRIs | A Local Safety Plan for Parents in India";
+const metaDesc =
+  "EyEagle helps families abroad prepare a safer home, a physical SOS route, and a clear local response plan for parents living in India.";
+
+const storySteps = [
+  ["2:13 AM", "Three missed calls from home"],
+  ["2:16 AM", "Riya calls the neighbour upstairs"],
+  ["2:22 AM", "Building security looks for a spare key"],
+  ["2:31 AM", "Her brother wakes in New York"],
+  ["2:46 AM", "A last-minute flight search opens"],
+];
+
+const preparedChapters = [
+  {
+    title: "Prevent",
+    body: "EyEagle audits the actual home and installs only the safety protection it needs.",
+  },
+  {
+    title: "Respond",
+    body: "Your parent has a physical SOS route that does not depend on finding or unlocking a smartphone.",
+  },
+  {
+    title: "Coordinate",
+    body: "Family and agreed local contacts receive the alert first. EyEagle support is the escalation backup if the trusted circle does not respond.",
+  },
+];
+
+const handoffSteps = [
+  ["SOS pressed", "Your parent uses the physical SOS route."],
+  ["Circle alerted", "Family and local contacts receive the alert."],
+  ["Response claimed", "Everyone can see who is able to act."],
+  ["EyEagle backup", "Support escalates if the trusted circle stays silent."],
+  ["Family updated", "The circle receives a clear status update."],
+];
+
+const questions = [
+  {
+    question: "What if my parent does not use a smartphone?",
+    answer:
+      "They do not need one to trigger SOS. The physical route is designed for the parent; the app keeps family members and agreed contacts informed.",
+  },
+  {
+    question: "Can this be arranged while I am abroad?",
+    answer:
+      "Yes. The family call, home details, audit, installation, and follow-up can be coordinated remotely with your parent and the local contacts you choose.",
+  },
+  {
+    question: "What if siblings live in different countries?",
+    answer:
+      "They can join the same family circle, receive the same alert, and see who has responded instead of coordinating across separate message threads.",
+  },
+];
+---
+
+<MainLayout title={metaTitle} desc={metaDesc} footerClass="nri-footer">
+  <div class="nri-page">
+    <section class="nri-hero nri-shell" aria-labelledby="nri-title">
+      <Image
+        src={HeroImage}
+        alt="An adult son sharing a quiet moment with his mother at home"
+        class="nri-hero-image"
+        priority
+      />
+      <div class="nri-hero-shade"></div>
+      <div class="nri-hero-copy">
+        <p class="nri-eyebrow nri-eyebrow-light">For families abroad</p>
+        <h1 id="nri-title">Care for them.<br />From wherever you are.</h1>
+        <p class="nri-lede">
+          When a parent lives alone in India, a missed call can become hours of
+          uncertainty. EyEagle gives their home a local safety and SOS plan
+          before you need an emergency flight.
+        </p>
+        <div class="nri-actions">
+          <a class="nri-button nri-button-primary" href={bookCallHref}>
+            Book a family call
+          </a>
+          <a class="nri-button nri-button-glass" href="#prepared-plan">
+            See how the plan works
+          </a>
+        </div>
+      </div>
+      <ul class="nri-hero-proof" aria-label="EyEagle assurances">
+        <li><span>01</span> India-local team</li>
+        <li><span>02</span> Built for timezones</li>
+        <li><span>03</span> Privacy by design</li>
+      </ul>
+    </section>
+
+    <section class="nri-section nri-story-section" aria-labelledby="story-title">
+      <div class="nri-container">
+        <div class="nri-section-heading">
+          <div>
+            <p class="nri-eyebrow">A familiar night</p>
+            <h2 id="story-title">2:13 AM, London.<br />Three missed calls from home.</h2>
+          </div>
+          <p class="nri-disclosure">
+            Riya is in London. Her mother lives alone in Kolkata. This fictional
+            sequence combines concerns NRI families commonly describe; it is
+            not a customer testimonial.
+          </p>
+        </div>
+
+        <div class="nri-story-mosaic">
+          <figure class="nri-mosaic-photo nri-reveal">
+            <Image
+              src={PreparedImage}
+              alt="A mother and adult son speaking together in a prepared home"
+            />
+            <figcaption>Distance turns one unanswered call into a chain of guesses.</figcaption>
+          </figure>
+
+          <aside class="nri-story-clock" aria-label="Composite missed-call timeline">
+            <div class="nri-clock-sticky">
+              <p class="nri-clock">2:13</p>
+              <p class="nri-clock-zone">London · overnight</p>
+              <ol>
+                {
+                  storySteps.map(([time, event], index) => (
+                    <li class="nri-story-step" data-story-step>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <div>
+                        <time>{time}</time>
+                        <p>{event}</p>
+                      </div>
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
+          </aside>
+
+          <article class="nri-cost-tile nri-reveal">
+            <p class="nri-eyebrow nri-eyebrow-light">What distance costs</p>
+            <div class="nri-cost-words" aria-label="Time, travel, work, and guilt">
+              <span>Time.</span><span>Travel.</span><span>Work.</span><span>Guilt.</span>
+            </div>
+          </article>
+
+          <blockquote class="nri-quote-tile nri-reveal">
+            “The hardest part of living abroad is not caring less. It is having
+            no first move.”
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="nri-section nri-flight" aria-labelledby="flight-title">
+      <div class="nri-container">
+        <div class="nri-flight-heading">
+          <div>
+            <p class="nri-eyebrow">A better first move</p>
+            <h2 id="flight-title">The flight is not the plan.</h2>
+          </div>
+          <p>
+            Getting their home protected can cost less than one last-minute
+            long-haul flight home.
+          </p>
+        </div>
+
+        <div class="nri-flight-mosaic">
+          <article class="nri-price-panel nri-reveal">
+            <p class="nri-eyebrow nri-eyebrow-light">Plans start at</p>
+            <p class="nri-price">₹24,999</p>
+            <p class="nri-monthly">+ ₹1,999 / month</p>
+            <p class="nri-price-note">One-time setup + ongoing coverage.<br />Prices include 18% GST.</p>
+            <a href="/plan" class="nri-inline-link">Explore plan details <span>↗</span></a>
+          </article>
+
+          <article class="nri-comparison-panel nri-reveal">
+            <span class="nri-comparison-mark">↗</span>
+            <p>
+              The ticket is only the visible cost. Time away from work and
+              hours spent in transit are harder to price.
+            </p>
+          </article>
+
+          <article class="nri-route-panel nri-reveal">
+            <p class="nri-eyebrow">Long-haul context</p>
+            <p>US → India<br />UK → India</p>
+            <small>Not a comparison for Gulf–India routes.</small>
+          </article>
+
+          <article class="nri-qualifier-panel nri-reveal">
+            <p class="nri-eyebrow">Keep the claim honest</p>
+            <p>
+              Airfares vary by route, date, and availability. No fixed airfare
+              amount is assumed here.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="prepared-plan" class="nri-section nri-prepared" aria-labelledby="prepared-title">
+      <div class="nri-container nri-dark-canvas">
+        <div class="nri-prepared-heading">
+          <p class="nri-eyebrow nri-eyebrow-light">The prepared alternative</p>
+          <h2 id="prepared-title">What if the plan already existed before that call?</h2>
+        </div>
+
+        <div class="nri-prepared-layout">
+          <figure class="nri-prepared-image nri-reveal">
+            <Image
+              src={PreparedImage}
+              alt="A family member and parent together in a home fitted for safety"
+            />
+          </figure>
+
+          <ol class="nri-chapters">
+            {
+              preparedChapters.map((chapter, index) => (
+                <li class="nri-chapter nri-reveal">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{chapter.title}</h3>
+                    <p>{chapter.body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="nri-section nri-handoff" aria-labelledby="handoff-title">
+      <div class="nri-container">
+        <div class="nri-section-heading nri-section-heading-narrow">
+          <div>
+            <p class="nri-eyebrow">Show the handoff</p>
+            <h2 id="handoff-title">A clear sequence replaces improvised calls.</h2>
+          </div>
+          <p>
+            Family and local contacts are the first response circle. EyEagle is
+            the escalation backup—not a promise of automatic emergency-service
+            dispatch or a guaranteed arrival time.
+          </p>
+        </div>
+
+        <ol class="nri-handoff-list">
+          {
+            handoffSteps.map(([title, body], index) => (
+              <li class="nri-handoff-step" data-handoff-step>
+                <span class="nri-handoff-index">{String(index + 1).padStart(2, "0")}</span>
+                <div class="nri-handoff-dot"></div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="nri-section nri-dignity" aria-labelledby="dignity-title">
+      <div class="nri-container nri-dignity-grid">
+        <div class="nri-conversation">
+          <p class="nri-eyebrow">Dignity, not surveillance</p>
+          <h2 id="dignity-title">“I don’t want cameras in my home.”</h2>
+          <p class="nri-answer">“There aren’t any.”</p>
+          <p class="nri-dignity-copy">
+            No cameras. No continuous surveillance. No smartphone dependency
+            for the parent. Safety should support independence, not make home
+            feel observed.
+          </p>
+          <ul>
+            <li>Coordinate installation while you are abroad</li>
+            <li>Include siblings across multiple countries</li>
+            <li>Start with a conversation when a parent is hesitant</li>
+          </ul>
+        </div>
+        <figure class="nri-dignity-image nri-reveal">
+          <Image src={SeniorImage} alt="An older adult using a discreet safety grip at home" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="nri-section nri-questions" aria-labelledby="questions-title">
+      <div class="nri-container">
+        <p class="nri-eyebrow">Questions families ask first</p>
+        <h2 id="questions-title">Designed around real family dynamics.</h2>
+        <div class="nri-question-list">
+          {
+            questions.map((item, index) => (
+              <details class="nri-question">
+                <summary>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  {item.question}
+                  <i aria-hidden="true">+</i>
+                </summary>
+                <p>{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="nri-final nri-shell" aria-labelledby="final-title">
+      <Image
+        src={HeroImage}
+        alt="A mother and adult son talking together at home"
+        class="nri-final-image"
+      />
+      <div class="nri-final-shade"></div>
+      <div class="nri-final-copy">
+        <p class="nri-eyebrow nri-eyebrow-light">Plans start at ₹24,999 + coverage</p>
+        <h2 id="final-title">Start with your family, not a package.</h2>
+        <p>
+          Tell us about your parent’s city, living arrangement, home, mobility,
+          and available local contacts. We’ll begin with what your family
+          actually needs.
+        </p>
+        <div class="nri-actions">
+          <a class="nri-button nri-button-primary" href={bookCallHref}>Book a family call</a>
+          <a class="nri-button nri-button-glass" href="/plan">Explore plans</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</MainLayout>
+
+<script>
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!reducedMotion) {
+    document.documentElement.classList.add("has-nri-motion");
+    const heroImage = document.querySelector<HTMLElement>(".nri-hero-image");
+    let ticking = false;
+
+    const driftHero = () => {
+      if (heroImage) {
+        const drift = Math.min(window.scrollY * 0.035, 30);
+        heroImage.style.setProperty("--hero-drift", `${drift}px`);
+      }
+      ticking = false;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(driftHero);
+          ticking = true;
+        }
+      },
+      { passive: true },
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.16, rootMargin: "0px 0px -8%" },
+    );
+
+    document
+      .querySelectorAll(".nri-reveal, [data-story-step], [data-handoff-step]")
+      .forEach((element) => observer.observe(element));
+  }
+</script>
+
+<style>
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  .nri-page {
+    --nri-ink: #17172e;
+    --nri-muted: #62606e;
+    --nri-cream: #f4f1eb;
+    --nri-lilac: #f0eef9;
+    --nri-red: var(--ey-color-brand-primary);
+    overflow: clip;
+    background: #fff;
+    color: var(--nri-ink);
+    font-family: var(--ey-font-sans);
+  }
+
+  .nri-container,
+  .nri-shell {
+    width: min(calc(100% - 2rem), 75rem);
+    margin-inline: auto;
+  }
+
+  .nri-section {
+    padding-block: clamp(5rem, 9vw, 8.5rem);
+  }
+
+  .nri-eyebrow {
+    margin: 0 0 1rem;
+    color: var(--nri-red);
+    font-size: var(--ey-type-label-caps-size);
+    font-weight: var(--ey-font-semibold);
+    letter-spacing: var(--ey-tracking-label);
+    line-height: var(--ey-type-label-caps-line);
+    text-transform: uppercase;
+  }
+
+  .nri-eyebrow-light {
+    color: #ffb7b7;
+  }
+
+  .nri-page h1,
+  .nri-page h2,
+  .nri-page h3,
+  .nri-page p,
+  .nri-page figure,
+  .nri-page blockquote {
+    margin-top: 0;
+  }
+
+  .nri-page h1,
+  .nri-page h2,
+  .nri-page h3 {
+    letter-spacing: var(--ey-tracking-tight);
+  }
+
+  .nri-hero {
+    position: relative;
+    min-height: min(49rem, calc(100svh - 2rem));
+    margin-top: 1rem;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: #16151c;
+    color: #fff;
+  }
+
+  .nri-hero-image,
+  .nri-final-image {
+    position: absolute;
+    inset: -2rem;
+    width: calc(100% + 4rem);
+    height: calc(100% + 4rem);
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .nri-hero-image {
+    transform: translate3d(0, var(--hero-drift, 0), 0) scale(1.035);
+    transition: transform 80ms linear;
+  }
+
+  .nri-hero-shade,
+  .nri-final-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(9, 8, 15, 0.92) 0%, rgba(9, 8, 15, 0.72) 42%, rgba(9, 8, 15, 0.08) 76%);
+  }
+
+  .nri-hero-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: min(49rem, calc(100svh - 2rem));
+    width: min(45rem, 65%);
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 5vw, 5rem);
+  }
+
+  .nri-hero h1 {
+    max-width: 12ch;
+    margin-bottom: 1.5rem;
+    font-size: clamp(3rem, 6vw, 5.75rem);
+    font-weight: var(--ey-font-semibold);
+    line-height: 0.96;
+  }
+
+  .nri-lede {
+    max-width: 38rem;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.55;
+  }
+
+  .nri-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .nri-button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--ey-radius-pill);
+    padding: 0.8rem 1.25rem;
+    font-size: var(--ey-type-button-size);
+    font-weight: var(--ey-font-semibold);
+    line-height: var(--ey-type-button-line);
+    text-decoration: none;
+    transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+  }
+
+  .nri-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .nri-button:focus-visible,
+  .nri-inline-link:focus-visible,
+  .nri-question summary:focus-visible {
+    outline: 3px solid var(--ey-color-focus-ring);
+    outline-offset: 4px;
+  }
+
+  .nri-button-primary {
+    background: var(--nri-red);
+    color: #fff;
+  }
+
+  .nri-button-primary:hover {
+    background: var(--ey-color-brand-primary-hover);
+  }
+
+  .nri-button-glass {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    backdrop-filter: blur(12px);
+  }
+
+  .nri-hero-proof {
+    position: absolute;
+    z-index: 1;
+    right: 2rem;
+    bottom: 2rem;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    list-style: none;
+  }
+
+  .nri-hero-proof li {
+    display: grid;
+    min-width: 9.5rem;
+    gap: 0.2rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+    padding-left: 1rem;
+    font-size: 0.8rem;
+  }
+
+  .nri-hero-proof span {
+    color: #ffb7b7;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+
+  .nri-section-heading,
+  .nri-flight-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(16rem, 0.55fr);
+    gap: clamp(2rem, 8vw, 8rem);
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .nri-section-heading h2,
+  .nri-flight-heading h2,
+  .nri-questions h2 {
+    max-width: 16ch;
+    margin-bottom: 0;
+    font-size: clamp(2.45rem, 5.2vw, 5rem);
+    font-weight: var(--ey-font-semibold);
+    line-height: 1.01;
+  }
+
+  .nri-section-heading > p,
+  .nri-flight-heading > p {
+    margin-bottom: 0;
+    color: var(--nri-muted);
+    font-size: var(--ey-type-body-large-size);
+    line-height: var(--ey-type-body-large-line);
+  }
+
+  .nri-story-section {
+    background: var(--nri-lilac);
+  }
+
+  .nri-disclosure {
+    border-left: 2px solid var(--nri-red);
+    padding-left: 1.25rem;
+    font-size: 0.9rem !important;
+  }
+
+  .nri-story-mosaic {
+    display: grid;
+    grid-template-columns: 0.8fr 1.05fr 0.85fr;
+    grid-template-rows: 25rem 19rem;
+    gap: 0.9rem;
+  }
+
+  .nri-story-mosaic > *,
+  .nri-flight-mosaic > * {
+    overflow: hidden;
+    border-radius: 1.5rem;
+  }
+
+  .nri-mosaic-photo {
+    position: relative;
+    grid-column: 1 / 3;
+    margin-bottom: 0;
+  }
+
+  .nri-mosaic-photo img,
+  .nri-prepared-image img,
+  .nri-dignity-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .nri-mosaic-photo figcaption {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    width: fit-content;
+    border-radius: 999px;
+    padding: 0.65rem 0.9rem;
+    background: rgba(17, 16, 24, 0.76);
+    color: #fff;
+    font-size: 0.8rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .nri-story-clock {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    overflow: visible !important;
+    background: var(--nri-ink);
+    color: #fff;
+  }
+
+  .nri-clock-sticky {
+    position: sticky;
+    top: 5.5rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .nri-clock {
+    margin-bottom: 0;
+    font-size: clamp(4rem, 7vw, 6.75rem);
+    font-weight: var(--ey-font-medium);
+    letter-spacing: -0.07em;
+    line-height: 0.9;
+  }
+
+  .nri-clock-zone {
+    margin: 0.5rem 0 2rem;
+    color: #aaa6ba;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .nri-story-clock ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nri-story-step {
+    display: grid;
+    grid-template-columns: 1.8rem 1fr;
+    gap: 0.6rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 0.9rem 0;
+  }
+
+  .nri-story-step > span,
+  .nri-story-step time {
+    color: #aaa6ba;
+    font-size: 0.7rem;
+  }
+
+  .nri-story-step p {
+    margin: 0.2rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+
+  .nri-cost-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem;
+    background: var(--nri-red);
+    color: #fff;
+  }
+
+  .nri-cost-words {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(2rem, 3.4vw, 3.3rem);
+    font-weight: var(--ey-font-semibold);
+    letter-spacing: var(--ey-tracking-tight);
+    line-height: 1;
+  }
+
+  .nri-quote-tile {
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 0;
+    padding: 2rem;
+    background: #fff;
+    font-size: clamp(1.55rem, 2.8vw, 2.5rem);
+    font-weight: var(--ey-font-medium);
+    letter-spacing: var(--ey-tracking-tight);
+    line-height: 1.12;
+  }
+
+  .nri-flight {
+    background: #fff;
+  }
+
+  .nri-flight-heading > p {
+    color: var(--nri-ink);
+    font-size: clamp(1.25rem, 2.2vw, 2rem);
+    font-weight: var(--ey-font-medium);
+    line-height: 1.25;
+  }
+
+  .nri-flight-mosaic {
+    display: grid;
+    grid-template-columns: 0.85fr 0.72fr 1.15fr;
+    grid-template-rows: 18rem 18rem;
+    gap: 0.9rem;
+  }
+
+  .nri-price-panel {
+    grid-row: 1 / 3;
+    padding: clamp(1.75rem, 3vw, 2.75rem);
+    background: var(--nri-ink);
+    color: #fff;
+  }
+
+  .nri-price {
+    margin: 3rem 0 0;
+    font-size: clamp(3rem, 5.8vw, 5.75rem);
+    font-weight: var(--ey-font-semibold);
+    letter-spacing: -0.065em;
+    line-height: 0.95;
+  }
+
+  .nri-monthly {
+    margin: 0.7rem 0 2.5rem;
+    color: #ffb7b7;
+    font-size: clamp(1.25rem, 2.3vw, 2rem);
+  }
+
+  .nri-price-note {
+    color: #c7c4ce;
+    line-height: 1.55;
+  }
+
+  .nri-inline-link {
+    display: inline-flex;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    color: #fff;
+    font-weight: var(--ey-font-semibold);
+    text-underline-offset: 0.25rem;
+  }
+
+  .nri-comparison-panel {
+    position: relative;
+    grid-column: 2 / 4;
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(1.75rem, 4vw, 3.5rem);
+    background: var(--nri-red);
+    color: #fff;
+  }
+
+  .nri-comparison-panel p {
+    max-width: 23ch;
+    margin: 0;
+    font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+    font-weight: var(--ey-font-semibold);
+    line-height: 1.05;
+  }
+
+  .nri-comparison-mark {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 2rem;
+  }
+
+  .nri-route-panel,
+  .nri-qualifier-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem;
+    background: var(--nri-cream);
+  }
+
+  .nri-route-panel > p:nth-child(2) {
+    font-size: clamp(1.7rem, 3vw, 2.7rem);
+    font-weight: var(--ey-font-semibold);
+    line-height: 1.05;
+  }
+
+  .nri-route-panel small,
+  .nri-qualifier-panel > p:last-child {
+    color: var(--nri-muted);
+    line-height: 1.5;
+  }
+
+  .nri-prepared {
+    padding-top: 0;
+  }
+
+  .nri-dark-canvas {
+    border-radius: 1.75rem;
+    padding: clamp(2rem, 6vw, 5rem);
+    background: var(--nri-ink);
+    color: #fff;
+  }
+
+  .nri-prepared-heading {
+    max-width: 55rem;
+    margin-bottom: clamp(3rem, 7vw, 6rem);
+  }
+
+  .nri-prepared-heading h2 {
+    margin-bottom: 0;
+    font-size: clamp(2.6rem, 5.4vw, 5.25rem);
+    font-weight: var(--ey-font-semibold);
+    line-height: 1;
+  }
+
+  .nri-prepared-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .nri-prepared-image {
+    min-height: 38rem;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 1.5rem;
+  }
+
+  .nri-chapters {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nri-chapter {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 1.6rem 0 2rem;
+  }
+
+  .nri-chapter > span {
+    color: #ffb7b7;
+    font-size: 0.75rem;
+  }
+
+  .nri-chapter h3 {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .nri-chapter p {
+    max-width: 34rem;
+    margin-bottom: 0;
+    color: #c7c4ce;
+    font-size: var(--ey-type-body-large-size);
+    line-height: var(--ey-type-body-large-line);
+  }
+
+  .nri-section-heading-narrow h2 {
+    max-width: 13ch;
+  }
+
+  .nri-handoff-list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nri-handoff-list::before {
+    position: absolute;
+    top: 3.05rem;
+    right: 9%;
+    left: 9%;
+    height: 1px;
+    background: #d8d5d1;
+    content: "";
+  }
+
+  .nri-handoff-step {
+    position: relative;
+    padding-right: 1.5rem;
+    transition: opacity 500ms ease, transform 500ms ease;
+  }
+
+  :global(html.has-nri-motion) .nri-handoff-step {
+    opacity: 0.28;
+    transform: translateY(1rem);
+  }
+
+  .nri-handoff-step:nth-child(2) { transition-delay: 100ms; }
+  .nri-handoff-step:nth-child(3) { transition-delay: 200ms; }
+  .nri-handoff-step:nth-child(4) { transition-delay: 300ms; }
+  .nri-handoff-step:nth-child(5) { transition-delay: 400ms; }
+
+  .nri-handoff-step.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nri-handoff-index {
+    color: var(--nri-red);
+    font-size: 0.75rem;
+  }
+
+  .nri-handoff-dot {
+    position: relative;
+    z-index: 1;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin: 1.65rem 0 2rem;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--nri-red);
+    box-shadow: 0 0 0 1px var(--nri-red);
+  }
+
+  .nri-handoff-step h3 {
+    margin-bottom: 0.6rem;
+    font-size: var(--ey-type-heading-small-size);
+  }
+
+  .nri-handoff-step p {
+    margin-bottom: 0;
+    color: var(--nri-muted);
+    font-size: var(--ey-type-body-small-size);
+    line-height: var(--ey-type-body-small-line);
+  }
+
+  .nri-dignity {
+    background: var(--nri-cream);
+  }
+
+  .nri-dignity-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
+    gap: clamp(2rem, 8vw, 8rem);
+    align-items: center;
+  }
+
+  .nri-conversation h2 {
+    max-width: 13ch;
+    margin-bottom: 1rem;
+    font-size: clamp(2.5rem, 5vw, 4.8rem);
+    font-weight: var(--ey-font-medium);
+    line-height: 1.03;
+  }
+
+  .nri-answer {
+    margin-bottom: 2.5rem;
+    color: var(--nri-red);
+    font-size: clamp(2.6rem, 5.5vw, 5.4rem);
+    font-weight: var(--ey-font-semibold);
+    letter-spacing: var(--ey-tracking-tight);
+    line-height: 1;
+  }
+
+  .nri-dignity-copy {
+    max-width: 40rem;
+    color: var(--nri-muted);
+    font-size: var(--ey-type-body-large-size);
+    line-height: var(--ey-type-body-large-line);
+  }
+
+  .nri-conversation ul {
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nri-conversation li {
+    border-top: 1px solid #d8d4ce;
+    padding: 0.9rem 0;
+    font-weight: var(--ey-font-medium);
+  }
+
+  .nri-dignity-image {
+    height: 38rem;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: #e7e1d9;
+  }
+
+  .nri-dignity-image img {
+    object-position: center;
+  }
+
+  .nri-questions h2 {
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+  }
+
+  .nri-question-list {
+    border-top: 1px solid #d8d5d1;
+  }
+
+  .nri-question {
+    border-bottom: 1px solid #d8d5d1;
+  }
+
+  .nri-question summary {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.5rem 0;
+    cursor: pointer;
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    font-weight: var(--ey-font-medium);
+    list-style: none;
+  }
+
+  .nri-question summary::-webkit-details-marker { display: none; }
+  .nri-question summary span { color: var(--nri-red); font-size: 0.75rem; }
+  .nri-question summary i { font-style: normal; font-size: 1.6rem; transition: transform 180ms ease; }
+  .nri-question[open] summary i { transform: rotate(45deg); }
+  .nri-question > p {
+    max-width: 50rem;
+    margin: -0.5rem 0 1.75rem 4rem;
+    color: var(--nri-muted);
+    line-height: 1.65;
+  }
+
+  .nri-final {
+    position: relative;
+    min-height: 43rem;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: var(--nri-ink);
+    color: #fff;
+  }
+
+  .nri-final-shade {
+    background: linear-gradient(90deg, rgba(9, 8, 15, 0.95) 0%, rgba(9, 8, 15, 0.72) 48%, rgba(9, 8, 15, 0.1) 80%);
+  }
+
+  .nri-final-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 43rem;
+    width: min(45rem, 68%);
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 6vw, 5rem);
+  }
+
+  .nri-final h2 {
+    max-width: 12ch;
+    margin-bottom: 1.5rem;
+    font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+    font-weight: var(--ey-font-semibold);
+    line-height: 1;
+  }
+
+  .nri-final-copy > p:not(.nri-eyebrow) {
+    max-width: 37rem;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--ey-type-body-large-size);
+    line-height: var(--ey-type-body-large-line);
+  }
+
+  :global(html.has-nri-motion) .nri-reveal,
+  :global(html.has-nri-motion) [data-story-step] {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity 600ms ease, transform 600ms ease;
+  }
+
+  .nri-reveal.is-visible,
+  [data-story-step].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 64rem) {
+    .nri-hero-copy { width: 76%; }
+    .nri-hero-proof { display: none; }
+    .nri-story-mosaic { grid-template-columns: 0.85fr 1fr; grid-template-rows: 23rem 18rem 25rem; }
+    .nri-mosaic-photo { grid-column: 1 / 3; }
+    .nri-story-clock { grid-column: 2; grid-row: 2 / 4; }
+    .nri-cost-tile { grid-column: 1; grid-row: 2; }
+    .nri-quote-tile { grid-column: 1; grid-row: 3; }
+    .nri-flight-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 23rem 18rem 18rem; }
+    .nri-price-panel { grid-row: 1 / 3; }
+    .nri-comparison-panel { grid-column: 2; }
+    .nri-route-panel { grid-column: 2; }
+    .nri-qualifier-panel { grid-column: 1 / 3; }
+    .nri-prepared-layout { grid-template-columns: 1fr; }
+    .nri-prepared-image { min-height: 30rem; }
+  }
+
+  @media (max-width: 48rem) {
+    .nri-container,
+    .nri-shell { width: min(calc(100% - 1rem), 75rem); }
+    .nri-section { padding-block: 4.5rem; }
+    .nri-hero { min-height: 44rem; border-radius: 1.25rem; }
+    .nri-hero-image { object-position: 69% center; }
+    .nri-hero-shade { background: linear-gradient(180deg, rgba(9, 8, 15, 0.25) 0%, rgba(9, 8, 15, 0.82) 55%, rgba(9, 8, 15, 0.98) 100%); }
+    .nri-hero-copy { min-height: 44rem; width: 100%; justify-content: flex-end; padding: 1.5rem; }
+    .nri-hero h1 { max-width: none; font-size: clamp(2.7rem, 13vw, 4rem); }
+    .nri-lede { font-size: 1rem; }
+    .nri-actions { flex-direction: column; }
+    .nri-button { width: 100%; }
+    .nri-section-heading,
+    .nri-flight-heading { grid-template-columns: 1fr; gap: 1.5rem; align-items: start; }
+    .nri-section-heading h2,
+    .nri-flight-heading h2,
+    .nri-questions h2 { font-size: clamp(2.25rem, 11vw, 3.4rem); }
+    .nri-story-mosaic { display: flex; flex-direction: column; }
+    .nri-mosaic-photo { height: 17rem; }
+    .nri-story-clock { order: 2; }
+    .nri-clock-sticky { position: static; }
+    .nri-cost-tile { min-height: 17rem; order: 3; }
+    .nri-quote-tile { min-height: 15rem; order: 4; }
+    .nri-flight-mosaic { display: flex; flex-direction: column; }
+    .nri-price-panel { min-height: 27rem; }
+    .nri-comparison-panel { min-height: 21rem; }
+    .nri-route-panel,
+    .nri-qualifier-panel { min-height: 15rem; }
+    .nri-dark-canvas { width: calc(100% - 1rem); border-radius: 1.25rem; padding: 1.5rem; }
+    .nri-prepared-heading h2 { font-size: clamp(2.35rem, 11vw, 3.5rem); }
+    .nri-prepared-image { min-height: 25rem; }
+    .nri-chapter { grid-template-columns: 2.25rem 1fr; }
+    .nri-handoff-list { display: block; padding-left: 0.4rem; }
+    .nri-handoff-list::before { top: 1rem; bottom: 1rem; left: 2.03rem; width: 1px; height: auto; }
+    .nri-handoff-step { display: grid; grid-template-columns: 2.8rem 1fr; padding: 0 0 2.5rem; }
+    .nri-handoff-index { grid-column: 1; grid-row: 1; }
+    .nri-handoff-dot { grid-column: 1; grid-row: 2 / 4; width: 0.75rem; height: 0.75rem; margin: 0.4rem 0 0 0.95rem; }
+    .nri-handoff-step h3,
+    .nri-handoff-step p { grid-column: 2; }
+    .nri-handoff-step h3 { grid-row: 1 / 3; margin: 0; }
+    .nri-handoff-step p { grid-row: 3; margin-top: 0.5rem; }
+    .nri-dignity-grid { grid-template-columns: 1fr; }
+    .nri-dignity-image { height: 26rem; }
+    .nri-question summary { grid-template-columns: 2rem 1fr auto; gap: 0.5rem; }
+    .nri-question > p { margin-left: 2.5rem; }
+    .nri-final { min-height: 43rem; border-radius: 1.25rem; }
+    .nri-final-image { object-position: 70% center; }
+    .nri-final-shade { background: linear-gradient(180deg, rgba(9, 8, 15, 0.18), rgba(9, 8, 15, 0.96) 68%); }
+    .nri-final-copy { min-height: 43rem; width: 100%; justify-content: flex-end; padding: 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) { scroll-behavior: auto; }
+    .nri-hero-image,
+    .nri-reveal,
+    [data-story-step],
+    .nri-handoff-step {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

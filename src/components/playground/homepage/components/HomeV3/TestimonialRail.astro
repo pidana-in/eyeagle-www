@@ -1,0 +1,201 @@
+---
+type Story = { author: string; context?: string } & (
+  | { quote: string }
+  | { video: string; label: string; poster?: string; captions?: string }
+);
+
+interface Props {
+  stories: Story[];
+}
+
+const { stories } = Astro.props;
+---
+
+<div class="testimonial-rail" data-testimonial-rail>
+  <header class="rail-header">
+    <h2 id="testimonial-title">What families say</h2>
+    <div class="rail-controls" data-rail-controls hidden>
+      <button type="button" aria-label="Previous testimonial" aria-controls="testimonial-track" data-rail-previous>
+        <span aria-hidden="true">←</span>
+      </button>
+      <button type="button" aria-label="Next testimonial" aria-controls="testimonial-track" data-rail-next>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </header>
+  <ul class="rail-track" id="testimonial-track" role="list" aria-label="Family testimonials" tabindex="0">
+    {stories.map((story) => (
+      <li class:list={["story", { "story-with-video": "video" in story }]}>
+        <figure>
+          {"video" in story ? (
+            <video src={story.video} poster={story.poster} aria-label={story.label} controls playsinline preload="none">
+              {story.captions && <track kind="captions" src={story.captions} srclang="en" label="English" />}
+            </video>
+          ) : (
+            <blockquote><p>“{story.quote}”</p></blockquote>
+          )}
+          <figcaption>
+            <span>{story.author}</span>
+            {story.context && <small>{story.context}</small>}
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .testimonial-rail {
+    --rail-gap: clamp(12px, 1.6vw, 24px);
+    max-inline-size: 1040px;
+    margin-inline: auto;
+  }
+  .rail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-end: var(--study-section-gap);
+  }
+  .rail-header h2 {
+    font-family: var(--type-v4-display-family);
+    font-size: var(--study-section-title-size);
+    font-weight: 400;
+    line-height: var(--study-section-title-line);
+    letter-spacing: -.025em;
+  }
+  .rail-controls { display: flex; flex: 0 0 auto; gap: 8px; }
+  .rail-controls[hidden] { display: none; }
+  .rail-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: var(--paper);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .rail-controls button[aria-disabled="true"] { opacity: .42; cursor: default; }
+  .rail-controls button:focus-visible,
+  .rail-track:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) {
+    .rail-controls button:not([aria-disabled="true"]):hover { border-color: var(--ink); }
+  }
+  .rail-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, clamp(260px, 23vw, 300px));
+    gap: var(--rail-gap);
+    overflow-x: auto;
+    padding-block-end: 10px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+  }
+  .story {
+    --story-padding: clamp(20px, 2.2vw, 28px);
+    aspect-ratio: 9 / 16;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--paper), white 35%);
+    scroll-snap-align: start;
+  }
+  .story figure {
+    position: relative;
+    block-size: 100%;
+    margin: 0;
+  }
+  .story:not(.story-with-video) figure {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 18px;
+    padding: var(--story-padding);
+  }
+  .story blockquote {
+    align-self: center;
+    max-block-size: 100%;
+    overflow-y: auto;
+    margin: 0;
+  }
+  .story blockquote p {
+    margin: 0;
+    font-size: clamp(18px, 1.5vw, 22px);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .story figcaption {
+    display: grid;
+    gap: 3px;
+    padding-block-start: 14px;
+    border-block-start: 1px solid var(--rule);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .story figcaption small { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .story video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    background: var(--ink);
+    object-fit: contain;
+  }
+  .story-with-video figcaption {
+    position: absolute;
+    inset: 0 0 auto;
+    padding: var(--story-padding) var(--story-padding) 28px;
+    border: 0;
+    background: linear-gradient(to bottom, rgb(0 0 0 / 85%), rgb(0 0 0 / 64%) 55%, transparent);
+    color: white;
+    pointer-events: none;
+  }
+  .story-with-video figcaption small { color: rgb(255 255 255 / 90%); }
+  @media (min-width: 900px) {
+    .rail-track { grid-auto-columns: calc((100% - 2 * var(--rail-gap)) / 3); }
+  }
+  @media (max-width: 660px) {
+    .rail-header { margin-block-end: 22px; }
+  }
+</style>
+
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  for (const rail of document.querySelectorAll("[data-testimonial-rail]")) {
+    const track = rail.querySelector<HTMLElement>(".rail-track");
+    const controls = rail.querySelector<HTMLElement>("[data-rail-controls]");
+    const previous = rail.querySelector<HTMLButtonElement>("[data-rail-previous]");
+    const next = rail.querySelector<HTMLButtonElement>("[data-rail-next]");
+    if (!track || !controls || !previous || !next) continue;
+
+    const syncControls = () => {
+      const limit = track.scrollWidth - track.clientWidth;
+      controls.hidden = limit <= 1;
+      previous.setAttribute("aria-disabled", String(track.scrollLeft <= 1));
+      next.setAttribute("aria-disabled", String(track.scrollLeft >= limit - 1));
+    };
+
+    const move = (direction: number, event: MouseEvent) => {
+      const button = direction < 0 ? previous : next;
+      if (button.getAttribute("aria-disabled") === "true") return;
+      const [first, second] = track.children;
+      const distance = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      track.scrollBy({
+        left: distance * direction,
+        behavior: reducedMotion.matches || event.detail === 0 ? "instant" : "smooth",
+      });
+    };
+
+    previous.addEventListener("click", (event) => move(-1, event));
+    next.addEventListener("click", (event) => move(1, event));
+    track.addEventListener("scroll", syncControls, { passive: true });
+    new ResizeObserver(syncControls).observe(track);
+    syncControls();
+  }
+</script>

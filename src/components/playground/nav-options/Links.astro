@@ -1,0 +1,23 @@
+---
+import styles from "./nav-options.module.css";
+const { mobile = false } = Astro.props;
+const links = [
+  { label: "App", href: "/app" },
+  { label: "Membership", href: "/membership" },
+  { label: "Blog", href: "/blog" },
+  { label: "Our Story", href: "/about-us" },
+  { label: "Contact Us", href: "/contact" },
+];
+---
+<nav class={mobile ? styles.mobileLinks : styles.links} aria-label={mobile ? "Mobile navigation" : "Primary navigation"}>
+  {links.map(({ label, href }) => (
+    <a href={href}>
+      <span>{label}</span>
+      {mobile && (
+        <svg class={styles.linkChevron} aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" focusable="false">
+          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+        </svg>
+      )}
+    </a>
+  ))}
+</nav>

@@ -11,20 +11,20 @@ const comparisonColumns = Astro.props.comparisonColumns;
 const comparisonData = Astro.props.comparisonData;
 ---
 
-<section id="comparison-section" class="my-20 2xl:container">
-  <div class="px-4 md:px-[160px] text-center md:mb-[100px] mb-20">
-    <h2 class="text-[28px] md:text-5xl leading-8 font-bold">
+<section id="comparison-section" class="mx-auto my-16 max-w-[1440px] md:my-20">
+  <div class="mb-16 px-6 text-center md:mb-[100px] md:px-[120px]">
+    <h2 class="ey-type-display-small ey-weight-bold">
       {comparisonData.title}
     </h2>
-    <p class="mt-5 text-base leading-7">
+    <p class="ey-type-body mt-5 mx-auto max-w-[1000px]">
       {comparisonData.desc}
     </p>
   </div>
-  <div class="lg:hidden px-4 space-y-4">
+  <div class="space-y-4 px-6 lg:hidden">
     {
       comparisonRows.map((row: ComparisonRow) => (
-        <details class="group border border-gray-200 rounded-xl bg-white overflow-hidden">
-          <summary class="flex justify-between items-center p-4 font-semibold text-lg cursor-pointer list-none">
+        <details class="group overflow-hidden rounded-2xl border border-black/10 bg-white">
+          <summary class="ey-type-heading-small flex cursor-pointer list-none items-center justify-between p-5">
             {row.label}
             <svg
               class="w-5 h-5 transition-transform duration-300 group-open:rotate-180"
@@ -40,7 +40,7 @@ const comparisonData = Astro.props.comparisonData;
               />
             </svg>
           </summary>
-          <div class="text-sm">
+          <div class="ey-type-body-xsmall">
             <div class="grid grid-cols-[110px_1fr] gap-5 px-4 py-4 border-t">
               <span class="text-gray-500">{comparisonColumns[1]}</span>
               <span>{row.noKit}</span>
@@ -59,17 +59,14 @@ const comparisonData = Astro.props.comparisonData;
       ))
     }
   </div>
-  <div class="hidden lg:block">
-    <div
-      class="px-4 md:px-[160px] overflow-x-auto md:overflow-visible scrollbar-hide"
-    >
-      <div class="min-w-[1100px] text-lg">
+  <div class="hidden px-[120px] lg:block">
+      <div class="ey-type-body min-w-[1100px]">
         <div class="grid grid-cols-[1.2fr_1.6fr_1.8fr_280px] border-b">
-          <div class="font-semibold py-4 pr-8">{comparisonColumns[0]}</div>
-          <div class="font-semibold py-4 pr-8">{comparisonColumns[1]}</div>
-          <div class="font-semibold py-4 pr-8">{comparisonColumns[2]}</div>
+          <div class="ey-type-heading-small py-4 pr-8">{comparisonColumns[0]}</div>
+          <div class="ey-type-heading-small py-4 pr-8">{comparisonColumns[1]}</div>
+          <div class="ey-type-heading-small py-4 pr-8">{comparisonColumns[2]}</div>
           <div
-            class="font-semibold py-4 bg-[#0E1B2A] text-white px-4 rounded-t-2xl"
+            class="ey-type-heading-small rounded-t-2xl bg-[#0E1B2A] px-4 py-4 text-white"
           >
             {comparisonColumns[3]}
           </div>
@@ -81,7 +78,7 @@ const comparisonData = Astro.props.comparisonData;
                 index !== comparisonRows.length - 1 ? "border-b" : ""
               }`}
             >
-              <div class="py-4 pr-8 font-semibold">{row.label}</div>
+              <div class="ey-weight-semibold py-4 pr-8">{row.label}</div>
               <div class="py-4 pr-8">{row.noKit}</div>
               <div class="py-4 pr-8">{row.oneBar}</div>
               <div
@@ -95,6 +92,5 @@ const comparisonData = Astro.props.comparisonData;
           ))
         }
       </div>
-    </div>
   </div>
 </section>

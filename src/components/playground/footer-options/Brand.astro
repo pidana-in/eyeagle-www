@@ -1,0 +1,10 @@
+---
+import { playgroundRoutes as routes } from "../routes";
+import styles from "./footer-options.module.css";
+const { inverse = false, large = false } = Astro.props;
+const tone = inverse ? "light" : "dark";
+---
+<a class:list={[styles.brand, large && styles.largeBrand]} href={routes.home} aria-label="EyEagle home">
+  <img class={styles.shield} src={`/playground/navbar-assets/eyeagle-shield-${tone}.svg`} alt="" width="30" height="30" />
+  <img class={styles.wordmark} src={`/playground/navbar-assets/eyeagle-wordmark-${tone}.svg`} alt="" width="122" height="24" />
+</a>

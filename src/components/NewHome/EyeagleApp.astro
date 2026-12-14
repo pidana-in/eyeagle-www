@@ -12,31 +12,33 @@ const appSection = Astro.props.appSection as AppSection;
 const appData = Astro.props.appData;
 ---
 
-<section class="py-8 md:py-20 mx-auto 2xl:container">
+<section class="mx-auto px-[var(--ey-space-4)] py-0 md:px-[var(--ey-space-8)]">
   <div class="flex flex-col items-center text-center">
     <div
-      class="flex flex-col max-w-[960px] place-items-center mb-6 md:mb-10 md:px-10 px-4"
+      class="flex flex-col max-w-[960px] place-items-center mb-[var(--ey-space-6)] md:mb-[var(--ey-space-10)] md:px-[var(--ey-space-10)] px-[var(--ey-space-4)]"
+      data-reveal
     >
       <div
-        class="size-9 md:size-10 rounded-full bg-[#FBEBEB] text-[#CC0000] text-sm md:text-base font-bold flex items-center justify-center mb-4"
+        class="size-9 md:size-10 ey-radius-pill ey-bg-brand-soft ey-text-brand ey-type-step ey-weight-bold flex items-center justify-center mb-[var(--ey-space-4)]"
       >
         {appSection.step}
       </div>
-      <h3 class="text-2xl md:text-[32px] font-bold mb-4 md:mb-5">
+      <h3 class="ey-type-home-feature ey-text-primary mb-[var(--ey-space-4)] md:mb-[var(--ey-space-5)]">
         {appSection.title}
       </h3>
-      <p class="text-base md:text-xl opacity-60 font-medium md:mb-10">
+      <p class="ey-type-body-large ey-weight-medium ey-text-secondary md:mb-[var(--ey-space-10)]">
         {appSection.subtitle}
       </p>
     </div>
     <!-- Features -->
     <div
-      class="flex flex-col md:flex-row items-center max-w-[1200px] text-base md:text-xl font-bold text-[#CC0000] mb-6 md:mb-20 px-4"
+      class="flex flex-col md:flex-row items-center max-w-[1200px] ey-type-body ey-weight-semibold ey-text-brand mb-[var(--ey-space-6)] md:mb-[var(--ey-space-15)] px-[var(--ey-space-4)]"
+      data-reveal-stagger
     >
       {
         appSection.features.map((feature, index: number) => (
           <p
-            class={`font-semibold px-4 md:px-6 py-2 md:py-3 text-center
+            class={`px-[var(--ey-space-4)] md:px-[var(--ey-space-6)] py-[var(--ey-space-2)] md:py-[var(--ey-space-3)] text-center
               ${
                 index !== appSection.features.length - 1
                   ? "md:border-r md:border-[#CC0000]"
@@ -49,16 +51,22 @@ const appData = Astro.props.appData;
         ))
       }
     </div>
-    <Image
-      src={appData.img}
-      alt="EyEagle app interface"
-      class="w-full mb-10 md:mb-12"
-      loading="lazy"
-    />
+    <div
+      class="mx-auto mb-[var(--ey-space-10)] w-full max-w-[1200px] overflow-hidden rounded-[24px] ey-image-raised md:mb-[var(--ey-space-12)]"
+      data-reveal
+      data-reveal-scale
+    >
+      <Image
+        src={appData.img}
+        alt="EyEagle app interface"
+        class="w-full"
+        loading="lazy"
+      />
+    </div>
     <a
       href="/app"
       target="_blank"
-      class="inline-block rounded-full bg-[#090D15] text-white px-6 py-3 text-sm font-semibold hover:bg-red-700 transition"
+      class="ey-button ey-type-home-button bg-[#090D15] text-white hover:bg-[#17191E]"
     >
       Learn about App
     </a>

@@ -1,0 +1,144 @@
+---
+import SiteBrand from "./SiteBrand.astro";
+import styles from "../../styles/HomeV3/site-header.module.css";
+
+interface Props {
+  solidAtTop?: boolean;
+  actionHref?: string;
+  actionLabel?: string;
+  showAction?: boolean;
+  showNavigation?: boolean;
+  navigationItems?: readonly { label: string; href: string }[];
+  variant?: "default" | "figmaHome";
+}
+
+const {
+  solidAtTop = true,
+  actionHref = "/store",
+  actionLabel = "Become a member",
+  showAction = true,
+  showNavigation = true,
+  navigationItems,
+  variant = "figmaHome",
+} = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const actionEvent = actionLabel === "Become a member" ? "become_a_member_click" : undefined;
+const compactActionLabel = actionLabel === "Become a member" ? "Join now" : actionLabel;
+const navigation = navigationItems ?? [
+  { label: "App", href: "/app" },
+  { label: "Membership", href: "/membership" },
+  { label: "Blog", href: "/blog" },
+  { label: "Our Story", href: "/about-us" },
+  { label: "Contact Us", href: "/contact" },
+];
+const isActive = (href: string) => currentPath === href || (href === "/blog" && currentPath.startsWith("/blogs/"));
+---
+
+<header class={styles.header} data-home-v3-header data-menu-open="false" data-overlay={String(!solidAtTop)} data-overlay-at-top={solidAtTop ? undefined : ""} data-show-navigation={String(showNavigation)} data-variant={variant}>
+  <div class={styles.bar}>
+    <a class={styles.brand} href="/" aria-label="EyEagle home">
+      <span class={styles.brandDark}><SiteBrand /></span>
+      {!solidAtTop && <span class={styles.brandLight}><SiteBrand inverse /></span>}
+    </a>
+    {showNavigation && (
+      <nav class={styles.desktopNav} aria-label="Primary navigation">
+        {navigation.map(item => <a class={styles.navLink} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
+      </nav>
+    )}
+    {showAction && <div class={styles.desktopAction}><a class={styles.cta} href={actionHref} data-analytics-event={actionEvent} data-analytics-section="header">{actionLabel}</a></div>}
+    {(showAction || showNavigation) && (
+      <div class={styles.mobileActions}>
+        {showAction && (
+          <a class={styles.cta} href={actionHref} data-analytics-event={actionEvent} data-analytics-section="header">
+            <span class={styles.fullLabel}>{actionLabel}</span><span class={styles.shortLabel}>{compactActionLabel}</span>
+          </a>
+        )}
+        {showNavigation && (
+          <button class={styles.menuButton} type="button" data-menu-open aria-label="Open navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation">
+            <svg class={styles.icon} aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" /></svg>
+          </button>
+        )}
+      </div>
+    )}
+  </div>
+  {showNavigation && (
+    <dialog class={styles.drawer} id="mobile-navigation" data-navigation-drawer aria-label="EyEagle navigation">
+      <div class={styles.drawerTop}>
+        <button class={styles.closeButton} type="button" data-menu-close aria-label="Close navigation" autofocus>
+          <svg class={styles.icon} aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
+        </button>
+      </div>
+      <nav class={styles.mobileNav} aria-label="Mobile navigation">
+        {navigation.map(item => (
+          <a class={styles.mobileLink} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+            <span>{item.label}</span>
+            <svg class={styles.icon} aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" /></svg>
+          </a>
+        ))}
+      </nav>
+      {showAction && <div class={styles.drawerFooter}><a class={styles.cta} href={actionHref} data-analytics-event={actionEvent} data-analytics-section="header">{actionLabel}</a></div>}
+    </dialog>
+  )}
+</header>
+
+<script>
+  document.querySelectorAll("[data-home-v3-header]").forEach(header => {
+    if (!(header instanceof HTMLElement)) return;
+    if (header.hasAttribute("data-overlay-at-top")) {
+      const updateOverlay = () => {
+        header.dataset.overlay = String(window.scrollY <= 16);
+      };
+      updateOverlay();
+      window.addEventListener("scroll", updateOverlay, { passive: true });
+      window.addEventListener("pageshow", updateOverlay);
+    }
+    const trigger = header.querySelector("[data-menu-open]");
+    const dialog = header.querySelector("[data-navigation-drawer]");
+    if (!(trigger instanceof HTMLButtonElement) || !(dialog instanceof HTMLDialogElement)) return;
+    let previousOverflow = "";
+
+    trigger.addEventListener("click", event => {
+      if (dialog.open) return;
+      dialog.toggleAttribute("data-instant", event.detail === 0);
+      previousOverflow = document.body.style.overflow;
+      dialog.showModal();
+      trigger.setAttribute("aria-expanded", "true");
+      header.dataset.menuOpen = "true";
+      document.body.dataset.menuOpen = "true";
+      document.body.style.overflow = "hidden";
+    });
+    const closeButton = dialog.querySelector("[data-menu-close]");
+    if (closeButton instanceof HTMLButtonElement) {
+      closeButton.addEventListener("click", event => {
+        dialog.toggleAttribute("data-instant", event.detail === 0);
+        dialog.close();
+      });
+    }
+    dialog.addEventListener("cancel", () => dialog.setAttribute("data-instant", ""));
+    dialog.addEventListener("click", event => {
+      if (event.target instanceof Element && event.target.closest("a[href]")) {
+        dialog.close();
+        return;
+      }
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+        dialog.removeAttribute("data-instant");
+        dialog.close();
+      }
+    });
+    dialog.addEventListener("close", () => {
+      trigger.setAttribute("aria-expanded", "false");
+      header.dataset.menuOpen = "false";
+      document.body.dataset.menuOpen = "false";
+      document.body.style.overflow = previousOverflow;
+      if (trigger.getClientRects().length) trigger.focus({ preventScroll: true });
+    });
+    window.matchMedia("(min-width: 1001px)").addEventListener("change", event => {
+      if (event.matches && dialog.open) {
+        dialog.setAttribute("data-instant", "");
+        dialog.close();
+      }
+    });
+  });
+</script>

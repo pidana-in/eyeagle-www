@@ -3,7 +3,6 @@ import HeroSection from "../components/NewHome/HeroSection.astro";
 import Moments from "../components/NewHome/Moments.astro";
 import Membership from "../components/NewHome/Membership.astro";
 import MainLayout from "../layouts/MainLayout.astro";
-import ProcessSection from "../components/NewHome/ProcessSection.astro";
 import StepsSection from "../components/NewHome/StepsSection.astro";
 // import FAQs from "../components/NewHome/FAQs.astro";
 import CTA from "../components/NewHome/CTA.astro";
@@ -18,7 +17,6 @@ import {
   guardianData,
   kitFeatures,
   bathroomKit,
-  processData,
   stepsContent,
   stepsData,
   faqsData,
@@ -35,18 +33,27 @@ const metaDesc =
 
 <MainLayout title={metaTitle} desc={metaDesc}>
   <HeroSection heroContent={heroContent} heroData={heroData} />
-  <Moments momentData={momentData} momentFeatures={momentFeatures} />
-  <EyeagleTab
-    appSection={appSection}
-    appData={appData}
-    guardianData={guardianData}
-    kitFeatures={kitFeatures}
-    bathroomKit={bathroomKit}
-  />
-  <StepsSection stepsContent={stepsContent} stepsData={stepsData} />
-  <ProcessSection processData={processData} />
-  <Membership items={membershipItems} />
-  <!-- <FAQs faqsData={faqsData} /> -->
-  <Testimonials testimonialData={testimonialData} />
-  <CTA ctaSection={ctaSection} />
+  <div class="home-overlap-stack">
+    <Moments momentData={momentData} momentFeatures={momentFeatures} />
+    <EyeagleTab
+      appSection={appSection}
+      appData={appData}
+      guardianData={guardianData}
+      kitFeatures={kitFeatures}
+      bathroomKit={bathroomKit}
+    />
+    <StepsSection stepsContent={stepsContent} stepsData={stepsData} />
+    <Membership items={membershipItems} />
+    <!-- <FAQs faqsData={faqsData} /> -->
+    <Testimonials testimonialData={testimonialData} />
+    <CTA ctaSection={ctaSection} />
+  </div>
 </MainLayout>
+
+<style>
+  .home-overlap-stack {
+    position: relative;
+    z-index: 1;
+    background: var(--ey-color-bg-page);
+  }
+</style>

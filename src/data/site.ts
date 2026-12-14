@@ -6,19 +6,12 @@ export const siteMeta = {
 };
 
 export const navLinks = [
-  {
-    title: "Products",
-    children: [
-      { title: "Guardian X", url: "/device" },
-      { title: "Protection", url: "/protection" },
-      { title: "App", url: "/app" },
-    ],
-  },
-  { title: "Shop", url: "https://shop.eyeagle.ai/" },
   { title: "How it Works", url: "/solution" },
-  { title: "About Us", url: "/about-us" },
+  { title: "For NRIs", url: "/for-nris" },
+  { title: "Bathroom Assessment", url: "/protection" },
+  { title: "App", url: "/app" },
+  { title: "About Us", url: "/about-new" },
   { title: "Blog", url: "/blog" },
-  { title: "Contact Us", url: "/contact" },
 ];
 
 export const userMenu = [
@@ -28,9 +21,12 @@ export const userMenu = [
   { title: "Logout", url: "" },
 ];
 
-export const ctaButtonText = "Get Started";
-export const ctaHref =
-  "https://shop.eyeagle.ai/products/eyeagle-package-prevention-app";
+export const ctaButtonText = "Become a member";
+export const ctaHref = "/plan/";
+
+// Use the live contact flow until a dedicated scheduling destination is chosen.
+export const bookCallHref = "/contact";
+export const bookCallText = "Book a family call";
 
 export const footerProductLinks = [
   {
@@ -43,7 +39,7 @@ export const footerProductLinks = [
 ];
 
 export const footerCompanyLinks = [
-  { title: "About Us", url: "/about-us" },
+  { title: "About Us", url: "/about-new" },
   { title: "Contact Us", url: "/contact" },
 ];
 

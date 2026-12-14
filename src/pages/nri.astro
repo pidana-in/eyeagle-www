@@ -1,0 +1,301 @@
+---
+import MainLayout from "../components/playground/homepage/layouts/MainLayout.astro";
+import ButtonLink from "../components/playground/homepage/components/HomeV3/ButtonLink.astro";
+import FAQSection from "../components/playground/app/FAQSection.astro";
+import BevelArtwork from "../components/playground/app/BevelArtwork.astro";
+import { playgroundRoutes as routes } from "../components/playground/routes";
+
+const homepageAssets = "/playground/homepage-assets";
+const heroPhoto = `${homepageAssets}/cinematic-independence/morning-crossword.webp`;
+
+const system = [
+  {
+    label: "At home",
+    title: "Help within reach",
+    description: "We install and test the home system. Your parent can press the SOS button without reaching for a phone, and the Home Hub sounds an alarm people nearby can hear.",
+    photo: "/playground/membership-assets/golden-light/alert-unit.webp",
+    alt: "A hand pressing the wall-mounted EyEagle SOS button",
+  },
+  {
+    label: "In the Nest app",
+    title: "One alert for the whole family",
+    description: "You, your siblings, and the neighbours or caregivers your parent trusts get the same alert. See who’s responding, even when you’re in different time zones.",
+  },
+  {
+    label: "With EyEagle Membership",
+    title: "A team ready to step in",
+    description: "With an eligible membership, our 24/7 response team follows your family’s plan and coordinates available local help if your trusted contacts can’t respond.",
+    photo: `${homepageAssets}/cinematic-system/system-team-on-call.webp`,
+    alt: "An EyEagle response specialist speaking through a headset",
+  },
+] as const;
+
+const response = [
+  { title: "An SOS starts at home", detail: "Your parent presses the SOS button, or the Door Lock Sensor triggers an alert if the bathroom stays locked unusually long." },
+  { title: "Your Nest and EyEagle are alerted", detail: "Your family and trusted contacts see where the alert came from and can share who’s on the way. EyEagle’s response team receives the alert too with an eligible membership." },
+  { title: "Help is coordinated in India", detail: "If no one in your Nest can respond, EyEagle can contact available local help and keep your family updated through handover." },
+] as const;
+
+const questions = [
+  { question: "Can I arrange installation from abroad?", answer: "Start by sharing your parent’s city or PIN code. We’ll confirm what’s available and coordinate the installation and a test alert with your parent and the contacts they choose." },
+  { question: "Does my parent need a smartphone?", answer: "They can raise an SOS using the installed button. Family members and trusted contacts use the Nest app to receive alerts and coordinate help." },
+  { question: "Can my siblings and someone nearby join the same Nest?", answer: "Yes. Your Nest can include family abroad and trusted people near your parent, such as a neighbour, caregiver, or building guard." },
+  { question: "What if their home Wi-Fi or power goes out?", answer: "The installed system uses built-in 4G and has backup power. The installation team checks connectivity and explains how backup power works during setup." },
+  { question: "Are there cameras or microphones in the bathroom?", answer: "The EyEagle bathroom setup uses an SOS button and Door Lock Sensor, so your parent can get help while keeping their bathroom private." },
+] as const;
+---
+
+<MainLayout
+  title="EyEagle for NRIs | Home Safety for Parents in India"
+  desc="Arrange home SOS, shared family alerts, and 24/7 response support for your parents in India while you live abroad."
+  heroOverlay
+>
+  <main id="main-content" class="nri-page study-paper-surface">
+    <section class="hero" aria-labelledby="nri-title" data-nav-hero>
+      <div class="hero-media">
+        <img src={heroPhoto} alt="An older woman doing a crossword over tea by a sunny window" width="1440" height="960" fetchpriority="high" />
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">For NRI families</p>
+          <h1 id="nri-title">A safety plan for your <em>parents in India.</em></h1>
+          <p class="hero-lead">Give your parents a way to call for help at home. Stay informed from abroad, with EyEagle’s team ready to coordinate help in India.</p>
+          <div class="actions">
+            <ButtonLink href={routes.contact} class="hero-action">Talk to EyEagle</ButtonLink>
+            <ButtonLink href="#how-it-works" variant="inverse" class="on-dark">See how it works <span aria-hidden="true">↓</span></ButtonLink>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap band" id="how-it-works" aria-labelledby="system-title">
+      <header class="section-head">
+        <h2 id="system-title">Their home, your family, and a team on call.</h2>
+        <p>EyEagle connects an installed SOS system, the people your parent trusts, and professional response in one plan.</p>
+      </header>
+      <ul class="system-list" role="list">
+        {system.map((part) => (
+          <li>
+            <div class="system-media">
+              {"photo" in part ? (
+                <img src={part.photo} alt={part.alt} loading="lazy" decoding="async" />
+              ) : (
+                <BevelArtwork kind="alert" label="The Nest app showing an SOS and response options" />
+              )}
+            </div>
+            <div class="system-copy">
+              <p class="eyebrow">{part.label}</p>
+              <h3>{part.title}</h3>
+              <p>{part.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="response band" id="sos-response" aria-labelledby="response-title">
+      <div class="wrap response-layout">
+        <header class="section-head">
+          <p class="eyebrow">From SOS to local help</p>
+          <h2 id="response-title">What if you’re asleep when they need help?</h2>
+          <p>People you trust near your parent can act while you’re offline. With an eligible membership, the EyEagle team is on call around the clock.</p>
+        </header>
+        <ol class="response-list" role="list">
+          {response.map((step, index) => (
+            <li>
+              <span class="step-number" aria-hidden="true">{index + 1}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <FAQSection
+        class="nri-faq"
+        eyebrow="Before you set it up"
+        title="Questions families abroad ask"
+        description="How installation, alerts, and everyday use work when you live outside India."
+        items={questions}
+      />
+    </div>
+
+    <section class="wrap closing" aria-labelledby="closing-title">
+      <div class="section-head">
+        <h2 id="closing-title">Let’s make a plan for your parents.</h2>
+        <p>Tell us where they live and who they trust nearby. We’ll help you understand what can be set up at their home.</p>
+      </div>
+      <div class="actions">
+        <ButtonLink href={routes.contact}>Talk to EyEagle</ButtonLink>
+        <ButtonLink href={routes.membership} variant="inverse" class="on-paper">Explore membership</ButtonLink>
+      </div>
+    </section>
+  </main>
+</MainLayout>
+
+<style>
+  .nri-page { color: var(--study-ink); }
+  .wrap {
+    width: min(100% - var(--study-page-gutter) * 2, var(--study-content-max));
+    margin-inline: auto;
+  }
+
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    isolation: isolate;
+    min-height: 100svh;
+    background: var(--study-dark);
+    color: var(--study-on-action);
+  }
+
+  .hero-media {
+    position: absolute;
+    inset: 0 0 0 28%;
+    z-index: -1;
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 56% 35%;
+  }
+
+  .hero-media::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--study-dark), rgb(20 23 27 / 76%) 16%, transparent 56%),
+      linear-gradient(180deg, rgb(20 23 27 / 68%), transparent 25%);
+    content: "";
+  }
+
+  .hero-inner { padding-block: calc(var(--site-header-height) + 32px) clamp(64px, 13svh, 144px); }
+  .hero-copy { display: grid; max-width: min(48rem, 58%); justify-items: start; gap: 20px; }
+  .hero-copy h1 { max-width: 15ch; font: var(--study-type-hero); letter-spacing: var(--study-hero-tracking); }
+  .hero-copy h1 em {
+    font: var(--study-type-hero-emphasis);
+    line-height: inherit;
+    letter-spacing: var(--study-hero-emphasis-tracking);
+  }
+  .hero-lead { max-width: 36ch; font-size: var(--study-hero-support-size); line-height: 1.4; }
+
+  .eyebrow {
+    color: var(--study-action);
+    font-size: var(--study-eyebrow-size);
+    font-weight: 600;
+    letter-spacing: var(--study-eyebrow-tracking);
+    text-transform: uppercase;
+  }
+
+  .hero .eyebrow { color: inherit; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .hero .actions { margin-block-start: 4px; }
+  .hero a.hero-action { border-radius: 100px; }
+  .hero a.on-dark { gap: 8px; padding-inline: 8px; background: transparent; color: inherit; }
+  .hero a.on-dark:hover { background: transparent; text-decoration: underline; text-underline-offset: 5px; }
+
+  .band { padding-block: var(--study-section-spacing); }
+  .section-head { display: grid; align-content: start; gap: 14px; }
+  .section-head h2 {
+    max-width: 26ch;
+    font: var(--study-type-section);
+    letter-spacing: var(--study-display-tracking);
+    text-wrap: balance;
+  }
+  .section-head p:not(.eyebrow) {
+    max-width: 52ch;
+    color: var(--study-muted);
+    font-size: var(--study-section-lead-size);
+    line-height: var(--study-section-lead-line);
+  }
+
+  .system-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 32px);
+    margin-block-start: var(--study-section-gap);
+  }
+
+  .system-media {
+    display: grid;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--study-card-radius);
+    background: var(--study-dark);
+  }
+  .system-media > img { width: 100%; height: 100%; object-fit: cover; }
+  .system-media > :global(figure) { width: 100%; height: 100%; min-height: 0; }
+
+  .system-copy { display: grid; gap: 8px; padding-block-start: 20px; }
+  .system-copy h3,
+  .response-list h3 { font: var(--study-type-feature); }
+  .system-copy p:not(.eyebrow),
+  .response-list p { font-size: var(--study-body-size); line-height: var(--study-body-line); }
+  .system-copy p:not(.eyebrow) { max-width: 36ch; color: var(--study-muted); }
+
+  .response { background: var(--study-dark); color: var(--study-on-action); }
+  .response-layout { display: grid; grid-template-columns: 1fr 1.08fr; gap: var(--study-section-gap); }
+  .response .eyebrow { color: #ff9ca3; }
+  .response .section-head p:not(.eyebrow),
+  .response-list p { color: rgb(255 255 255 / 78%); }
+  .response-list { border-block-start: 1px solid rgb(255 255 255 / 20%); }
+  .response-list li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding-block: 20px;
+    border-block-end: 1px solid rgb(255 255 255 / 20%);
+  }
+  .response-list h3 { margin-block-end: 6px; }
+  .step-number {
+    display: grid;
+    width: 28px;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 50%;
+    font-size: var(--study-meta-size);
+  }
+
+  .wrap :global(.nri-faq) { padding: var(--study-section-spacing) 0; }
+  .closing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--study-section-gap);
+    padding-block: var(--study-section-gap) var(--study-section-spacing);
+    border-block-start: 1px solid var(--study-rule);
+  }
+  .closing a.on-paper { border: 1px solid var(--study-rule); background: transparent; }
+  .closing a.on-paper:hover { background: rgb(22 25 27 / 7%); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-copy { animation: hero-in 460ms var(--motion-ease-standard, ease-out) both; }
+    @keyframes hero-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+
+  @media (max-width: 760px) {
+    .hero-media { inset: 0 0 26%; }
+    .hero-media img { object-position: 56% 26%; }
+    .hero-media::after {
+      background: linear-gradient(180deg, rgb(20 23 27 / 68%), transparent 25%),
+        linear-gradient(0deg, var(--study-dark), rgb(20 23 27 / 65%) 18%, transparent 56%);
+    }
+    .hero-inner { padding-block: max(42svh, 252px) 42px; }
+    .hero-copy { max-width: 34rem; gap: 16px; }
+    .system-list,
+    .response-layout { grid-template-columns: 1fr; }
+    .system-list { gap: 32px; }
+  }
+</style>

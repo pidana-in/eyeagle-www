@@ -1,0 +1,21 @@
+---
+import { playgroundRoutes as routes } from "../routes";
+import Brand from "./Brand.astro";
+import Arrow from "./Arrow.astro";
+import Groups from "./Groups.astro";
+import Legal from "./Legal.astro";
+import styles from "./footer-options.module.css";
+---
+<footer class={styles.footer} data-direction="quiet" aria-label="EyEagle footer">
+  <div class={styles.inner}>
+    <div class={styles.quietMain}>
+      <div class={styles.quietIntro}>
+        <Brand />
+        <p class={styles.support}>Connected safety for<br />the people you love.</p>
+        <a class={styles.button} href={routes.store}>Become a member <Arrow /></a>
+      </div>
+      <Groups collapsible />
+    </div>
+    <Legal />
+  </div>
+</footer>

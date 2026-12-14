@@ -1,0 +1,64 @@
+---
+import "../../components/playground/study-theme.css";
+import SiteHeader from "../../components/playground/app/SiteHeader.astro";
+import SiteFooter from "../../components/playground/app/SiteFooter.astro";
+const background = Astro.url.searchParams.get("background") === "dark" ? "dark" : "light";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Navbar playground | EyEagle</title>
+    <link rel="icon" href="/FavIcon.png" type="image/png" />
+    <link rel="preload" href="/playground/hero-assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="eyeagle-home-v3 eyeagle-home-v4 eyeagle-study-theme" data-background={background}>
+    <SiteHeader />
+    <main class="canvas" aria-labelledby="navbar-preview-title">
+      <h1 class="study-sr-only" id="navbar-preview-title">Navbar preview</h1>
+    </main>
+    <div class="canvas-theme" role="group" aria-label="Canvas background">
+      <button type="button" data-background="light" aria-pressed={background === "light"}>Light</button>
+      <button type="button" data-background="dark" aria-pressed={background === "dark"}>Dark</button>
+    </div>
+    <SiteFooter />
+  </body>
+</html>
+
+<script>
+  const themeControls = document.querySelector<HTMLElement>(".canvas-theme")!;
+  themeControls.querySelectorAll<HTMLButtonElement>("button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const background = button.dataset.background ?? "light";
+      document.body.dataset.background = background;
+      themeControls.querySelectorAll("button").forEach(el => el.setAttribute("aria-pressed", String(el === button)));
+      const url = new URL(location.href);
+      url.searchParams.set("background", background);
+      history.replaceState(null, "", url);
+    });
+  });
+  const url = new URL(location.href);
+  if (url.searchParams.has("v")) {
+    url.searchParams.delete("v");
+    history.replaceState(null, "", url);
+  }
+</script>
+
+<style>
+  :global(*), :global(*::before), :global(*::after) { box-sizing: border-box; }
+  :global(html), :global(body) { margin: 0; min-width: 320px; font-family: var(--study-font-body); }
+  :global(a) { color: inherit; text-decoration: none; }
+  :global(button) { margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  :global(img), :global(svg) { display: block; }
+  :global([hidden]) { display: none !important; }
+  :global(body[data-background="light"]) { background-color: var(--study-paper); background-image: url("/playground/homepage-assets/paper-grain.png"), linear-gradient(to right, #e8edf3, var(--study-paper) 48%, #f3e7dd); background-size: 144px 144px, cover; background-repeat: repeat, no-repeat; --canvas-label: #727780; --canvas-active: #24272c; }
+  :global(body[data-background="dark"]) { background: #14171b; --canvas-label: #999fa8; --canvas-active: #f5f6f7; }
+  .canvas { min-height: 100svh; }
+  .canvas-theme { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; }
+  .canvas-theme button { padding: 6px 8px; border: 0; background: transparent; color: var(--canvas-label); font: 13px/20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; cursor: pointer; }
+  .canvas-theme button[aria-pressed="true"] { color: var(--canvas-active); text-decoration: underline; text-underline-offset: 4px; }
+  .canvas-theme button:focus-visible { outline: 2px solid #7185ec; outline-offset: 2px; }
+</style>

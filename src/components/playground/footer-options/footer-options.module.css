@@ -1,0 +1,147 @@
+.footer {
+  --footer-surface: #fff;
+  --footer-text: #202124;
+  --footer-muted: #6a6e76;
+  --footer-link-hover: #111;
+  --footer-line: #e4e6e9;
+  --footer-focus: #7185ec;
+  --footer-action: #202124;
+  --footer-action-text: #fff;
+  --footer-action-hover: #41454b;
+  --footer-hover: #f0f1f3;
+  width: 100%;
+  padding: 56px 48px 28px;
+  background: var(--footer-surface);
+  color: var(--footer-text);
+  font-family: "Geist", Arial, sans-serif;
+}
+.inner { width: min(1280px, 100%); margin-inline: auto; }
+.brand { display: inline-flex; width: fit-content; align-items: center; gap: 5px; min-height: 44px; }
+.shield { display: block; width: 30px; height: 30px; }
+.wordmark { display: block; width: 122px; height: auto; }
+.support { margin: 20px 0 24px; color: var(--footer-muted); font-size: 16px; line-height: 25px; }
+.groups { display: grid; grid-template-columns: 1.2fr 1fr 1fr; column-gap: clamp(32px, 5vw, 88px); }
+.group { min-width: 0; }
+.groupTitle { margin: 0 0 16px; font-size: 13px; font-weight: 500; line-height: 20px; color: var(--footer-muted); }
+.groupTitle::-webkit-details-marker { display: none; }
+.groupTitle { list-style: none; }
+.groupLinks { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.groupLinks a { display: inline-flex; align-items: center; min-height: 44px; color: var(--footer-muted); font-size: 15px; font-weight: 450; line-height: 20px; transition: color 140ms ease; }
+.groupLinks a:focus-visible, .groupLinks a:active { color: var(--footer-link-hover); }
+.plus { display: none; flex: none; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: fit-content; min-height: 44px; padding: 10px 20px; border-radius: 999px; color: var(--footer-action-text); background: var(--footer-action); font-size: 15px; font-weight: 500; line-height: 24px; white-space: nowrap; transition: background-color 140ms ease, transform 120ms var(--motion-ease-standard); }
+.arrow { display: block; flex: none; }
+.button:active { transform: scale(.98); }
+.textAction { display: inline-flex; align-items: center; justify-content: space-between; width: fit-content; gap: 12px; min-height: 44px; color: var(--footer-text); font-size: 15px; font-weight: 500; line-height: 24px; }
+.footer a:focus-visible, .groupTitle:focus-visible { outline: 2px solid var(--footer-focus); outline-offset: 4px; }
+.button:focus-visible:active, .invitationActions .textAction:focus-visible:active { transform: none; }
+.legal { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 32px; row-gap: 12px; border-top: 1px solid var(--footer-line); padding-top: 24px; }
+.copyright, .disclaimer { margin: 0; color: var(--footer-muted); font-size: 12px; line-height: 18px; }
+.policies { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.policies a { display: inline-flex; align-items: center; min-height: 32px; color: var(--footer-muted); font-size: 12px; line-height: 18px; transition: color 140ms ease; }
+.disclaimer { grid-column: 1 / -1; font-size: 11px; }
+
+/* Quiet: the brand and directory fit in one compact row. */
+.quietMain { display: grid; grid-template-columns: minmax(230px, 1fr) auto; gap: 64px; padding-bottom: 48px; }
+.quietIntro .support { margin-top: 16px; }
+.disclosureGroups .groupTitle { cursor: default; }
+
+/* Invitation: a clear final action followed by a dark directory. */
+.footer[data-direction="invitation"] {
+  --footer-surface: #1c1f23;
+  --footer-text: #f7f7f8;
+  --footer-muted: #aaaeb5;
+  --footer-link-hover: #fff;
+  --footer-line: #363a41;
+  --footer-action: #f5f5f6;
+  --footer-action-text: #202124;
+  --footer-action-hover: #d9dce0;
+  --footer-hover: #2c3036;
+  padding-top: 48px;
+}
+.invitationTop { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--footer-line); }
+.invitationTitle { margin: 0; font-family: var(--type-display-family); font-size: clamp(36px, 4.2vw, 60px); line-height: 1.2; font-weight: 400; letter-spacing: -.025em; }
+.invitationTitle span { color: var(--footer-muted); }
+.invitationActions { display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; gap: 12px; }
+.invitationActions .button { gap: 12px; }
+.invitationActions .textAction {
+  width: 100%;
+  padding: 9px 19px;
+  border: 1px solid var(--footer-line);
+  border-radius: 999px;
+  color: var(--footer-text);
+  transition: background-color 140ms ease, transform 120ms var(--motion-ease-standard);
+}
+.invitationActions .textAction:active { transform: scale(.98); }
+.invitationMain { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 1.8fr); align-items: start; gap: 48px; padding-block: 32px; }
+.invitationMain .groups { grid-template-columns: minmax(max-content, 1.35fr) minmax(max-content, 1fr) minmax(max-content, 1fr); column-gap: 32px; }
+.invitationMain .groupLinks { gap: 0; }
+
+/* Signature: an oversized, original EyEagle wordmark closes the page. */
+.footer[data-direction="signature"] { --footer-surface: #f3f3f1; padding-top: 48px; }
+.signatureMain { display: grid; grid-template-columns: 1fr auto; gap: 64px; }
+.signatureTitle { margin: 0 0 20px; font-size: clamp(26px, 3vw, 40px); font-weight: 400; line-height: 1.2; letter-spacing: -1.3px; }
+.signatureIntro .textAction { gap: 48px; border-bottom: 1px solid var(--footer-text); }
+.signatureMark { padding-block: 64px 40px; }
+.largeBrand { display: flex; gap: 2.5%; width: 100%; }
+.largeBrand .shield { width: 15%; height: auto; }
+.largeBrand .wordmark { width: 82.5%; height: auto; }
+
+@media (hover: hover) and (pointer: fine) {
+  .groupLinks a:hover, .policies a:hover { color: var(--footer-link-hover); }
+  .button:hover { background: var(--footer-action-hover); }
+  .invitationActions .textAction:hover { background: var(--footer-hover); }
+}
+@media (min-width: 701px) {
+  .disclosureGroups .group:not([open]) .groupLinks { display: flex; }
+}
+@media (max-width: 1050px) {
+  .footer { padding-inline: 32px; }
+  .quietMain, .signatureMain { gap: 40px; grid-template-columns: minmax(180px, .8fr) 1.2fr; }
+  .invitationMain { gap: 32px; grid-template-columns: 180px minmax(0, 1fr); }
+  .invitationMain .groups { column-gap: 24px; }
+  .groups { column-gap: 24px; }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .footer[data-direction="invitation"] .legal { grid-template-columns: 1fr; row-gap: 8px; padding-top: 20px; }
+}
+@media (max-width: 700px) {
+  .footer { padding: 36px 20px 24px; }
+  .quietMain, .invitationMain, .signatureMain { grid-template-columns: 1fr; gap: 32px; }
+  .quietMain { padding-bottom: 28px; }
+  .quietIntro .support { margin-bottom: 20px; }
+  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+  .groupTitle { margin-bottom: 8px; }
+  .groupLinks a { min-height: 44px; }
+  .disclosureGroups { display: flex; flex-direction: column; gap: 0; }
+  .disclosureGroups .group { border-top: 1px solid var(--footer-line); }
+  .disclosureGroups .group:last-child { border-bottom: 1px solid var(--footer-line); }
+  .disclosureGroups .groupTitle { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0; min-height: 56px; color: var(--footer-text); font-size: 15px; cursor: pointer; }
+  .disclosureGroups .plus { display: block; }
+  .disclosureGroups .group[open] .plus { transform: rotate(45deg); }
+  .disclosureGroups .groupLinks { padding-bottom: 16px; }
+  .legal { grid-template-columns: 1fr; row-gap: 12px; padding-top: 20px; }
+  .policies { grid-row: 1; gap: 4px 20px; }
+  .policies a { min-height: 40px; }
+  .copyright { margin-top: 4px; }
+  .footer[data-direction="quiet"] .legal { border-top: 0; padding-top: 0; }
+  .footer[data-direction="invitation"] { padding-top: 32px; }
+  .invitationTop { flex-direction: column; align-items: flex-start; gap: 28px; padding-bottom: 32px; }
+  .invitationTitle { font-size: clamp(34px, 8.5vw, 48px); }
+  .invitationActions { width: 100%; gap: 8px; }
+  .invitationActions .button { width: 100%; justify-content: space-between; }
+  .invitationMain { gap: 24px; padding-block: 28px; }
+  .invitationMain .groups { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); row-gap: 20px; }
+  .invitationMain .group:first-child { grid-row: span 2; }
+  .footer[data-direction="signature"] { padding-top: 36px; }
+  .signatureMain { gap: 36px; }
+  .signatureMain .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .signatureMain .group:first-child { grid-column: 1 / -1; }
+  .signatureMain .group:first-child .groupLinks { flex-direction: row; flex-wrap: wrap; gap: 4px 24px; }
+  .signatureTitle { font-size: 30px; letter-spacing: -1px; }
+  .signatureMark { padding-block: 44px 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .arrow, .groupLinks a, .policies a, .invitationActions .textAction { transition: none; }
+  .button:active, .invitationActions .textAction:active { transform: none; }
+}

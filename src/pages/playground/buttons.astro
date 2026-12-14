@@ -1,0 +1,174 @@
+---
+import "../../components/playground/study-theme.css";
+import SiteHeader from "../../components/playground/app/SiteHeader.astro";
+import SiteFooter from "../../components/playground/app/SiteFooter.astro";
+// Reuses the current local App/Homepage study buttons.
+import ButtonExperiment from "../../components/playground/buttons/ButtonExperiment.astro";
+
+const proposedVariants = [
+  { variant: "solid", title: "Primary", label: "Explore membership" },
+  { variant: "soft", title: "Secondary", label: "How it works" },
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Button playground | EyEagle</title>
+    <link rel="icon" href="/FavIcon.png" type="image/png" />
+    <link rel="preload" href="/playground/hero-assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="eyeagle-home-v3 eyeagle-home-v4 eyeagle-study-theme" data-background="light" data-design="rounded">
+    <SiteHeader />
+    <main aria-labelledby="button-preview-title">
+      <header class="canvas-heading">
+        <h1 id="button-preview-title">Buttons</h1>
+        <a href="/playground/navbar/">Navbar canvas</a>
+      </header>
+      <div class="specimens" data-specimens="rounded">
+        {proposedVariants.map(({ variant, title, label }) => (
+          <section class="specimen" aria-label={`${title} buttons`}>
+            <h2>{title}</h2>
+            <div class="sample">
+              <ButtonExperiment href="#" variant={variant}>{label}</ButtonExperiment>
+            </div>
+          </section>
+        ))}
+        <p class="design-note">Shared study buttons · 12px corners · 16px medium type</p>
+      </div>
+    </main>
+    <aside class="canvas-controls" aria-label="Canvas background">
+      <span>Canvas</span>
+      <div role="group" aria-label="Background color">
+        <button type="button" data-background="light" aria-pressed="true">Light</button>
+        <button type="button" data-background="dark" aria-pressed="false">Dark</button>
+      </div>
+    </aside>
+    <SiteFooter />
+  </body>
+</html>
+
+<script>
+  const controls = document.querySelectorAll<HTMLButtonElement>(".canvas-controls button");
+  controls.forEach((button) => {
+    button.addEventListener("click", () => {
+      document.body.dataset.background = button.dataset.background;
+      controls.forEach((control) => control.setAttribute("aria-pressed", String(control === button)));
+    });
+  });
+
+  // Specimens retain the site's link behavior and states without leaving the canvas.
+  document.querySelectorAll<HTMLAnchorElement>(".sample a").forEach((sample) => {
+    sample.addEventListener("click", (event) => event.preventDefault());
+  });
+</script>
+
+<style>
+
+  :global(*), :global(*::before), :global(*::after) { box-sizing: border-box; }
+  :global(html), :global(body) { margin: 0; min-width: 320px; }
+  :global(a) { text-decoration: none; }
+  :global(button) { font: inherit; }
+  :global([hidden]) { display: none !important; }
+
+  :global(body[data-background="dark"]) {
+    background: #181a1d;
+    --canvas-label: #b4b6bc;
+    --canvas-rule: #32353a;
+    --color-focus: #9caeff;
+  }
+
+  :global(body[data-background="light"]) {
+    background-color: var(--study-paper);
+    background-image: url("/playground/homepage-assets/paper-grain.png"), linear-gradient(to right, #e8edf3, var(--study-paper) 48%, #f3e7dd);
+    background-size: 144px 144px, cover;
+    background-repeat: repeat, no-repeat;
+    --canvas-label: #626770;
+    --canvas-rule: #d2d5db;
+    --color-focus: #315efb;
+  }
+
+  :global(body[data-background="dark"] .sample a[data-variant="inverse"]) { border-color: rgb(255 255 255 / 30%); color: #fff; }
+  @media (hover: hover) and (pointer: fine) {
+    :global(body[data-background="dark"] .sample a[data-variant="inverse"]:hover) { background: rgb(255 255 255 / 7%); }
+  }
+
+  .canvas-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: min(100%, 50rem);
+    margin-inline: auto;
+    color: var(--canvas-label);
+    font-size: 0.875rem;
+  }
+
+  h1, h2 { margin: 0; font: inherit; }
+  .canvas-heading h1 { font: var(--study-type-canvas-title); letter-spacing: var(--study-display-tracking); }
+  .canvas-heading a { color: inherit; }
+  .canvas-heading a:hover { text-decoration: underline; }
+  .canvas-heading a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+  .design-note { margin: 1.5rem 0 0; color: var(--canvas-label); font-size: 0.875rem; line-height: 1.5; text-align: center; }
+
+  main {
+    display: grid;
+    min-height: 100svh;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: calc(var(--site-header-height) + 1.5rem) 1.5rem 8rem;
+  }
+
+  .specimens { width: min(100%, 50rem); margin-inline: auto; }
+  .specimen {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .specimen h2 { color: var(--canvas-label); font-size: var(--study-meta-size); }
+  .specimen { min-height: 8rem; border-top: 1px solid var(--canvas-rule); }
+  .specimen h2 { text-transform: capitalize; }
+  .sample { display: flex; justify-content: center; }
+
+  .canvas-controls {
+    position: fixed;
+    z-index: 20;
+    left: 50%;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.375rem 0.375rem 0.375rem 1rem;
+    border: 1px solid #dfe1e5;
+    border-radius: 999px;
+    background: #fff;
+    color: #626770;
+    box-shadow: 0 4px 20px rgb(0 0 0 / 8%);
+    font-size: 0.875rem;
+  }
+
+  .canvas-controls [role="group"] { display: flex; gap: 0.25rem; }
+  .canvas-controls button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #626770;
+    cursor: pointer;
+  }
+  .canvas-controls button[aria-pressed="true"] { background: #181a1d; color: #fff; }
+  .canvas-controls button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+  @media (max-width: 650px) {
+    .specimen { grid-template-columns: 1fr; gap: 1.25rem; padding-block: 1.5rem; }
+    .sample { justify-content: flex-start; }
+  }
+</style>

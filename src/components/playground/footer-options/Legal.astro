@@ -1,0 +1,11 @@
+---
+import { policies } from "./data";
+import styles from "./footer-options.module.css";
+---
+<div class={styles.legal}>
+  <p class={styles.copyright}>© 2026 EyEagle. All rights reserved.</p>
+  <nav class={styles.policies} aria-label="Legal navigation">
+    {policies.map(link => <a href={link.href}>{link.label}</a>)}
+  </nav>
+  <p class={styles.disclaimer}>Service availability and applicable conditions may vary.</p>
+</div>

@@ -1,0 +1,236 @@
+---
+interface StudyPhoto {
+  photo: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}
+
+interface Props extends StudyPhoto {
+  class?: string;
+  shared?: boolean;
+  reveal?: boolean;
+  annotation?: "nest" | "response" | "assessment";
+  composition?: StudyPhoto;
+  lightingReference?: boolean;
+}
+
+const {
+  class: className, photo, alt, width = 880, height = 880, shared = false, reveal,
+  annotation, composition, lightingReference = false,
+} = Astro.props;
+const folder = shared ? "cinematic" : "full-study";
+const original = { photo, alt, width, height };
+const originalModes = [
+  shared && "option-1",
+  "option-2",
+  !composition && "option-3",
+  lightingReference && !composition && "option-4",
+].filter(Boolean).join(" ");
+
+const photos: { image: StudyPhoto; folder: string; modes: string }[] = [{ image: original, folder, modes: originalModes }];
+if (composition) photos.push({ image: composition, folder: "composed", modes: lightingReference ? "option-3 option-4" : "option-3" });
+if (!lightingReference) photos.push({ image: composition ?? original, folder: "golden-light", modes: "option-4" });
+---
+
+<div class:list={["artwork", className]} data-reveal={reveal ? "" : undefined}>
+  {photos.map(({ image, folder, modes }) => (
+    <img
+      class="photo"
+      data-artwork-modes={modes}
+      src={`/playground/membership-assets/${folder}/${image.photo}.webp`}
+      alt={image.alt}
+      width={image.width ?? 880}
+      height={image.height ?? 880}
+      loading="lazy"
+      decoding="async"
+    />
+  ))}
+
+  {annotation && (
+    <div class="annotation" aria-hidden="true">
+      {annotation === "nest" && (
+        <>
+          <i class="delivery-halo"></i>
+          <i class="delivery-trace"></i>
+          <div class="panel">
+            <span><i class="dot signal"></i>Home SOS</span>
+            <i class="route-line"></i>
+            <span><i class="dot"></i>Your Nest</span>
+          </div>
+        </>
+      )}
+      {annotation === "response" && (
+        <ol class="panel response-steps">
+          <li>Review alert</li>
+          <li>Follow response plan</li>
+          <li>Coordinate help</li>
+        </ol>
+      )}
+      {annotation === "assessment" && (
+        <>
+          <span class="hotspot grab-bar"><i></i><b>Grab bar</b></span>
+          <span class="hotspot floor"><i></i><b>Slip-resistant surface</b></span>
+        </>
+      )}
+    </div>
+  )}
+  <slot />
+</div>
+
+<style>
+  .artwork {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .photo,
+  .annotation {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .photo { object-fit: cover; }
+
+  :global([data-membership-art="option-1"]) .photo[data-artwork-modes~="option-1"],
+  :global([data-membership-art="option-2"]) .photo[data-artwork-modes~="option-2"],
+  :global([data-membership-art="option-2"]) .annotation,
+  :global([data-membership-art="option-3"]) .photo[data-artwork-modes~="option-3"],
+  :global([data-membership-art="option-4"]) .photo[data-artwork-modes~="option-4"] {
+    display: block;
+  }
+
+  .annotation {
+    --panel-edge: clamp(8px, 1.6vw, 20px);
+    --panel-radius: clamp(9px, 1.2vw, 14px);
+    --annotation-text: #fff7ed;
+    color: var(--annotation-text);
+    font-size: clamp(11px, 1.05vw, 14px);
+    font-weight: 600;
+    line-height: 1.25;
+    pointer-events: none;
+  }
+
+  .panel,
+  .hotspot b {
+    border: 1px solid rgb(255 242 222 / 34%);
+    background: rgb(32 23 20 / 88%);
+    box-shadow: 0 6px 20px rgb(21 12 8 / 16%);
+    backdrop-filter: blur(12px);
+  }
+
+  .panel {
+    position: absolute;
+    inset-inline: var(--panel-edge);
+    inset-block-end: var(--panel-edge);
+    display: flex;
+    align-items: center;
+    gap: clamp(5px, .9vw, 12px);
+    margin: 0;
+    padding: clamp(8px, 1.1vw, 15px);
+    border-radius: var(--panel-radius);
+  }
+
+  .panel span {
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, .7vw, 8px);
+  }
+
+  .dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffe1bd;
+  }
+
+  .signal {
+    background: #ff8f7f;
+    box-shadow: 0 0 0 3px rgb(255 143 127 / 18%), 0 0 16px rgb(255 119 101 / 85%);
+  }
+
+  .route-line {
+    flex: 1;
+    align-self: center;
+    min-width: 10px;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, #ffe1bd99 0 3px, transparent 3px 6px);
+  }
+
+  .delivery-halo {
+    position: absolute;
+    top: 49%;
+    left: 52%;
+    width: 44%;
+    height: 25%;
+    border: 1px dotted #ffd2adc2;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, transparent 45%, #ffb48026 75%, transparent 100%);
+    box-shadow: 0 0 24px #ff8f7f3b;
+    transform: translate(-50%, -50%) rotate(-25deg);
+  }
+
+  .delivery-trace {
+    position: absolute;
+    inset: 58% 24% calc(var(--panel-edge) + 26px) 60%;
+    border-block-start: 1px dashed #ffd2adbc;
+    border-inline-end: 1px dashed #ffd2adbc;
+    border-start-end-radius: 18px;
+  }
+
+  .response-steps {
+    align-items: stretch;
+    justify-content: space-between;
+    list-style: none;
+  }
+
+  .response-steps li {
+    position: relative;
+    flex: 1 1 0;
+    padding-top: 10px;
+  }
+
+  .response-steps li::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    border-radius: 2px;
+    background: #ffd4ab8c;
+    content: "";
+  }
+
+  .response-steps li:first-child::before { background: #ff8f7f; }
+
+  .hotspot {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transform: translateY(-50%);
+  }
+
+  .hotspot i {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border: 2px solid #fff7ed;
+    border-radius: 50%;
+    background: #9f3329;
+    box-shadow: 0 0 0 4px rgb(154 56 42 / 58%), 0 0 22px #fff4de;
+  }
+
+  .hotspot b {
+    padding: 5px 7px;
+    border-radius: 6px;
+    font-weight: inherit;
+    white-space: nowrap;
+  }
+
+  .grab-bar { top: 37.5%; right: 30%; flex-direction: row-reverse; }
+  .floor { top: 76%; left: 29%; }
+</style>

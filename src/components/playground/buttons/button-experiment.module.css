@@ -1,0 +1,6 @@
+/* The shared study component supplies sizing, shape, focus and press feedback. */
+.button.button { gap: 8px; border: 1px solid transparent; font-size: var(--study-button-size); line-height: var(--study-button-line); }
+.button.button[data-variant="inverse"] { border: 1px solid var(--study-rule); background: transparent; color: var(--study-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .button.button[data-variant="inverse"]:hover { background: rgb(22 25 27 / 7%); }
+}

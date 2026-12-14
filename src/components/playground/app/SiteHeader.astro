@@ -1,0 +1,163 @@
+---
+import ButtonLink from "../homepage/components/HomeV3/ButtonLink.astro";
+import { playgroundRoutes as routes } from "../routes";
+import SiteLogo from "./SiteLogo.astro";
+import styles from "./site-header.module.css";
+
+interface Props {
+  heroOverlay?: boolean;
+}
+
+const { heroOverlay = false } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/+$/, "");
+const { home: homeHref, store: storeHref } = routes;
+const actionLabel = "Become a member";
+const actionEvent = "become_a_member_click";
+const navigation = [
+  { label: "App", href: routes.app },
+  { label: "Membership", href: routes.membership },
+  { label: "For NRIs", href: routes.nri },
+  { label: "Blog", href: routes.blog },
+  { label: "Our Story", href: routes.story },
+  { label: "Contact Us", href: routes.contact, related: [routes.inquiry, routes.inquirySuccess] },
+];
+
+function currentLink(href: string, related: readonly string[] = []): "page" | "location" | undefined {
+  if (currentPath === href) return "page";
+  if (currentPath.startsWith(`${href}/`) || related.includes(currentPath)) return "location";
+}
+
+const homeCurrent = currentLink(homeHref, ["/playground/hero"]);
+const storeCurrent = currentLink(storeHref, ["/playground/store-study-before", "/playground/store-revamp", routes.checkout]);
+const items = navigation.map((item) => ({ ...item, current: currentLink(item.href, item.related) }));
+---
+
+<header class={styles.header} data-home-v3-header data-hero-header={heroOverlay || undefined} data-over-hero={heroOverlay || undefined}>
+  <div class={styles.bar}>
+    <a class={styles.brand} href={homeHref} aria-label="EyEagle home" aria-current={homeCurrent}>
+      {heroOverlay ? <>
+        <span class={styles.standardBrand}><SiteLogo /></span>
+        <span class={styles.heroBrand}><SiteLogo inverse compact /></span>
+      </> : <SiteLogo />}
+    </a>
+
+    <nav class={styles.desktopNav} aria-label="Primary navigation">
+      {items.map(({ href, label, current }) => (
+        <a aria-current={current} class={styles.navLink} data-active={current ? "true" : undefined} href={href}>{label}</a>
+      ))}
+    </nav>
+
+    <div class={styles.desktopAction}>
+      <ButtonLink href={storeHref} size="small" class={styles.action} analyticsEvent={actionEvent} analyticsSection="header" aria-current={storeCurrent}>{actionLabel}</ButtonLink>
+    </div>
+
+    <div class={styles.mobileActions}>
+      <ButtonLink href={storeHref} size="small" class={styles.action} analyticsEvent={actionEvent} analyticsSection="header" aria-current={storeCurrent}>
+        <span class={styles.fullLabel}>{actionLabel}</span>
+        <span class={styles.compactLabel}>Join now</span>
+      </ButtonLink>
+      <button
+        aria-controls="mobile-navigation"
+        aria-expanded="false"
+        aria-label="Open navigation"
+        class={styles.menuButton}
+        data-home-v3-menu-button
+        type="button"
+      >
+        <span class={styles.menuLine}></span>
+        <span class={styles.menuLine}></span>
+      </button>
+    </div>
+  </div>
+
+  <div aria-hidden="true" class={styles.mobileMenu} data-home-v3-mobile-menu data-open="false" id="mobile-navigation" inert>
+    <nav class={styles.mobileNav} aria-label="Mobile navigation">
+      {items.map(({ href, label, current }) => (
+        <a aria-current={current} class={styles.mobileLink} data-active={current ? "true" : undefined} href={href}>
+          <span>{label}</span><img alt="" aria-hidden="true" class={styles.mobileLinkIcon} height="24" src="/playground/navbar-assets/arrow-outward.svg" width="24" />
+        </a>
+      ))}
+    </nav>
+
+    <div class={styles.mobileMenuFooter}>
+      <p>Device, app and human response.</p>
+      <ButtonLink href={storeHref} size="large" analyticsEvent={actionEvent} analyticsSection="header" aria-current={storeCurrent}>{actionLabel}</ButtonLink>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-home-v3-header]");
+  const hero = header?.hasAttribute("data-hero-header") ? document.querySelector("[data-nav-hero]") : null;
+  if (header && hero) {
+    const syncOverlay = () => {
+      const overHero = hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
+      header.toggleAttribute("data-over-hero", overHero);
+    };
+    syncOverlay();
+    window.addEventListener("scroll", syncOverlay, { passive: true });
+    window.addEventListener("resize", syncOverlay);
+    window.addEventListener("pageshow", syncOverlay);
+  }
+
+  const menuButton = header?.querySelector<HTMLButtonElement>("[data-home-v3-menu-button]");
+  const mobileMenu = header?.querySelector<HTMLElement>("[data-home-v3-mobile-menu]");
+  if (header && menuButton && mobileMenu) {
+    const desktopNavigation = header.querySelector('nav[aria-label="Primary navigation"]');
+    let menuOpen = false;
+    let inertSiblings: HTMLElement[] = [];
+
+    const setMenuOpen = (open: boolean, focusAfterClose: HTMLElement = menuButton) => {
+      menuOpen = open;
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      mobileMenu.dataset.open = String(open);
+      mobileMenu.setAttribute("aria-hidden", String(!open));
+      mobileMenu.inert = !open;
+      document.body.dataset.menuOpen = String(open);
+
+      if (open) {
+        inertSiblings = Array.from(document.body.children).filter((element): element is HTMLElement =>
+          element instanceof HTMLElement && element !== header && !element.inert && !element.matches("script, style, template"));
+        inertSiblings.forEach((element) => { element.inert = true; });
+        mobileMenu.querySelector<HTMLElement>("nav a")?.focus();
+      } else {
+        inertSiblings.forEach((element) => { element.inert = false; });
+        inertSiblings = [];
+        focusAfterClose.focus();
+      }
+    };
+
+    menuButton.addEventListener("click", () => setMenuOpen(!menuOpen));
+    header.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => { if (menuOpen) setMenuOpen(false); });
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (!menuOpen) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenuOpen(false);
+      }
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(header.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"))
+        .filter((element) => element.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    });
+
+    window.matchMedia("(max-width: 1080px)").addEventListener("change", ({ matches }) => {
+      if (matches || !menuOpen) return;
+      const desktopLink = desktopNavigation?.querySelector<HTMLElement>("a[aria-current]")
+        ?? desktopNavigation?.querySelector<HTMLElement>("a");
+      setMenuOpen(false, desktopLink ?? header.querySelector<HTMLElement>("a") ?? menuButton);
+    });
+  }
+</script>

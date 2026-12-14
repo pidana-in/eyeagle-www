@@ -1,0 +1,216 @@
+:root {
+  /* TEMP trial: swap back to "Plus Jakarta Sans", sans-serif; to revert.
+     Also remove the Geist <link> in MainLayout.astro's <head>. */
+  --ey-font-sans: "Geist", "Plus Jakarta Sans", sans-serif;
+
+  --ey-font-regular: 400;
+  --ey-font-medium: 500;
+  --ey-font-semibold: 600;
+  --ey-font-bold: 700;
+
+  --ey-tracking-default: -0.02em;
+  --ey-tracking-none: 0;
+  --ey-tracking-tight: -0.02em;
+  --ey-tracking-subtle: -0.01em;
+  --ey-tracking-label: 0.16em;
+  --ey-tracking-caps: 0.08em;
+
+  --ey-type-display-large-size: 4rem;
+  --ey-type-display-large-line: 4.25rem;
+  --ey-type-display-medium-size: 3.5rem;
+  --ey-type-display-medium-line: 3.75rem;
+  --ey-type-display-small-size: 3rem;
+  --ey-type-display-small-line: 3.25rem;
+  --ey-type-heading-xl-size: 2.25rem;
+  --ey-type-heading-xl-line: 2.75rem;
+  --ey-type-heading-large-size: 2rem;
+  --ey-type-heading-large-line: 2.375rem;
+  --ey-type-heading-medium-size: 1.5rem;
+  --ey-type-heading-medium-line: 1.875rem;
+  --ey-type-heading-small-size: 1.125rem;
+  --ey-type-heading-small-line: 1.5rem;
+  --ey-type-heading-xsmall-size: 1rem;
+  --ey-type-heading-xsmall-line: 1.5rem;
+  --ey-type-body-large-size: 1.125rem;
+  --ey-type-body-large-line: 1.75rem;
+  --ey-type-body-default-size: 1rem;
+  --ey-type-body-default-line: 1.5rem;
+  --ey-type-body-small-size: 0.9375rem;
+  --ey-type-body-small-line: 1.375rem;
+  --ey-type-body-xsmall-size: 0.875rem;
+  --ey-type-body-xsmall-line: 1.25rem;
+  --ey-type-button-default-size: 0.9375rem;
+  --ey-type-button-default-line: 1.25rem;
+  --ey-type-button-small-size: 0.875rem;
+  --ey-type-button-small-line: 1.125rem;
+  --ey-type-label-default-size: 1rem;
+  --ey-type-label-default-line: 1.5rem;
+  --ey-type-label-caps-size: 0.75rem;
+  --ey-type-label-caps-line: 1rem;
+  --ey-type-quote-mark-size: 4.5rem;
+  --ey-type-quote-mark-line: 1;
+
+  --ey-type-display-weight: var(--ey-font-semibold);
+  --ey-type-heading-weight: var(--ey-font-semibold);
+  --ey-type-heading-xsmall-weight: var(--ey-font-bold);
+  --ey-type-body-weight: var(--ey-font-medium);
+  --ey-type-label-default-weight: var(--ey-font-bold);
+  --ey-type-label-caps-weight: var(--ey-font-medium);
+  --ey-type-label-weight: var(--ey-type-label-default-weight);
+  --ey-type-button-weight: var(--ey-font-medium);
+
+  --ey-type-hero-size: var(--ey-type-display-large-size);
+  --ey-type-hero-line: var(--ey-type-display-large-line);
+  --ey-type-statement-size: var(--ey-type-heading-xl-size);
+  --ey-type-statement-line: var(--ey-type-heading-xl-line);
+  --ey-type-section-size: var(--ey-type-heading-large-size);
+  --ey-type-section-line: var(--ey-type-heading-large-line);
+  --ey-type-subsection-size: var(--ey-type-heading-medium-size);
+  --ey-type-subsection-line: var(--ey-type-heading-medium-line);
+  --ey-type-card-title-size: var(--ey-type-heading-small-size);
+  --ey-type-card-title-line: var(--ey-type-heading-small-line);
+  --ey-type-body-size: var(--ey-type-body-default-size);
+  --ey-type-body-line: var(--ey-type-body-default-line);
+  --ey-type-body-tight-size: var(--ey-type-body-small-size);
+  --ey-type-body-tight-line: var(--ey-type-body-small-line);
+  --ey-type-button-size: var(--ey-type-button-default-size);
+  --ey-type-button-line: var(--ey-type-button-default-line);
+  --ey-type-nav-size: var(--ey-type-body-xsmall-size);
+  --ey-type-nav-line: var(--ey-type-body-xsmall-line);
+  --ey-type-label-size: var(--ey-type-label-default-size);
+  --ey-type-label-line: var(--ey-type-label-default-line);
+  --ey-type-caption-size: var(--ey-type-label-caps-size);
+  --ey-type-caption-line: var(--ey-type-label-caps-line);
+  --ey-type-step-size: var(--ey-type-heading-xsmall-size);
+  --ey-type-step-line: var(--ey-type-heading-xsmall-line);
+  --ey-type-home-hero-size: 3rem;
+  --ey-type-home-hero-line: 3.25rem;
+  --ey-type-home-hero-weight: var(--ey-font-bold);
+  --ey-type-home-intro-size: var(--ey-type-body-default-size);
+  --ey-type-home-intro-line: var(--ey-type-body-default-line);
+  --ey-type-home-intro-weight: var(--ey-font-medium);
+  --ey-type-home-section-size: 1.75rem;
+  --ey-type-home-section-line: 2.125rem;
+  --ey-type-home-section-weight: var(--ey-font-semibold);
+  --ey-type-home-feature-size: 1.5rem;
+  --ey-type-home-feature-line: 1.875rem;
+  --ey-type-home-feature-weight: var(--ey-font-semibold);
+  --ey-type-home-card-title-size: 1.125rem;
+  --ey-type-home-card-title-line: 1.5rem;
+  --ey-type-home-card-title-weight: var(--ey-font-bold);
+  --ey-type-home-button-size: var(--ey-type-button-default-size);
+  --ey-type-home-button-line: var(--ey-type-button-default-line);
+  --ey-type-home-button-weight: var(--ey-font-semibold);
+  --ey-type-home-nav-size: var(--ey-type-body-xsmall-size);
+  --ey-type-home-nav-line: var(--ey-type-body-default-line);
+  --ey-type-home-nav-weight: var(--ey-font-semibold);
+
+  --ey-color-brand-primary: #cc0000;
+  --ey-color-brand-primary-hover: #8f0000;
+  --ey-color-brand-primary-soft: #fbebeb;
+  --ey-color-bg-default: #ffffff;
+  --ey-color-bg-page: #f6f4f2;
+  --ey-color-bg-warm: #f4f2ee;
+  --ey-color-bg-dark: #111827;
+  --ey-color-bg-black: #000000;
+  --ey-color-text-primary: #262626;
+  --ey-color-text-secondary: #525252;
+  --ey-color-text-tertiary: #737373;
+  --ey-color-text-disabled: #a2a2a2;
+  --ey-color-text-inverse: #ffffff;
+  --ey-color-text-inverse-muted: #e4e4e4;
+  --ey-color-border-subtle: #e4e4e4;
+  --ey-color-border-input: #9c9c9c;
+  --ey-color-focus-ring: #cc0000;
+  --ey-color-error: #dc3545;
+  --ey-color-success: #15803d;
+  --ey-color-overlay-dark: rgba(0, 0, 0, 0.24);
+  --ey-color-overlay-light: rgba(255, 255, 255, 0.1);
+
+  --ey-space-0: 0;
+  --ey-space-1: 0.25rem;
+  --ey-space-2: 0.5rem;
+  --ey-space-3: 0.75rem;
+  --ey-space-4: 1rem;
+  --ey-space-5: 1.25rem;
+  --ey-space-6: 1.5rem;
+  --ey-space-8: 2rem;
+  --ey-space-10: 2.5rem;
+  --ey-space-12: 3rem;
+  --ey-space-15: 3.75rem;
+  --ey-space-20: 5rem;
+  --ey-space-25: 6.25rem;
+  --ey-space-30: 7.5rem;
+  --ey-space-40: 10rem;
+
+  --ey-radius-sm: 0.5rem;
+  --ey-radius-md: 0.75rem;
+  --ey-radius-lg: 1rem;
+  --ey-radius-xl: 1.25rem;
+  --ey-radius-2xl: 1.5rem;
+  --ey-radius-pill: 999rem;
+
+  --ey-card-padding: var(--ey-space-5);
+  --ey-card-gap: var(--ey-space-4);
+  --ey-card-radius: var(--ey-radius-2xl);
+  --ey-card-border: rgba(228, 228, 228, 0.9);
+  --ey-card-shadow: 0 0.75rem 2rem rgba(17, 24, 39, 0.04);
+  --ey-shadow-raised:
+    0 1.25rem 3rem rgba(17, 24, 39, 0.1),
+    0 0.25rem 0.875rem rgba(17, 24, 39, 0.05);
+  --ey-shadow-image:
+    0 1rem 2.5rem rgba(17, 24, 39, 0.12),
+    0 0.125rem 0.5rem rgba(17, 24, 39, 0.05);
+
+  --ey-container-page: 75rem;
+  --ey-container-wide: 80rem;
+  --ey-page-padding-mobile: var(--ey-space-4);
+  --ey-page-padding-tablet: var(--ey-space-8);
+  --ey-page-padding-desktop: var(--ey-space-30);
+
+  --ey-section-y: var(--ey-space-15);
+  --ey-section-y-tight: var(--ey-space-12);
+  --ey-section-header-gap: var(--ey-space-10);
+  --ey-section-anchor-gap: var(--ey-space-12);
+
+  --ey-shadow-nav: 0 0.375rem 1.25rem rgba(0, 0, 0, 0.06);
+  --ey-shadow-card: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+  --ey-shadow-soft: 0 0.25rem 1rem rgba(0, 0, 0, 0.06);
+
+  --ey-duration-fast: 150ms;
+  --ey-duration-base: 220ms;
+  --ey-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --ey-type-home-hero-size: var(--ey-type-display-medium-size);
+    --ey-type-home-hero-line: var(--ey-type-display-medium-line);
+    --ey-type-home-intro-size: var(--ey-type-body-large-size);
+    --ey-type-home-intro-line: var(--ey-type-body-large-line);
+    --ey-type-home-section-size: var(--ey-type-heading-large-size);
+    --ey-type-home-section-line: var(--ey-type-heading-large-line);
+    --ey-type-home-feature-size: var(--ey-type-heading-medium-size);
+    --ey-type-home-feature-line: var(--ey-type-heading-medium-line);
+    --ey-type-home-button-size: var(--ey-type-body-default-size);
+    --ey-type-home-button-line: var(--ey-type-body-default-line);
+    --ey-card-padding: var(--ey-space-6);
+    --ey-card-gap: var(--ey-space-5);
+    --ey-section-y: var(--ey-space-20);
+    --ey-section-y-tight: var(--ey-space-15);
+    --ey-section-header-gap: var(--ey-space-12);
+    --ey-section-anchor-gap: var(--ey-space-12);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --ey-type-home-hero-size: var(--ey-type-display-large-size);
+    --ey-type-home-hero-line: 4.125rem;
+    --ey-type-home-section-size: var(--ey-type-heading-xl-size);
+    --ey-type-home-section-line: var(--ey-type-heading-xl-line);
+    --ey-type-home-feature-size: 1.75rem;
+    --ey-type-home-feature-line: 2.625rem;
+    --ey-type-home-card-title-size: 1.25rem;
+  }
+}

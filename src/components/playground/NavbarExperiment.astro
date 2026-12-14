@@ -1,0 +1,8 @@
+---
+// GitHub main: fd8e0e53738094ad0ff6f12d6227d28e920797d3 (2026-12-01).
+// Keep experimental edits here and in ./github, isolated from the main site.
+import SiteHeader from "./github/components/HomeV3/SiteHeader.astro";
+const { solidAtTop = false } = Astro.props;
+---
+
+<SiteHeader solidAtTop={solidAtTop} actionHref="/store" actionLabel="Become a member" variant="figmaHome" />

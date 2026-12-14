@@ -1,0 +1,58 @@
+export const topics = [
+  {
+    id: "home-safety",
+    label: "Home safety",
+    stories: [
+      "diwali-travel-safety-tips-for-seniors",
+      "holi-safety-at-home",
+      "how-to-make-your-home-safe",
+      "new-year-safer-home-safety-tips",
+      "protecting-elders-at-home-safety-guide",
+      "senior-home-safety-india",
+      "senior-safety-during-diwali",
+      "stairway-safety-tips-prevent-accidents",
+      "step-by-step-bathroom-safety-tips-for-seniors",
+      "thoughtful-new-year-gift-safety-over-showpieces",
+      "winter-bathroom-safety-for-seniors",
+    ],
+  },
+  {
+    id: "fall-prevention",
+    label: "Fall prevention",
+    stories: [
+      "falls-kill-more-seniors-than-you-think",
+      "importance-of-elderly-fall-prevention",
+      "importance-of-regular-vision-checks",
+      "mobility-tips-for-seniors",
+      "the-critical-60-minutes-after-a-fall",
+      "why-fall-alarms-for-seniors-matter",
+      "why-falls-are-the-biggest-threat-to-seniors",
+      "winter-footwear-safety-at-home",
+    ],
+  },
+  {
+    id: "healthy-ageing",
+    label: "Healthy ageing",
+    stories: [
+      "arthritis-and-joint-pain-in-seniors",
+      "balance-problems-in-elderly",
+      "diet-and-nutrition-in-healthy-aging",
+      "hidden-fall-risk-osteoporosis-in-indian-women",
+      "how-fear-of-falling-affects-mental-health",
+      "regular-health-checkups-for-seniors",
+      "senior-hidden-illness-and-home-safety",
+      "sleep-hygiene-for-seniors",
+    ],
+  },
+  {
+    id: "family-caregiving",
+    label: "Family caregiving",
+    stories: [
+      "caring-elderly-parents-from-afar",
+      "how-to-ensure-safety-for-parents-living-alone",
+      "importance-of-open-conversations-about-aging",
+      "silver-tsunami-india-safer-future-for-seniors",
+      "that-missed-call-on-a-winter-morning",
+    ],
+  },
+];

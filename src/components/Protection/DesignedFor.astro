@@ -21,13 +21,13 @@ interface Props {
 const { userCards, statsData } = Astro.props as Props;
 ---
 
-<section class="2xl:container py-16 md:py-20 px-4 lg:px-[120px]">
+<section class="mx-auto w-full max-w-[1440px] px-4 py-16 md:py-20 lg:px-[120px]">
   <div class="flex flex-col items-center text-center">
     <div class="md:mx-[120px]">
-      <h2 class="text-[32px] leading-10 md:text-5xl font-bold">
+      <h2 class="ey-type-display-small">
         Designed around the people who use it.
       </h2>
-      <p class="mt-5 tracking-wide text-base">
+      <p class="ey-type-body-default mt-5 text-black/70">
         A simple system of grab bars that quietly reduces slips and falls for
         seniors, recovery patients and anyone who feels unsteady on wet floors.
       </p>
@@ -38,34 +38,34 @@ const { userCards, statsData } = Astro.props as Props;
   >
     {
       userCards.map((card: UserCard) => (
-        <div class="flex-shrink-0 w-[85%] sm:w-[70%] md:w-auto snap-center flex flex-col rounded-3xl border bg-[#F9F7F7] overflow-hidden text-center">
+        <article class="flex w-[85%] flex-shrink-0 snap-center flex-col overflow-hidden rounded-[24px] border border-black/10 bg-[#F9F7F7] text-center sm:w-[70%] md:w-auto">
           <Image
             src={card.image}
             alt={card.title}
             class="w-full object-cover"
           />
           <div class="p-6">
-            <h3 class="text-lg md:text-xl font-bold">{card.title}</h3>
-            <p class="mt-3 text-base opacity-60">{card.desc}</p>
+            <h3 class="ey-type-home-card-title">{card.title}</h3>
+            <p class="ey-type-body-default mt-3 text-black/60">{card.desc}</p>
           </div>
-        </div>
+        </article>
       ))
     }
   </div>
   <div class="flex flex-col items-center text-center mt-[120px]">
-    <p class="text-[28px] lg:text-[40px] font-bold">
+    <h2 class="ey-type-heading-xl">
       Safety you can feel, numbers you can trust.
-    </p>
+    </h2>
     <div
       class="mt-8 md:mt-[60px] grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-10"
     >
       {
         statsData.map((stat: StatItem) => (
           <div class="flex flex-col max-w-[208px] mx-auto">
-            <h3 class="text-[#CC0000] text-xl md:text-2xl font-bold">
+            <h3 class="ey-type-heading-medium text-[#CC0000]">
               {stat.value}
             </h3>
-            <p class="text-base opacity-60 mt-2">{stat.label}</p>
+            <p class="ey-type-body-default mt-2 text-black/60">{stat.label}</p>
           </div>
         ))
       }

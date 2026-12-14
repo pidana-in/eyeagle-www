@@ -1,0 +1,20 @@
+---
+import AppArtwork from "./AppArtwork.astro";
+import BevelArtwork from "./BevelArtwork.astro";
+import type { ComponentProps } from "astro/types";
+
+type Props = ComponentProps<typeof AppArtwork>;
+const props = Astro.props;
+---
+
+<div class="artwork">
+  <div class="flighty" data-artwork="option-1"><AppArtwork {...props} /></div>
+  <BevelArtwork {...props} />
+</div>
+
+<style>
+  .artwork, .flighty { display: grid; min-width: 0; min-height: 0; height: 100%; }
+  .artwork > :global([data-artwork]) { display: none; }
+  :global([data-app-art="option-1"]) .artwork > [data-artwork="option-1"],
+  :global(:is([data-app-art="option-2"], [data-app-art="option-3"])) .artwork > :global([data-artwork="option-2"]) { display: grid; }
+</style>

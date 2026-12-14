@@ -1,0 +1,95 @@
+---
+interface Props {
+  mode: string;
+  options: readonly { value: string; label: string; title: string }[];
+  label: string;
+  artworkAttribute: `data-${string}`;
+}
+
+const { mode, options, label, artworkAttribute } = Astro.props;
+---
+
+<fieldset class="picker" data-artwork-picker={artworkAttribute}>
+  <legend class="sr-only">{label}</legend>
+  {options.map(({ value, label, title }) => (
+    <label title={title}>
+      <input type="radio" name={artworkAttribute} value={value} checked={mode === value} aria-label={label} />
+      <span>{label}</span>
+    </label>
+  ))}
+</fieldset>
+
+<style>
+  .picker {
+    position: fixed;
+    z-index: 110;
+    inset-inline-end: max(16px, env(safe-area-inset-right));
+    inset-block-end: calc(60px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 2px;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid #1818202a;
+    border-radius: var(--study-button-radius);
+    background: var(--study-paper);
+    box-shadow: 0 4px 16px #16191b1f;
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.1;
+  }
+  label { position: relative; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  span { display: grid; min-height: 36px; padding: 0 clamp(6px, 2vw, 10px); place-items: center; border-radius: 8px; color: #44434e; white-space: nowrap; }
+  input:checked + span { background: #25242b; color: #fff; }
+  input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    input:not(:checked):hover + span { background: #1818200a; }
+  }
+  :global(body[data-menu-open="true"]) .picker { visibility: hidden; }
+</style>
+
+<script>
+  const picker = document.querySelector<HTMLFieldSetElement>("[data-artwork-picker]");
+  const page = picker?.closest("main");
+  const artworkAttribute = picker?.dataset.artworkPicker;
+
+  if (picker && page && artworkAttribute) {
+    const options = Array.from(picker.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+    const sections = Array.from(page.querySelectorAll<HTMLElement>(":scope > section"));
+    const readingLine = 96;
+
+    const select = (input: HTMLInputElement) => {
+      if (page.getAttribute(artworkAttribute) === input.value) return;
+      const anchor = sections.find((section) => section.getBoundingClientRect().bottom > readingLine);
+      const before = anchor?.getBoundingClientRect();
+
+      input.checked = true;
+      page.setAttribute(artworkAttribute, input.value);
+      const url = new URL(location.href);
+      url.searchParams.set("images", input.value);
+      history.replaceState(history.state, "", url);
+
+      if (anchor && before) {
+        const after = anchor.getBoundingClientRect();
+        const oldOffset = Math.max(0, readingLine - before.top);
+        const newOffset = Math.min(oldOffset, Math.max(0, after.height - readingLine));
+        window.scrollBy({ top: after.top - before.top + newOffset - oldOffset, behavior: "instant" });
+      }
+    };
+
+    picker.addEventListener("change", (event) => {
+      const input = event.target;
+      if (input instanceof HTMLInputElement && input.checked) select(input);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || target.matches("input, textarea, select"))) return;
+
+      const option = options.find((_, index) => event.key === String(index));
+      if (option) select(option);
+    });
+  }
+</script>

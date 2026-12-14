@@ -1,0 +1,129 @@
+---
+import "../../components/playground/study-theme.css";
+import SiteHeader from "../../components/playground/app/SiteHeader.astro";
+import SiteFooter from "../../components/playground/app/SiteFooter.astro";
+const concepts = [
+  {
+    slug: "two-windows",
+    title: "Two Windows",
+    alt: "A mother opens her curtains in daylight in India as her daughter draws hers closed at dusk overseas.",
+  },
+  {
+    slug: "at-the-door",
+    title: "At the Door",
+    alt: "An older woman opens her apartment door and recognizes her neighbour on the landing.",
+  },
+  {
+    slug: "phone-in-the-other-room",
+    title: "The Phone Is in the Other Room",
+    alt: "A phone sits by a cup of tea as an older man presses a wall-mounted SOS button across the hall.",
+  },
+  {
+    slug: "one-lit-window",
+    title: "One Lit Window",
+    alt: "At dusk, an older woman reads in a warmly lit apartment while a neighbour walks on the landing below.",
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Hero image concepts | EyEagle</title>
+    <link rel="icon" href="/FavIcon.png" type="image/png" />
+  </head>
+  <body class="eyeagle-home-v3 eyeagle-home-v4 eyeagle-study-theme">
+    <SiteHeader />
+    <main>
+      <header>
+        <h1>Hero image concepts</h1>
+        <a href="/playground/hero">Current hero</a>
+      </header>
+      <div class="concepts">
+        {concepts.map(({ slug, title, alt }) => {
+          const src = `/playground/hero-assets/concepts/${slug}.webp`;
+          return (
+            <figure>
+              <a href={src} aria-label={`View full-size image of ${title}`}>
+                <img src={src} alt={alt} width="1672" height="941" decoding="async" />
+              </a>
+              <figcaption>{title}</figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+
+  :global(body) {
+    margin: 0;
+    background: #14171b;
+    color: #f5f5f5;
+    font-family: var(--study-font-body);
+  }
+
+  main {
+    max-width: 1440px;
+    margin: auto;
+    padding: clamp(16px, 3vw, 48px);
+    padding-block-start: calc(var(--site-header-height) + clamp(16px, 3vw, 48px));
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    margin: 0;
+    font: var(--study-type-canvas-title);
+    letter-spacing: var(--study-display-tracking);
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: .25em;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #d3ddff;
+    outline-offset: 5px;
+  }
+
+  .concepts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  figure { margin: 0; }
+  figure a { display: block; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #20252b;
+  }
+
+  figcaption {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 560px) {
+    .concepts { grid-template-columns: 1fr; }
+  }
+</style>

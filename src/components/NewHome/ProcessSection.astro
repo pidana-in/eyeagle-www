@@ -20,32 +20,33 @@ interface Props {
 const { processData } = Astro.props as Props;
 ---
 
-<section class="bg-[#111827] text-white py-14 md:py-40">
-  <div class="mx-auto w-full max-w-7xl px-6 lg:px-8">
-    <div class="text-center max-w-5xl mx-auto">
-      <h2 class="text-2xl sm:text-3xl md:text-[44px] font-bold leading-tight">
+<section id="how-it-works" class="bg-[#111827] text-white ey-section-y">
+  <div class="mx-auto w-full max-w-7xl px-[var(--ey-space-6)] lg:px-[var(--ey-space-8)]">
+    <div class="text-center max-w-5xl mx-auto" data-reveal>
+      <h2 class="ey-type-home-section ey-text-inverse">
         {processData.title}
       </h2>
     </div>
     <div
-      class="mt-10 md:mt-[120px] flex flex-col md:flex-row gap-12 md:gap-[72px] items-start justify-center"
+      class="mt-[var(--ey-space-10)] md:mt-[var(--ey-space-12)] flex flex-col md:flex-row gap-[var(--ey-space-10)] md:gap-[var(--ey-space-12)] items-start justify-center"
+      data-reveal-stagger
     >
       {
         processData.items.map((card, index) => (
           <div class="relative mx-auto w-full md:max-w-[380px]">
-            <div class="relative rounded-xl overflow-hidden">
+            <div class="relative rounded-xl overflow-hidden ey-image-raised">
               <Image
                 src={card.image}
                 alt={card.title}
                 class="w-full h-auto object-cover"
               />
-              <div class="absolute top-3 left-3 w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#CC0000] text-white text-xs md:text-sm font-semibold flex items-center justify-center shadow-md">
+              <div class="absolute top-[var(--ey-space-3)] left-[var(--ey-space-3)] w-8 h-8 md:w-9 md:h-9 ey-radius-pill ey-bg-brand ey-type-step ey-weight-bold text-white flex items-center justify-center shadow-md">
                 {card.step}
               </div>
             </div>
-            <div class="mt-6 md:mt-10">
-              <h3 class="text-base md:text-xl font-bold">{card.title}</h3>
-              <p class="text-sm md:text-base text-neutral-200 mt-3 md:mt-4 leading-relaxed">
+            <div class="mt-[var(--ey-space-5)] md:mt-[var(--ey-space-6)]">
+              <h3 class="ey-type-home-card-title ey-text-inverse">{card.title}</h3>
+              <p class="ey-type-body ey-text-inverse-muted mt-[var(--ey-space-2)] md:mt-[var(--ey-space-3)]">
                 {card.description}
               </p>
             </div>

@@ -1,0 +1,766 @@
+---
+import { navLinks, userMenu, ctaButtonText, ctaHref } from "../../data/site";
+
+type Props = {
+  pathname: string;
+  isHomePage: boolean;
+};
+
+const { pathname, isHomePage } = Astro.props as Props;
+const loginCredential = false;
+const isPlanPage = pathname === "/plan/";
+const desktopHeaderClass =
+  "nav-shell fixed max-lg:hidden w-full top-0 z-40 right-0 will-change-transform";
+const desktopSurfaceClass = isPlanPage
+  ? "nav-surface nav-surface-plain mx-auto flex items-center justify-start"
+  : "nav-surface mx-auto flex items-center justify-between gap-[var(--ey-space-4)] xl:gap-[var(--ey-space-8)]";
+const desktopLogoWrapClass = isPlanPage
+  ? "flex shrink-0"
+  : "flex w-[206px] shrink-0 gap-[var(--ey-space-4)] xl:w-[236px]";
+const mobileSurfaceClass = isPlanPage
+  ? "nav-surface nav-surface-plain nav-surface-mobile flex w-full items-center justify-start"
+  : "nav-surface nav-surface-mobile flex w-full items-center justify-between gap-[var(--ey-space-3)]";
+// Over a dark full-bleed hero the nav starts as a floating pill and settles
+// into a solid bar once the hero scrolls past; the script re-checks the hero
+// once the document is parsed.
+const initialNavState = isPlanPage
+  ? "plain"
+  : isHomePage
+    ? "hero"
+    : "scrolled";
+---
+
+<header
+  id="myNav"
+  data-home={isHomePage ? "true" : "false"}
+  data-nav-state={initialNavState}
+  class={desktopHeaderClass}
+>
+  <nav
+    id="desktopNavSurface"
+    class={desktopSurfaceClass}
+  >
+    <div class={desktopLogoWrapClass}>
+      <a href="/" aria-label="EyEagle Home Page">
+        {
+          isPlanPage ? (
+            <img
+              id="desktopNavLogo"
+              src="/svg/Logo-black.svg"
+              alt="EyEagle | Keeping You Safe, Wherever You Are"
+              class="checkout-logo-image"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <span class="nav-logo nav-logo-desktop">
+              <img
+                src="/svg/Logo.svg"
+                alt="Your Guardian, Wherever You Are."
+                class="nav-logo-img nav-logo-light"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src="/svg/Logo-black.svg"
+                alt=""
+                aria-hidden="true"
+                class="nav-logo-img nav-logo-dark"
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+          )
+        }
+      </a>
+    </div>
+
+    {
+      !isPlanPage && (
+        <ul
+          id="desktopNavLinks"
+          class="ey-type-home-nav nav-links flex flex-1 items-center justify-center space-x-[1.125rem] px-0 xl:space-x-[38px] xl:px-[var(--ey-space-4)]"
+        >
+          {navLinks.map((item) => {
+            const isActive = item.children
+              ? item.children.some((child) => pathname.startsWith(child.url))
+              : pathname === item.url;
+
+            return (
+              <li class="relative">
+                {!item.children && (
+                  <a
+                    href={item.url}
+                    class={`truncate transition-opacity ${
+                      isActive ? "opacity-100" : "opacity-80 hover:opacity-100"
+                    }`}
+                  >
+                    {item.title}
+                  </a>
+                )}
+
+                {item.children && (
+                  <div class="group relative">
+                    <span
+                      class={`flex items-center gap-[var(--ey-space-1)] cursor-pointer ${
+                        isActive ? "opacity-100" : "opacity-80 group-hover:opacity-100"
+                      }`}
+                    >
+                      {item.title}
+                      <svg
+                        class="w-3 h-3 transition-transform duration-200"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.25a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </span>
+
+                    <ul
+                      class="absolute left-0 py-[var(--ey-space-2)] top-full hidden min-w-[200px] rounded-lg bg-white shadow-lg border z-[9999] group-hover:block"
+                    >
+                      {item.children.map((child) => (
+                        <li>
+                          <a
+                            href={child.url}
+                            class={`ey-type-label block px-[var(--ey-space-4)] py-[var(--ey-space-2)] ${
+                              pathname === child.url
+                                ? "text-black ey-weight-medium"
+                                : "text-black/70 hover:text-black"
+                            } hover:bg-gray-100`}
+                          >
+                            {child.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
+
+    {
+      isPlanPage ? (
+        ""
+      ) : (
+        <div class="flex w-[180px] shrink-0 justify-end xl:w-[236px]">
+          <ul
+            id="accountDetails"
+            style={{ display: "none" }}
+            class="ey-type-body absolute hover:cursor-pointer top-[85%] right-[13%] bg-white w-[8.5rem] rounded-xl"
+          >
+            {userMenu?.map((item) => (
+              <>
+                {!loginCredential && item.title === "Login" && (
+                  <a href={`${item.url}`}>
+                    <li class="p-[var(--ey-space-3)] hover:text-black/70">{item.title}</li>
+                  </a>
+                )}
+                {item.title !== "Login" && (
+                  <a href={`${item.url}`}>
+                    <li class="p-[var(--ey-space-3)] hover:text-black/70">{item.title}</li>
+                  </a>
+                )}
+              </>
+            ))}
+          </ul>
+          <a
+            href={ctaHref}
+            class="navbar-cta navbar-cta-brand"
+          >
+              {ctaButtonText}
+          </a>
+        </div>
+      )
+    }
+  </nav>
+</header>
+
+<header
+  id="mobileNav"
+  data-home={isHomePage ? "true" : "false"}
+  data-nav-state={initialNavState}
+  class={`nav-shell nav-shell-mobile lg:hidden top-0 z-[70] w-full will-change-transform ${
+    isHomePage ? "fixed" : "sticky"
+  }`}
+>
+  <nav
+    id="mobileNavSurface"
+    class={mobileSurfaceClass}
+  >
+    <div class="flex min-w-0 items-center">
+      <a href="/" aria-label="EyEagle Home Page">
+        {
+          isPlanPage ? (
+            <img
+              id="mobileNavLogo"
+              src="/svg/Logo-black.svg"
+              alt="EyEagle | Keeping You Safe, Wherever You Are"
+              class="checkout-logo-image"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <span class="nav-logo nav-logo-mobile">
+              <img
+                src="/svg/Logo.svg"
+                alt="EyEagle | Keeping You Safe, Wherever You Are"
+                class="nav-logo-img nav-logo-light"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src="/svg/Logo-black.svg"
+                alt=""
+                aria-hidden="true"
+                class="nav-logo-img nav-logo-dark"
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+          )
+        }
+      </a>
+    </div>
+    {
+      !isPlanPage && (
+        <>
+          <div class="flex items-center gap-[var(--ey-space-2)]">
+            <button id="hamburger" type="button" aria-label="Open navigation menu">
+              <svg
+                width="36"
+                height="36"
+                viewBox="0 0 36 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                {[8, 18, 28].map((cx) =>
+                  [8, 18, 28].map((cy) => (
+                    <circle cx={cx} cy={cy} r="2.2" fill="currentColor" />
+                  ))
+                )}
+              </svg>
+            </button>
+          </div>
+          <button
+            id="crossButton"
+            type="button"
+            aria-label="Close navigation menu"
+            style={{ display: "none" }}
+          >
+            <svg
+              width="42"
+              height="42"
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="48" height="48" rx="24" fill="none"></rect>
+              <path
+                d="M29.8337 18.167L18.167 29.8337M18.167 18.167L29.8337 29.8337"
+                stroke="currentColor"
+                stroke-width="1.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </button>
+        </>
+      )
+    }
+  </nav>
+</header>
+
+{!isPlanPage && (
+  <>
+    <div
+      id="mobileNavBackdrop"
+      style={{ display: "none" }}
+      class="lg:hidden fixed inset-0 z-[50] bg-black/20 backdrop-blur-xl"
+    ></div>
+
+    <section
+      id="mobileNavContent"
+      style={{ display: "none" }}
+      class="lg:hidden fixed z-[60] top-[7rem] left-[var(--ey-space-4)] right-[var(--ey-space-4)] overflow-hidden rounded-[24px] bg-black/50 px-[var(--ey-space-6)] py-[var(--ey-space-6)] text-white shadow-[0_18px_50px_rgba(0,0,0,0.28)] backdrop-blur-2xl"
+    >
+  <ul class="grid gap-[var(--ey-space-4)] border-b border-white/15 pb-[var(--ey-space-5)]">
+    {
+      navLinks.map((item) => (
+        <li>
+          {!item.children && (
+            <a
+              href={item.url}
+              class="ey-type-heading-small block text-white transition-opacity hover:opacity-75"
+            >
+              {item.title}
+            </a>
+          )}
+
+          {item.children && (
+            <div class="flex flex-col">
+              <button
+                type="button"
+                class="ey-type-heading-small flex items-center gap-[var(--ey-space-2)] text-left text-white transition-opacity hover:opacity-75"
+                data-mobile-dropdown
+              >
+                {item.title}
+                <svg class="w-4 h-4 transition-transform" viewBox="0 0 20 20" fill="currentColor">
+                  <path
+                    fill-rule="evenodd"
+                    d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.25a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </button>
+              <ul
+                class="mt-[var(--ey-space-4)] hidden w-full max-w-xs rounded-xl bg-gray-50 py-[var(--ey-space-3)] px-[var(--ey-space-4)] shadow-sm space-y-[var(--ey-space-3)] ey-type-label"
+                data-mobile-dropdown-menu
+              >
+                {item.children.map((child) => (
+                  <li>
+                    <a
+                      href={child.url}
+                      class="block rounded-md py-[var(--ey-space-2)] px-[var(--ey-space-3)] text-black/70 hover:bg-white hover:text-black"
+                    >
+                      {child.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+  <a href={ctaHref} class="mobile-menu-cta">
+    {ctaButtonText}
+  </a>
+    </section>
+  </>
+)}
+
+<script is:inline>
+  const desktopNav = document.getElementById("myNav");
+  const mobileNav = document.getElementById("mobileNav");
+  const desktopNavSurface = document.getElementById("desktopNavSurface");
+  const mobileNavSurface = document.getElementById("mobileNavSurface");
+  const desktopNavLinks = document.getElementById("desktopNavLinks");
+  const hamburger = document.getElementById("hamburger");
+  const mobileNavContent = document.getElementById("mobileNavContent");
+  const mobileNavBackdrop = document.getElementById("mobileNavBackdrop");
+  const account = document.getElementById("account");
+  const accountDetails = document.getElementById("accountDetails");
+  const crossButton = document.getElementById("crossButton");
+  let lastScrollY = window.scrollY;
+  let lastDirectionChangeY = window.scrollY;
+  let lastDirection = "up";
+
+  function setNavHidden(isHidden) {
+    const transform = isHidden ? "translateY(-110%)" : "translateY(0)";
+    if (desktopNav) desktopNav.style.transform = transform;
+    if (mobileNav) mobileNav.style.transform = transform;
+  }
+
+  // "hero" = floating translucent pill over the hero, "scrolled" = full-width
+  // solid bar. Plan page opts out entirely via the "plain" state.
+  function setNavState(state) {
+    [desktopNav, mobileNav].forEach((nav) => {
+      if (!nav || nav.dataset.navState === "plain") return;
+      nav.dataset.navState = state;
+    });
+  }
+
+  // The floating pill is white-on-glass, so it only reads on a dark hero.
+  // Light first sections keep the solid bar from the top.
+  function heroSupportsFloat(hero) {
+    if (!hero) return false;
+    const rgb = window
+      .getComputedStyle(hero)
+      .backgroundColor.match(/[\d.]+/g);
+    if (!rgb || rgb.length < 3) return false;
+    if (rgb.length > 3 && Number(rgb[3]) < 0.5) return false;
+    const luminance =
+      (0.2126 * Number(rgb[0]) +
+        0.7152 * Number(rgb[1]) +
+        0.0722 * Number(rgb[2])) /
+      255;
+    return luminance < 0.5;
+  }
+
+  // How far you can scroll before the pill settles into the solid bar. Small
+  // and fixed on purpose: the style should react to "you started scrolling",
+  // not to "the hero is gone" — the hero itself may run much longer.
+  const FLOAT_EXIT_Y = 24;
+
+  function updateNavOnScroll() {
+    const currentScrollY = Math.max(window.scrollY, 0);
+    const activeNav = window.innerWidth >= 1024 ? desktopNav : mobileNav;
+    const navHeight = activeNav?.offsetHeight || 0;
+    const hero = document.querySelector("main > section");
+    const heroHeight = heroSupportsFloat(hero)
+      ? hero.getBoundingClientRect().height
+      : 0;
+    // Pages without a full-bleed dark hero flip to the solid bar right away.
+    const heroExitY = heroHeight > 0 ? Math.max(heroHeight - navHeight, 0) : 0;
+    const isHomeNav = desktopNav?.dataset.home === "true";
+    const isFloating = heroHeight > 0 && currentScrollY < FLOAT_EXIT_Y;
+    const isOverHero = currentScrollY < heroExitY;
+    const hasPassedHero =
+      isHomeNav && heroHeight > 0 && currentScrollY >= heroExitY;
+
+    setNavState(isFloating ? "hero" : "scrolled");
+    const delta = currentScrollY - lastScrollY;
+    const direction = delta > 0 ? "down" : delta < 0 ? "up" : lastDirection;
+    const mobileMenuIsOpen =
+      mobileNavContent && mobileNavContent.style.display !== "none";
+
+    if (isOverHero) {
+      setNavHidden(false);
+      lastScrollY = currentScrollY;
+      return;
+    }
+
+    if (direction !== lastDirection) {
+      lastDirection = direction;
+      lastDirectionChangeY = currentScrollY;
+    }
+
+    const distanceSinceDirectionChange = Math.abs(
+      currentScrollY - lastDirectionChangeY,
+    );
+    const shouldHide =
+      direction === "down" &&
+      (hasPassedHero || currentScrollY > 140) &&
+      (hasPassedHero || distanceSinceDirectionChange > 24) &&
+      !mobileMenuIsOpen;
+    const shouldShow =
+      currentScrollY <= 32 ||
+      direction === "up" ||
+      distanceSinceDirectionChange > 8 ||
+      mobileMenuIsOpen;
+
+    if (shouldHide) {
+      setNavHidden(true);
+    } else if (shouldShow) {
+      setNavHidden(false);
+    }
+
+    lastScrollY = currentScrollY;
+  }
+
+  let scrollFrame = 0;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        updateNavOnScroll();
+      });
+    },
+    { passive: true },
+  );
+  window.addEventListener("resize", updateNavOnScroll);
+  // This script parses before <main>, so the hero can only be measured once the
+  // rest of the document (and its images) have landed.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", updateNavOnScroll);
+  }
+  window.addEventListener("load", updateNavOnScroll);
+  updateNavOnScroll();
+
+  hamburger?.addEventListener("click", () => {
+    hamburger.style.display = "none";
+    if (crossButton) crossButton.style.display = "block";
+    if (mobileNavContent) mobileNavContent.style.display = "";
+    if (mobileNavBackdrop) mobileNavBackdrop.style.display = "block";
+    document.documentElement.classList.add("nav-menu-open");
+    setNavHidden(false);
+  });
+
+  crossButton?.addEventListener("click", () => {
+    if (hamburger) hamburger.style.display = "block";
+    crossButton.style.display = "none";
+    if (mobileNavContent) mobileNavContent.style.display = "none";
+    if (mobileNavBackdrop) mobileNavBackdrop.style.display = "none";
+    document.documentElement.classList.remove("nav-menu-open");
+  });
+
+  account?.addEventListener("click", () => {
+    if (!accountDetails) return;
+    const display = accountDetails.style.display;
+    accountDetails.style.display = `${display ? "" : "none"}`;
+  });
+
+  document.querySelectorAll("[data-mobile-dropdown]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const menu = btn.nextElementSibling;
+      const arrow = btn.querySelector("svg");
+
+      menu?.classList.toggle("hidden");
+      arrow?.classList.toggle("rotate-180");
+    });
+  });
+</script>
+
+<style>
+  :global(.nav-menu-open) {
+    overflow: hidden;
+  }
+
+  /* Shell: insets the bar while it floats, then lets it run edge-to-edge. */
+  .nav-shell {
+    padding: var(--ey-space-3);
+    transition:
+      transform var(--ey-duration-base) var(--ey-ease-standard),
+      padding var(--ey-duration-base) var(--ey-ease-standard);
+  }
+
+  .nav-shell[data-nav-state="scrolled"] {
+    padding: 0;
+  }
+
+  .nav-shell[data-nav-state="plain"] {
+    padding: var(--ey-space-3);
+  }
+
+  .nav-surface {
+    height: 4.5rem;
+    /* Same unit on both states so the widen animates instead of jumping. */
+    max-width: 85rem;
+    padding-inline: var(--ey-space-6);
+    border: 1px solid var(--ey-color-overlay-light);
+    border-radius: var(--ey-radius-xl);
+    background: color-mix(
+      in srgb,
+      var(--ey-color-bg-black) 55%,
+      transparent
+    );
+    color: var(--ey-color-text-inverse);
+    box-shadow: var(--ey-shadow-card);
+    backdrop-filter: blur(var(--ey-space-5));
+    -webkit-backdrop-filter: blur(var(--ey-space-5));
+    transition:
+      max-width var(--ey-duration-base) var(--ey-ease-standard),
+      padding var(--ey-duration-base) var(--ey-ease-standard),
+      border-radius var(--ey-duration-base) var(--ey-ease-standard),
+      border-color var(--ey-duration-base) var(--ey-ease-standard),
+      background-color var(--ey-duration-base) var(--ey-ease-standard),
+      color var(--ey-duration-base) var(--ey-ease-standard),
+      box-shadow var(--ey-duration-base) var(--ey-ease-standard);
+  }
+
+  .nav-surface-mobile {
+    height: 5.25rem;
+    padding-inline: var(--ey-space-5);
+  }
+
+  .nav-shell[data-nav-state="scrolled"] .nav-surface {
+    max-width: 240rem;
+    border-radius: 0;
+    border-color: transparent;
+    border-bottom-color: var(--ey-color-border-subtle);
+    background: var(--ey-color-bg-default);
+    color: var(--ey-color-text-primary);
+    box-shadow: var(--ey-shadow-nav);
+  }
+
+  .nav-shell[data-nav-state="hero"] .nav-links {
+    filter: drop-shadow(0 1px 0.5rem var(--ey-color-overlay-dark));
+  }
+
+  .nav-logo {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .nav-logo-img {
+    display: block;
+    height: 1.75rem;
+    width: auto;
+    transition: opacity var(--ey-duration-base) var(--ey-ease-standard);
+  }
+
+  .nav-logo-dark {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+  }
+
+  .nav-shell[data-nav-state="hero"] .nav-logo-dark,
+  .nav-shell[data-nav-state="scrolled"] .nav-logo-light {
+    opacity: 0;
+  }
+
+  .nav-logo-mobile .nav-logo-img {
+    height: 1.125rem;
+  }
+
+  /* Between the desktop breakpoint and xl the bar is tight: pull the padding
+     and logo in so the CTA never clips. */
+  @media (min-width: 64rem) and (max-width: 79.9375rem) {
+    .nav-surface {
+      padding-inline: var(--ey-space-4);
+    }
+
+    .nav-logo-desktop .nav-logo-img {
+      height: 1.5rem;
+    }
+  }
+
+  /* Plan page keeps a bare, always-light bar. */
+  .nav-shell .nav-surface-plain {
+    max-width: 85rem;
+    border-color: transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ey-color-text-primary);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  #myNav[data-home="true"] #desktopNavSurface,
+  #mobileNav[data-home="true"] #mobileNavSurface {
+    animation: nav-first-view-in 900ms 1350ms var(--ey-ease-standard) both;
+  }
+
+  @keyframes nav-first-view-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, calc(var(--ey-space-3) * -1), 0) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .navbar-cta {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    border-radius: var(--ey-radius-pill);
+    padding: 0.625rem var(--ey-space-6);
+    font-family: var(--ey-font-sans);
+    font-size: var(--ey-type-home-button-size);
+    font-weight: var(--ey-type-home-button-weight);
+    line-height: var(--ey-type-home-button-line);
+    letter-spacing: var(--ey-tracking-default);
+    transition:
+      background-color var(--ey-duration-base) var(--ey-ease-standard),
+      color var(--ey-duration-base) var(--ey-ease-standard),
+      box-shadow var(--ey-duration-base) var(--ey-ease-standard);
+  }
+
+  .navbar-cta-brand {
+    background: var(--ey-color-brand-primary);
+    color: var(--ey-color-text-inverse);
+    box-shadow: none;
+  }
+
+  .navbar-cta:hover {
+    background: var(--ey-color-brand-primary-hover);
+  }
+
+  .checkout-logo-image {
+    display: block;
+    width: auto;
+    height: 1.75rem;
+  }
+
+  @media (min-width: 80rem) {
+    .checkout-logo-image {
+      height: 1.9375rem;
+    }
+
+    .nav-surface {
+      padding-inline: var(--ey-space-8);
+    }
+
+    .nav-logo-desktop .nav-logo-img {
+      height: 1.9375rem;
+    }
+  }
+
+  .navbar-mobile-cta {
+    display: inline-flex;
+    min-height: 2.875rem;
+    max-width: 8.75rem;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: var(--ey-radius-pill);
+    padding: var(--ey-space-2) var(--ey-space-4);
+    font-family: var(--ey-font-sans);
+    font-size: var(--ey-type-button-small-size);
+    font-weight: var(--ey-type-home-button-weight);
+    line-height: var(--ey-type-button-small-line);
+    letter-spacing: var(--ey-tracking-default);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .navbar-mobile-cta-brand {
+    background: var(--ey-color-brand-primary);
+    color: var(--ey-color-text-inverse);
+  }
+
+  .mobile-menu-cta {
+    display: inline-flex;
+    width: 100%;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: var(--ey-space-6);
+    border-radius: var(--ey-radius-pill);
+    background: var(--ey-color-brand-primary);
+    color: var(--ey-color-text-inverse);
+    font-family: var(--ey-font-sans);
+    font-size: var(--ey-type-home-button-size);
+    font-weight: var(--ey-type-home-button-weight);
+    line-height: var(--ey-type-home-button-line);
+    letter-spacing: var(--ey-tracking-default);
+    transition: background-color var(--ey-duration-base) var(--ey-ease-standard);
+  }
+
+  .mobile-menu-cta:hover {
+    background: var(--ey-color-brand-primary-hover);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-shell,
+    .nav-surface,
+    .nav-logo-img {
+      transition: none;
+    }
+
+    #myNav[data-home="true"] #desktopNavSurface,
+    #mobileNav[data-home="true"] #mobileNavSurface {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
+
+  @media (max-width: 23.75rem) {
+    .navbar-mobile-cta {
+      max-width: 7.75rem;
+      padding-inline: var(--ey-space-3);
+      font-size: 0.8125rem;
+    }
+  }
+</style>

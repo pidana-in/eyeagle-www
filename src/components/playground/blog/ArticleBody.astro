@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import { playgroundRoutes as routes } from "../routes";
+
+interface Props {
+  omitLeadingTitle: boolean;
+}
+
+const { omitLeadingTitle } = Astro.props;
+let html = (await Astro.slots.render("default")) ?? "";
+
+// The masthead supplies the page title. Keep any other authored titles as sections.
+if (omitLeadingTitle) {
+  html = html.replace(/^\s*<h1(?:\s[^>]*)?>[\s\S]*?<\/h1>/i, "");
+}
+
+html = html.replace(/<(\/?)h1(?=[\s>])/gi, "<$1h2");
+
+const articleIds = new Set((await getCollection("blogs")).map(({ id }) => id));
+html = html.replace(
+  /(<a\b[^>]*?\shref=)(["'])(?:https:\/\/eyeagle\.ai)?\/blogs\/([^/?#"'\s]+)([^"']*)\2/gi,
+  (link, prefix: string, quote: string, slug: string, suffix: string) => articleIds.has(slug)
+    ? `${prefix}${quote}${routes.blog}/${slug}${suffix}${quote}`
+    : link,
+);
+---
+
+<Fragment set:html={html} />

@@ -1,0 +1,17 @@
+export const playgroundRoutes = {
+  home: "/playground/homepage-study",
+  app: "/playground/app-study",
+  membership: "/playground/membership-study",
+  nri: "/nri",
+  blog: "/playground/blog-study",
+  story: "/playground/our-story-study",
+  contact: "/playground/contact-study",
+  inquiry: "/playground/inquiry-study",
+  inquirySuccess: "/playground/inquiry-success-study",
+  store: "/playground/store-study",
+  checkout: "/playground/checkout-study",
+  privacy: "/playground/policy-study",
+  terms: "/playground/terms-study",
+  shipping: "/playground/shipping-study",
+  refunds: "/playground/refunds-study",
+} as const;

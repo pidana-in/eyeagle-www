@@ -17,11 +17,11 @@ const installFeatures = Astro.props.installFeatures as FeatureItem[];
 const installImages = Astro.props.installImages;
 ---
 
-<section class="2xl:container py-12 lg:py-20">
-  <div class="flex flex-col lg:flex-row gap-20 justify-center px-4">
+<section class="mx-auto w-full max-w-[1440px] py-16 md:py-20">
+  <div class="flex flex-col justify-center gap-16 px-4 lg:flex-row lg:gap-[120px] lg:px-[120px]">
     <!-- LEFT -->
-    <div class="lg:sticky lg:top-32 lg:self-start max-w-[460px] py-6">
-      <h2 class="text-3xl md:text-5xl font-bold md:leading-[56px]">
+    <div class="max-w-[460px] py-6 lg:sticky lg:top-32 lg:self-start">
+      <h2 class="ey-type-display-small">
         {installSteps.title}
       </h2>
     </div>
@@ -38,8 +38,8 @@ const installImages = Astro.props.installImages;
             />
 
             <div class="mt-10">
-              <h3 class="text-xl font-bold">{card.title}</h3>
-              <p class="text-base mt-2 opacity-70">{card.description}</p>
+              <h3 class="ey-type-home-card-title">{card.title}</h3>
+              <p class="ey-type-body-default mt-2 text-black/70">{card.description}</p>
             </div>
           </div>
         ))
@@ -49,7 +49,7 @@ const installImages = Astro.props.installImages;
 </section>
 <!-- FEATURES -->
 <div
-  class="2xl:container mt-10 md:my-[100px] flex justify-center px-4 md:px-[120px]"
+  class="mx-auto mt-10 flex w-full max-w-[1440px] justify-center px-4 md:my-[100px] md:px-[120px]"
 >
   <div
     class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-5 text-center max-w-full"
@@ -57,10 +57,10 @@ const installImages = Astro.props.installImages;
     {
       installFeatures.map((item: FeatureItem) => (
         <div class="max-w-full md:max-w-[270px] px-2 mx-auto">
-          <p class="text-[#CC0000] text-xl md:text-2xl font-semibold">
+          <p class="ey-type-heading-medium text-[#CC0000]">
             {item.title}
           </p>
-          <p class="mt-2 text-sm text-black opacity-60">{item.desc}</p>
+          <p class="ey-type-body-default mt-2 text-black/60">{item.desc}</p>
         </div>
       ))
     }

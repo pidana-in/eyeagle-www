@@ -1,0 +1,15 @@
+---
+import styles from "./nav-options.module.css";
+const { tagline = false } = Astro.props;
+---
+<span class={styles.logo}>
+  <span class={styles.logoImages}>
+    {(["dark", "light"] as const).map((tone) => (
+      <span class={styles.logoTone} data-logo-tone={tone}>
+        <img class={styles.shield} src={`/playground/navbar-assets/eyeagle-shield-${tone}.svg`} alt="" width="28" height="28" />
+        <img class={styles.wordmark} src={`/playground/navbar-assets/eyeagle-wordmark-${tone}.svg`} alt="" width="105" height="20" />
+      </span>
+    ))}
+  </span>
+  {tagline && <span class={styles.tagline}>Preventing Falls<br />Saving Lives</span>}
+</span>

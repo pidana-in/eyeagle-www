@@ -7,21 +7,21 @@ type FAQItem = {
 const faqsData = Astro.props.faqsData as FAQItem[];
 ---
 
-<section class="xl:container py-[120px] flex flex-col items-center px-6 font-sans-instrument">
+<section class="xl:container py-[var(--ey-space-30)] flex flex-col items-center px-[var(--ey-space-6)]">
   <!-- Heading -->
-  <h2 class="text-4xl font-bold mb-12">FAQs</h2>
+  <h2 class="ey-type-home-section ey-text-primary mb-[var(--ey-space-12)]">FAQs</h2>
 
   <!-- FAQ Container -->
-  <div class="w-full max-w-5xl space-y-6">
+  <div class="w-full max-w-5xl space-y-[var(--ey-space-6)]">
     {faqsData.map((faq, i) => (
-      <div class="border-b border-gray-300 pb-4">
+      <div class="border-b border-gray-300 pb-[var(--ey-space-4)]">
         <!-- Question -->
         <button
           class="faq-toggle w-full flex justify-between items-center text-left"
           data-index={i}
           type="button"
         >
-          <span class="text-[18px] text-[#2C2C2C] font-semibold">
+          <span class="ey-type-body-large ey-weight-semibold ey-text-primary">
             {faq.question}
           </span>
 
@@ -40,7 +40,7 @@ const faqsData = Astro.props.faqsData as FAQItem[];
 
         <!-- Answer -->
         <p
-          class="faq-answer hidden text-neutral-600 text-[15px] mt-3 leading-relaxed"
+          class="faq-answer hidden ey-type-body ey-weight-medium ey-text-secondary mt-[var(--ey-space-3)]"
           data-index={i}
         >
           {faq.answer}
@@ -65,4 +65,3 @@ const faqsData = Astro.props.faqsData as FAQItem[];
     });
   </script>
 </section>
-

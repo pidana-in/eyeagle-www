@@ -1,0 +1,371 @@
+@layer base {
+  html {
+    font-family: var(--ey-font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--ey-color-bg-default);
+    color: var(--ey-color-text-primary);
+    font-family: var(--ey-font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .ey-type-display-large,
+  .ey-type-display-medium,
+  .ey-type-display-small,
+  .ey-type-heading-xl,
+  .ey-type-heading-large,
+  .ey-type-heading-medium,
+  .ey-type-heading-small,
+  .ey-type-heading-xsmall,
+  .ey-type-body-default,
+  .ey-type-body-small,
+  .ey-type-body-xsmall,
+  .ey-type-button-default,
+  .ey-type-button-small,
+  .ey-type-label-default,
+  .ey-type-label-caps,
+  .ey-type-hero,
+  .ey-type-statement,
+  .ey-type-section,
+  .ey-type-subsection,
+  .ey-type-card-title,
+  .ey-type-body-large,
+  .ey-type-body,
+  .ey-type-body-tight,
+  .ey-type-button,
+  .ey-type-nav,
+  .ey-type-label,
+  .ey-type-caption,
+  .ey-type-step,
+  .ey-type-home-hero,
+  .ey-type-home-intro,
+  .ey-type-home-section,
+  .ey-type-home-feature,
+  .ey-type-home-card-title,
+  .ey-type-home-button,
+  .ey-type-home-nav,
+  .ey-type-quote-mark {
+    font-family: var(--ey-font-sans);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  .ey-type-display-large,
+  .ey-type-display-medium,
+  .ey-type-display-small {
+    font-weight: var(--ey-type-display-weight);
+  }
+
+  .ey-type-heading-xl,
+  .ey-type-heading-large,
+  .ey-type-heading-medium,
+  .ey-type-heading-small {
+    font-weight: var(--ey-type-heading-weight);
+  }
+
+  .ey-type-heading-xsmall {
+    font-weight: var(--ey-type-heading-xsmall-weight);
+  }
+
+  .ey-type-body-large,
+  .ey-type-body-default,
+  .ey-type-body-small,
+  .ey-type-body-xsmall,
+  .ey-type-body,
+  .ey-type-body-tight,
+  .ey-type-nav {
+    font-weight: var(--ey-type-body-weight);
+  }
+
+  .ey-type-button-default,
+  .ey-type-button-small,
+  .ey-type-button {
+    font-weight: var(--ey-type-button-weight);
+  }
+
+  .ey-type-label-default,
+  .ey-type-label {
+    font-weight: var(--ey-type-label-weight);
+  }
+
+  .ey-type-label-caps,
+  .ey-type-caption {
+    font-weight: var(--ey-type-label-caps-weight);
+  }
+
+  .ey-type-hero,
+  .ey-type-statement,
+  .ey-type-section,
+  .ey-type-subsection {
+    font-weight: var(--ey-type-heading-weight);
+  }
+
+  .ey-type-card-title,
+  .ey-type-step,
+  .ey-type-quote-mark {
+    font-weight: var(--ey-type-heading-weight);
+  }
+
+  .ey-type-home-hero {
+    font-weight: var(--ey-type-home-hero-weight);
+  }
+
+  .ey-type-home-intro {
+    font-weight: var(--ey-type-home-intro-weight);
+  }
+
+  .ey-type-home-section {
+    font-weight: var(--ey-type-home-section-weight);
+  }
+
+  .ey-type-home-feature {
+    font-weight: var(--ey-type-home-feature-weight);
+  }
+
+  .ey-type-home-card-title {
+    font-weight: var(--ey-type-home-card-title-weight);
+  }
+
+  .ey-type-home-button {
+    font-weight: var(--ey-type-home-button-weight);
+  }
+
+  .ey-type-home-nav {
+    font-weight: var(--ey-type-home-nav-weight);
+  }
+
+  .ey-type-display-large {
+    font-size: var(--ey-type-display-large-size);
+    line-height: var(--ey-type-display-large-line);
+  }
+
+  .ey-type-display-medium {
+    font-size: var(--ey-type-display-medium-size);
+    line-height: var(--ey-type-display-medium-line);
+  }
+
+  .ey-type-display-small {
+    font-size: var(--ey-type-display-small-size);
+    line-height: var(--ey-type-display-small-line);
+  }
+
+  .ey-type-heading-xl {
+    font-size: var(--ey-type-heading-xl-size);
+    line-height: var(--ey-type-heading-xl-line);
+  }
+
+  .ey-type-heading-large {
+    font-size: var(--ey-type-heading-large-size);
+    line-height: var(--ey-type-heading-large-line);
+  }
+
+  .ey-type-heading-medium {
+    font-size: var(--ey-type-heading-medium-size);
+    line-height: var(--ey-type-heading-medium-line);
+  }
+
+  .ey-type-heading-small {
+    font-size: var(--ey-type-heading-small-size);
+    line-height: var(--ey-type-heading-small-line);
+  }
+
+  .ey-type-heading-xsmall {
+    font-size: var(--ey-type-heading-xsmall-size);
+    line-height: var(--ey-type-heading-xsmall-line);
+  }
+
+  .ey-type-hero {
+    font-size: var(--ey-type-hero-size);
+    line-height: var(--ey-type-hero-line);
+  }
+
+  .ey-type-statement {
+    font-size: var(--ey-type-statement-size);
+    line-height: var(--ey-type-statement-line);
+  }
+
+  .ey-type-section {
+    font-size: var(--ey-type-section-size);
+    line-height: var(--ey-type-section-line);
+  }
+
+  .ey-type-subsection {
+    font-size: var(--ey-type-subsection-size);
+    line-height: var(--ey-type-subsection-line);
+  }
+
+  .ey-type-card-title {
+    font-size: var(--ey-type-card-title-size);
+    line-height: var(--ey-type-card-title-line);
+  }
+
+  .ey-type-body-large {
+    font-size: var(--ey-type-body-large-size);
+    line-height: var(--ey-type-body-large-line);
+  }
+
+  .ey-type-body-default {
+    font-size: var(--ey-type-body-default-size);
+    line-height: var(--ey-type-body-default-line);
+  }
+
+  .ey-type-body {
+    font-size: var(--ey-type-body-size);
+    line-height: var(--ey-type-body-line);
+  }
+
+  .ey-type-body-small {
+    font-size: var(--ey-type-body-small-size);
+    line-height: var(--ey-type-body-small-line);
+    letter-spacing: var(--ey-tracking-subtle);
+  }
+
+  .ey-type-body-tight {
+    font-size: var(--ey-type-body-tight-size);
+    line-height: var(--ey-type-body-tight-line);
+    letter-spacing: var(--ey-tracking-subtle);
+  }
+
+  .ey-type-body-xsmall {
+    font-size: var(--ey-type-body-xsmall-size);
+    line-height: var(--ey-type-body-xsmall-line);
+    letter-spacing: var(--ey-tracking-subtle);
+  }
+
+  .ey-type-button-default {
+    font-size: var(--ey-type-button-default-size);
+    line-height: var(--ey-type-button-default-line);
+    letter-spacing: var(--ey-tracking-subtle);
+  }
+
+  .ey-type-button-small {
+    font-size: var(--ey-type-button-small-size);
+    line-height: var(--ey-type-button-small-line);
+    letter-spacing: var(--ey-tracking-subtle);
+  }
+
+  .ey-type-button {
+    font-size: var(--ey-type-button-size);
+    line-height: var(--ey-type-button-line);
+    letter-spacing: var(--ey-tracking-subtle);
+  }
+
+  .ey-type-nav {
+    font-size: var(--ey-type-nav-size);
+    line-height: var(--ey-type-nav-line);
+    letter-spacing: var(--ey-tracking-subtle);
+  }
+
+  .ey-type-label-default {
+    font-size: var(--ey-type-label-default-size);
+    line-height: var(--ey-type-label-default-line);
+    letter-spacing: var(--ey-tracking-label);
+  }
+
+  .ey-type-label {
+    font-size: var(--ey-type-label-size);
+    line-height: var(--ey-type-label-line);
+    letter-spacing: var(--ey-tracking-label);
+  }
+
+  .ey-type-label-caps {
+    font-size: var(--ey-type-label-caps-size);
+    line-height: var(--ey-type-label-caps-line);
+    letter-spacing: var(--ey-tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .ey-type-caption {
+    font-size: var(--ey-type-caption-size);
+    line-height: var(--ey-type-caption-line);
+  }
+
+  .ey-type-step {
+    font-size: var(--ey-type-step-size);
+    line-height: var(--ey-type-step-line);
+  }
+
+  .ey-type-home-hero {
+    font-size: var(--ey-type-home-hero-size);
+    line-height: var(--ey-type-home-hero-line);
+  }
+
+  .ey-type-home-intro {
+    font-size: var(--ey-type-home-intro-size);
+    line-height: var(--ey-type-home-intro-line);
+  }
+
+  .ey-type-home-section {
+    font-size: var(--ey-type-home-section-size);
+    line-height: var(--ey-type-home-section-line);
+  }
+
+  .ey-type-home-feature {
+    font-size: var(--ey-type-home-feature-size);
+    line-height: var(--ey-type-home-feature-line);
+  }
+
+  .ey-type-home-card-title {
+    font-size: var(--ey-type-home-card-title-size);
+    line-height: var(--ey-type-home-card-title-line);
+  }
+
+  .ey-type-home-button {
+    font-size: var(--ey-type-home-button-size);
+    line-height: var(--ey-type-home-button-line);
+  }
+
+  .ey-type-home-nav {
+    font-size: var(--ey-type-home-nav-size);
+    line-height: var(--ey-type-home-nav-line);
+  }
+
+  .ey-type-caption,
+  .ey-type-step {
+    letter-spacing: var(--ey-tracking-caps);
+  }
+
+  .ey-type-quote-mark {
+    font-size: var(--ey-type-quote-mark-size);
+    line-height: var(--ey-type-quote-mark-line);
+  }
+
+  .ey-weight-regular {
+    font-weight: var(--ey-font-regular);
+  }
+
+  .ey-weight-medium {
+    font-weight: var(--ey-font-medium);
+  }
+
+  .ey-weight-semibold {
+    font-weight: var(--ey-font-semibold);
+  }
+
+  .ey-weight-bold {
+    font-weight: var(--ey-font-bold);
+  }
+
+  .ey-tracking-none {
+    letter-spacing: var(--ey-tracking-none);
+  }
+
+  .ey-tracking-caps {
+    letter-spacing: var(--ey-tracking-caps);
+    text-transform: uppercase;
+  }
+}

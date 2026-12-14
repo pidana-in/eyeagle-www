@@ -7,24 +7,18 @@ type FAQItem = {
 const faqsData = Astro.props.faqsData as FAQItem[];
 ---
 
-<section
-  class="2xl:container py-[120px] flex flex-col items-center px-6"
->
-  <h2 class="text-4xl font-bold mb-12">FAQs</h2>
-  <div class="w-full max-w-5xl space-y-6">
+<section class="mx-auto flex max-w-[1200px] flex-col items-center px-6 py-[120px]">
+  <h2 class="ey-type-display-small ey-weight-bold mb-16">FAQs</h2>
+  <div class="w-full max-w-[1050px]">
     {
-      faqsData.map((faq, i: number) => (
-        <div class="border-b border-gray-300 pb-4">
-          <button
-            class="faq-toggle w-full flex justify-between items-center text-left"
-            data-index={i}
-          >
-            <span class="text-[18px] text-[#2C2C2C] font-semibold">
+      faqsData.map((faq) => (
+        <details class="group border-b border-[#cc0000]/10 py-4" open>
+          <summary class="flex w-full cursor-pointer list-none items-center justify-between text-left">
+            <span class="ey-type-heading-small text-[#2C2C2C]">
               {faq.question}
             </span>
             <svg
-              class="chevron w-5 h-5 transition-transform"
-              data-index={i}
+              class="h-5 w-5 rotate-180 transition-transform group-open:rotate-0"
               fill="none"
               stroke="black"
               stroke-width="2"
@@ -32,29 +26,12 @@ const faqsData = Astro.props.faqsData as FAQItem[];
             >
               <path d="M6 9l6 6 6-6" />
             </svg>
-          </button>
-          <p
-            class="faq-answer text-[#2C2C2C] opacity-[0.6] text-[15px] mt-3 hidden leading-relaxed"
-            data-index={i}
-          >
+          </summary>
+          <p class="ey-type-body mt-2 max-w-[920px] text-black/60">
             {faq.answer}
           </p>
-        </div>
+        </details>
       ))
     }
   </div>
-
-  <!-- Client Script -->
-  <script is:inline>
-    const toggles = document.querySelectorAll(".faq-toggle");
-    const answers = document.querySelectorAll(".faq-answer");
-    const chevrons = document.querySelectorAll(".chevron");
-    toggles.forEach((toggle) => {
-      toggle.addEventListener("click", () => {
-        const index = toggle.dataset.index;
-        answers[index].classList.toggle("hidden");
-        chevrons[index].classList.toggle("rotate-180");
-      });
-    });
-  </script>
 </section>

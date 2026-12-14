@@ -3,26 +3,28 @@ import { Image } from "astro:assets";
 import {WorldSafetyData} from "../constants/manifesto";
 ---
 
-<section class="bg-[#FFFFFF] font-sans-instrument pb-10 sm:pb-20 px-[20px] py-10 lg:py-[200px] lg:px-[40px] xl:container">
+<section class="ey-bg-default ey-section-y">
+ <div class="ey-container">
  <div>
-    <p class="font-medium text-[32px] lg:text-[72px] text-center text-[#666666] lg:max-w-[1120px] m-auto leading-[50px] lg:leading-[100px] pb-10 lg:pb-[200px]">{WorldSafetyData.title}</p>
+    <p class="ey-type-section ey-weight-semibold ey-text-secondary mx-auto max-w-[70rem] pb-10 text-center md:pb-16">{WorldSafetyData.title}</p>
  </div>
- <div class="flex flex-col gap-10 lg:gap-[93px] justify-center items-center">
+ <div class="flex flex-col items-center justify-center gap-12 lg:gap-20">
     {
         WorldSafetyData.contextList.map((context,index) => (
-<div class={`flex flex-col lg:flex-row gap-10 lg:gap-[120px] justify-start items-center  ${index % 2 !==0 && "lg:flex lg:flex-row-reverse"}`}>
-    <div class="h-[354px] w-[353px] lg:h-[500px] lg:w-[500px] rounded-lg">
-    <Image src={context.imgSrc} class="lg:min-w-[500px] h-full m-auto object-contain rounded-lg" alt={context.title} />
+<div class={`flex flex-col items-center justify-start gap-8 lg:flex-row lg:gap-[7.5rem] ${index % 2 !==0 && "lg:flex lg:flex-row-reverse"}`}>
+    <div class="ey-radius-2xl ey-image-raised h-[22rem] w-full max-w-[22rem] overflow-hidden bg-[#F4F2EE] lg:h-[31.25rem] lg:max-w-[31.25rem]">
+    <Image src={context.imgSrc} class="h-full w-full object-contain" alt={context.title} />
     </div>
-    <div class={`flex flex-col gap-3 justify-center items-center lg:items-start `}>
-<p class="font-medium text-[32px] lg:text-[48px] leading-[52px]">{context.title}</p>
-<ul class="list-disc px-6 ">
- {context.lists.map((list)=>(<li class="leading-8 font-medium text-[18px] lg:text-[20px]">{list}</li>))}
+    <div class={`flex flex-col items-center justify-center gap-4 lg:items-start`}>
+<p class="ey-type-subsection ey-weight-semibold ey-text-primary text-center lg:text-left">{context.title}</p>
+<ul class="list-disc px-6">
+ {context.lists.map((list)=>(<li class="ey-type-body-tight ey-weight-medium ey-text-secondary mb-2">{list}</li>))}
 </ul>
     </div>
 </div>
         ))
     }
+    </div>
     </div>
 
 </section>

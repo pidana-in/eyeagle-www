@@ -15,19 +15,18 @@ interface Props {
 const { items } = Astro.props as Props;
 ---
 
-<section class="bg-[#111827] text-white py-14 md:py-[160px] border-t">
-  <!-- APPLE PAGE FRAME -->
-  <div class="mx-auto w-full max-w-7xl px-6 lg:px-8">
-    <div class="flex flex-col lg:flex-row gap-12 md:gap-20 items-start">
+<section class="bg-[#111827] text-white ey-section-y border-t border-white/10">
+  <div class="mx-auto w-full max-w-7xl px-[var(--ey-space-6)] lg:px-[var(--ey-space-8)]">
+    <div class="flex flex-col lg:flex-row gap-[var(--ey-space-10)] md:gap-[var(--ey-space-12)] items-start">
       <!-- left column -->
-      <div class="max-w-[374px] w-full">
+      <div class="max-w-[374px] w-full" data-reveal>
         <h2
-          class="text-2xl sm:text-3xl md:text-5xl font-bold leading-tight md:leading-[56px]"
+          class="ey-type-home-section ey-text-inverse"
         >
           What’s included in your membership
         </h2>
 
-        <p class="text-sm sm:text-base opacity-70 mt-4 md:mt-6 leading-relaxed">
+        <p class="ey-type-body-large ey-text-inverse-muted mt-[var(--ey-space-4)] md:mt-[var(--ey-space-5)]">
           EyEagle is more than a safety tool. You get a complete
           system—assessment, installation, protection, and alerts—personalized
           to your home and your family.
@@ -36,19 +35,21 @@ const { items } = Astro.props as Props;
         <a
           href="https://shop.eyeagle.ai/"
           target="_blank"
-          class="inline-block mt-6 md:mt-10 bg-[#CC0000] hover:bg-red-700
-                 transition rounded-full px-6 py-3 text-sm font-medium"
+          class="ey-button ey-type-home-button ey-button-primary mt-[var(--ey-space-6)] md:mt-[var(--ey-space-8)]"
         >
           Book a Safety Audit
         </a>
       </div>
 
       <!-- right grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 w-full">
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 gap-[var(--ey-space-5)] md:gap-[var(--ey-space-6)] w-full"
+        data-reveal-stagger
+      >
         {
           items.map((item) => (
             <div class="max-w-[320px] sm:max-w-none mx-auto sm:mx-0">
-              <div class="rounded-xl overflow-hidden">
+              <div class="rounded-xl overflow-hidden ey-image-raised">
                 <Image
                   src={item.image}
                   alt={item.title}
@@ -56,11 +57,11 @@ const { items } = Astro.props as Props;
                 />
               </div>
 
-              <h3 class="mt-4 md:mt-5 text-base md:text-lg font-semibold leading-6">
+              <h3 class="mt-[var(--ey-space-4)] ey-type-home-card-title ey-text-inverse">
                 {item.title}
               </h3>
 
-              <p class="mt-2 md:mt-4 text-sm opacity-70 leading-relaxed">
+              <p class="mt-[var(--ey-space-2)] ey-type-body ey-text-inverse-muted">
                 {item.description}
               </p>
             </div>

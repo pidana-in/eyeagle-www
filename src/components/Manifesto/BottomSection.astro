@@ -1,40 +1,524 @@
 ---
 import { Image } from "astro:assets";
 import { BottomSectionData, explanations } from "../constants/manifesto";
+
+const stepDetails = [
+  ["Bathroom audit", "Safety kit placement", "Risk areas reduced"],
+  ["App setup", "Care circle added", "Daily use stays simple"],
+  ["Sensors monitor quietly", "Emergency signs detected", "No manual check-ins needed"],
+  ["SOS alarm triggers", "Home hub responds", "Caregivers are alerted"],
+  ["Family gets notified", "EyEagle team follows up", "Updates stay visible"],
+  ["Help is coordinated", "Ambulance support if needed", "Next steps are clear"],
+];
 ---
 
-<section class="bg-[#222222] font-sans-instrument pb-10 sm:pb-20  lg:p-0  pt-[52px] lg:pt-[200px]">
-  <div class="flex flex-col md:flex-row sm:flex-row items-center justify-center lg:gap-[120px] px-5 lg:px-10  gap-[60px] md:gap-5 sm:gap-[88px]  py-10  xl:container">
-    <h1 class="text-[32px] md:text-[64px] font-medium sm:text-[52px] max-w-[611px] text-white text-center sm:text-left leading-[50px] lg:leading-[76px]" set:html={BottomSectionData.title}>
-    </h1>
-    <div class="flex flex-col gap-5 lg:gap-10">
+<section
+  class="pidana-roadmap"
+  id="how-it-works"
+  style={`--pidana-count: ${explanations.length};`}
+>
+  <div class="pidana-header" data-reveal>
+    <p class="pidana-eyebrow">How it works</p>
+    <h1 set:html={BottomSectionData.title}></h1>
+    <p set:html={BottomSectionData.desc1}></p>
+  </div>
 
-      <p class="lg:text-[22px]  text-white text-[18px] max-w-[581px]  text-center sm:text-left font-medium leading-9" set:html={BottomSectionData.desc1}>
-      </p>
+  <div class="pidana-scroll" data-pidana-scroll>
+    <div class="pidana-stage" data-pidana-stage>
+      <div class="pidana-rail" aria-hidden="true">
+        <span class="pidana-rail-progress" data-pidana-progress></span>
+      </div>
+
+      {
+        explanations.map((explanation, index) => (
+          <article
+            class="pidana-panel"
+            data-pidana-panel
+            style={`--pidana-index: ${index};`}
+          >
+            <div class="pidana-visual">
+              <Image
+                src={explanation.imgSrc}
+                class="pidana-image"
+                alt={explanation.title}
+                loading={index === 0 ? "eager" : "lazy"}
+              />
+            </div>
+
+            <div class="pidana-marker">
+              <span>{index === 0 ? "Start" : `Step ${index + 1}`}</span>
+            </div>
+
+            <div class="pidana-copy">
+              <p class="pidana-step-label">PIDANA protocol</p>
+              <h2>{explanation.title}</h2>
+              {index === 0 ? (
+                <p set:html={explanation.description} />
+              ) : (
+                <p>{explanation.description}</p>
+              )}
+              <ul aria-label={`${explanation.title} details`}>
+                {stepDetails[index]?.map((item) => (
+                  <li>
+                    <span class="material-symbols-rounded" aria-hidden="true">
+                      check_circle
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </div>
-  <div class="px-5 lg:px-10 sm:px-[80px] grid gap-[48px] sm:gap-10 xl:container lg:py-[200px] ">
-    {explanations.map((explanation,index) => (
-      <div  class="flex flex-col md:flex-row md:items-center lg:flex-row items-center sm:items-start justify-center gap-10 lg:gap-[120px]  lg:pb-">
-        <div class="flex flex-col items-start w-full sm:w-auto ">
-          <div class="mb-4 h-[36px] w-[36px] rounded-full bg-[#CC0000] flex items-center justify-center text-white">
-            <p>{explanation.title[0]}</p>
-          </div>
-          <div class="flex gap-5 sm:gap-5">
-            <div class="flex flex-col gap-5">
-              <h3 class="font-medium text-[32px] sm:text-[32px] text-white">{explanation.title}</h3>
-              {index === 0 ? (
-            <p class="text-[18px] sm:text-[18px] max-w-full sm:max-w-[481px] text-white" set:html={explanation.description } />
-          ) : (
-            <p class="text-[18px] sm:text-[18px] max-w-full sm:max-w-[481px] text-white leading-8">{explanation.description}</p>
-          )}
-            </div>
-          </div>
-        </div>
-        <div class=" rounded-lg overflow-hidden w-[353px] h-[240px] lg:w-[619px] lg:h-[422px]">
-          <Image src={explanation.imgSrc} class="w-full h-full object-cover" alt={explanation.title} />
-        </div>
-      </div>
-    ))}
-  </div>
 </section>
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initPidanaSteps() {
+    const scrollBlocks = Array.from(
+      document.querySelectorAll("[data-pidana-scroll]"),
+    );
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    scrollBlocks.forEach((scrollBlock) => {
+      const stage = scrollBlock.querySelector("[data-pidana-stage]");
+      const panels = Array.from(
+        scrollBlock.querySelectorAll("[data-pidana-panel]"),
+      );
+      const progress = scrollBlock.querySelector("[data-pidana-progress]");
+
+      if (!stage || !panels.length || !progress) return;
+
+      if (reducedMotion || window.innerWidth < 768) {
+        panels.forEach((panel) => panel.classList.add("is-active"));
+        progress.style.height = "100%";
+        return;
+      }
+
+      gsap.set(panels, {
+        yPercent: 112,
+        scale: 0.98,
+        autoAlpha: 0,
+        transformOrigin: "top center",
+        force3D: true,
+        zIndex: (index) => index + 1,
+      });
+
+      gsap.set(panels[0], {
+        yPercent: 0,
+        scale: 1,
+        autoAlpha: 1,
+      });
+
+      panels[0].classList.add("is-active");
+
+      const timeline = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: scrollBlock,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.75,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const activeIndex = Math.min(
+              panels.length - 1,
+              Math.round(self.progress * (panels.length - 1)),
+            );
+
+            panels.forEach((panel, index) => {
+              panel.classList.toggle("is-active", index === activeIndex);
+            });
+          },
+        },
+      });
+
+      timeline.to(progress, { height: "100%", duration: panels.length - 1 }, 0);
+
+      panels.forEach((panel, index) => {
+        if (index === panels.length - 1) return;
+
+        const nextPanel = panels[index + 1];
+        const segment = index;
+        const foldStart = segment + 0.82;
+        const enterStart = segment + 0.86;
+
+        timeline
+          .to(
+            panel,
+            {
+              yPercent: -12,
+              scale: 0.96,
+              autoAlpha: 0,
+              duration: 0.18,
+            },
+            foldStart,
+          )
+          .fromTo(
+            nextPanel,
+            {
+              yPercent: 112,
+              scale: 0.98,
+              autoAlpha: 0,
+            },
+            {
+              yPercent: 0,
+              scale: 1,
+              autoAlpha: 1,
+              duration: 0.14,
+            },
+            enterStart,
+          );
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPidanaSteps, {
+      once: true,
+    });
+  } else {
+    initPidanaSteps();
+  }
+</script>
+
+<style>
+  .pidana-roadmap {
+    position: relative;
+    overflow: clip;
+    background: var(--ey-color-bg-default);
+    color: var(--ey-color-text-primary);
+    padding-top: var(--ey-section-y);
+  }
+
+  .pidana-header {
+    display: grid;
+    width: min(100% - (var(--ey-page-padding-mobile) * 2), var(--ey-container-page));
+    margin-inline: auto;
+    justify-items: center;
+    gap: var(--ey-space-4);
+    padding-bottom: var(--ey-section-header-gap);
+    text-align: center;
+  }
+
+  .pidana-eyebrow,
+  .pidana-step-label {
+    color: var(--ey-color-brand-primary);
+    font-size: var(--ey-type-caption-size);
+    font-weight: var(--ey-font-semibold);
+    line-height: var(--ey-type-caption-line);
+    letter-spacing: var(--ey-tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .pidana-header h1 {
+    max-width: 46rem;
+    font-size: var(--ey-type-section-size);
+    font-weight: var(--ey-font-semibold);
+    line-height: var(--ey-type-section-line);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  .pidana-header h1 :global(.text-\[\#CC0000\]) {
+    color: var(--ey-color-brand-primary);
+  }
+
+  .pidana-header > p:last-child {
+    max-width: 44rem;
+    color: var(--ey-color-text-secondary);
+    font-size: var(--ey-type-body-large-size);
+    font-weight: var(--ey-font-medium);
+    line-height: var(--ey-type-body-large-line);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  .pidana-scroll {
+    position: relative;
+    min-height: calc(var(--pidana-count) * 100svh);
+    padding-bottom: var(--ey-section-y);
+  }
+
+  .pidana-stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    width: min(100% - (var(--ey-page-padding-mobile) * 2), var(--ey-container-page));
+    min-height: 100svh;
+    margin-inline: auto;
+    align-items: center;
+    padding-block: var(--ey-space-8);
+    isolation: isolate;
+    background: var(--ey-color-bg-default);
+    overflow: hidden;
+  }
+
+  .pidana-rail {
+    position: absolute;
+    top: 14%;
+    bottom: 14%;
+    left: calc(var(--ey-space-6) + 0.125rem);
+    z-index: 12;
+    width: 0.0625rem;
+    overflow: hidden;
+    background: rgba(204, 0, 0, 0.16);
+  }
+
+  .pidana-rail::before,
+  .pidana-rail::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 2rem;
+    height: 0.0625rem;
+    background: rgba(204, 0, 0, 0.28);
+    transform: translateX(-50%);
+  }
+
+  .pidana-rail::before {
+    top: 0;
+  }
+
+  .pidana-rail::after {
+    bottom: 0;
+  }
+
+  .pidana-rail-progress {
+    display: block;
+    width: 100%;
+    height: 0;
+    background: linear-gradient(
+      180deg,
+      var(--ey-color-brand-primary),
+      rgba(204, 0, 0, 0.12)
+    );
+  }
+
+  .pidana-panel {
+    position: relative;
+    display: grid;
+    gap: var(--ey-space-6);
+    min-height: 34rem;
+    border: 1px solid rgba(228, 228, 228, 0.86);
+    border-radius: calc(var(--ey-radius-2xl) + var(--ey-space-2));
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 244, 242, 0.72)),
+      var(--ey-color-bg-default);
+    box-shadow: var(--ey-card-shadow);
+    opacity: 1;
+    visibility: visible;
+    padding: var(--ey-space-6) var(--ey-space-5) var(--ey-space-8)
+      calc(var(--ey-space-12) + var(--ey-space-2));
+    transform-origin: top center;
+  }
+
+  .pidana-panel + .pidana-panel {
+    margin-top: var(--ey-space-6);
+  }
+
+  .pidana-visual {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--ey-radius-2xl);
+    background: var(--ey-color-bg-page);
+    box-shadow: var(--ey-shadow-soft);
+    opacity: 0.84;
+    transform: translate3d(0, 0.5rem, 0) scale(0.992);
+    transition:
+      opacity 520ms var(--ey-ease-standard),
+      transform 520ms var(--ey-ease-standard),
+      box-shadow 520ms var(--ey-ease-standard);
+  }
+
+  .pidana-panel.is-active .pidana-visual {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    box-shadow: var(--ey-shadow-image);
+  }
+
+  .pidana-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pidana-marker {
+    position: absolute;
+    top: var(--ey-space-8);
+    left: calc(var(--ey-space-6) + 0.125rem);
+    z-index: 14;
+    transform: translateX(-50%);
+  }
+
+  .pidana-marker span {
+    display: inline-flex;
+    min-height: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--ey-radius-sm);
+    background: var(--ey-color-brand-primary);
+    color: var(--ey-color-text-inverse);
+    padding: var(--ey-space-1) var(--ey-space-3);
+    box-shadow: 0 0.5rem 1.25rem rgba(204, 0, 0, 0.16);
+    font-size: var(--ey-type-caption-size);
+    font-weight: var(--ey-font-semibold);
+    line-height: var(--ey-type-caption-line);
+    letter-spacing: var(--ey-tracking-label);
+    white-space: nowrap;
+  }
+
+  .pidana-copy {
+    display: grid;
+    align-content: center;
+    gap: var(--ey-space-3);
+  }
+
+  .pidana-copy h2 {
+    font-size: var(--ey-type-subsection-size);
+    font-weight: var(--ey-font-semibold);
+    line-height: var(--ey-type-subsection-line);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  .pidana-copy > p:not(.pidana-step-label) {
+    max-width: 34rem;
+    color: var(--ey-color-text-secondary);
+    font-size: var(--ey-type-body-tight-size);
+    font-weight: var(--ey-font-medium);
+    line-height: var(--ey-type-body-tight-line);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  .pidana-copy ul {
+    display: grid;
+    gap: var(--ey-space-2);
+    margin-top: var(--ey-space-2);
+  }
+
+  .pidana-copy li {
+    display: flex;
+    align-items: center;
+    gap: var(--ey-space-2);
+    color: var(--ey-color-text-primary);
+    font-size: var(--ey-type-label-size);
+    font-weight: var(--ey-font-medium);
+    line-height: var(--ey-type-label-line);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  .pidana-copy li .material-symbols-rounded {
+    color: var(--ey-color-brand-primary);
+    font-size: 1.125rem;
+    font-variation-settings:
+      "FILL" 0,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 20;
+  }
+
+  @media (max-width: 47.99rem) {
+    .pidana-scroll {
+      min-height: auto;
+    }
+
+    .pidana-stage {
+      position: relative;
+      min-height: auto;
+      gap: var(--ey-space-6);
+    }
+
+    .pidana-panel {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .pidana-header,
+    .pidana-stage {
+      width: min(100% - (var(--ey-page-padding-tablet) * 2), var(--ey-container-page));
+    }
+
+    .pidana-panel {
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      overflow: hidden;
+      min-height: min(36rem, calc(100svh - 10rem));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--ey-space-20);
+      padding: var(--ey-space-10);
+      transform: translateY(-50%);
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .pidana-panel:first-of-type {
+      position: relative;
+      top: auto;
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .pidana-panel + .pidana-panel {
+      margin-top: 0;
+    }
+
+    .pidana-rail {
+      top: 20%;
+      bottom: 20%;
+      left: 50%;
+    }
+
+    .pidana-marker {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .pidana-copy {
+      padding-left: var(--ey-space-8);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .pidana-header,
+    .pidana-stage {
+      width: min(100% - (var(--ey-page-padding-desktop) * 2), var(--ey-container-page));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pidana-scroll {
+      min-height: auto;
+    }
+
+    .pidana-stage {
+      position: relative;
+      min-height: auto;
+      gap: var(--ey-space-6);
+    }
+
+    .pidana-panel {
+      position: relative;
+      inset: auto;
+      top: auto;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .pidana-visual {
+      transition: none;
+    }
+  }
+</style>

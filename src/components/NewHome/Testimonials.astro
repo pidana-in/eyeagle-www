@@ -3,42 +3,45 @@ import { Image } from "astro:assets";
 const testimonialData = Astro.props.testimonialData;
 ---
 
-<section class="py-14 md:py-[120px]">
-  <!-- APPLE PAGE FRAME -->
-  <div class="mx-auto w-full max-w-7xl px-6 lg:px-8 text-center">
+<section class="bg-[#F6F4F2] ey-section-y">
+  <div class="mx-auto w-full max-w-7xl px-[var(--ey-space-6)] lg:px-[var(--ey-space-8)] text-center">
     {/* HEADER */}
-    <div class="max-w-[800px] mx-auto">
-      <h2 class="text-2xl sm:text-3xl md:text-5xl font-bold text-neutral-800">
+    <div class="max-w-[800px] mx-auto" data-reveal>
+      <h2 class="ey-type-home-section ey-text-primary">
         {testimonialData.title}
       </h2>
       <p
-        class="mt-5 md:mt-10 text-sm sm:text-base md:text-xl text-neutral-600 font-medium"
+        class="mt-[var(--ey-space-5)] ey-type-body-large ey-weight-medium ey-text-secondary"
       >
         {testimonialData.subtitle}
       </p>
     </div>
     {/* QUOTE BLOCK */}
-    <div class="relative max-w-[960px] mx-auto mt-12 md:mt-[100px] px-6 sm:px-10">
+    <div
+      class="relative max-w-[960px] mx-auto mt-[var(--ey-space-12)] md:mt-[var(--ey-space-15)] px-[var(--ey-space-6)] sm:px-[var(--ey-space-10)]"
+      data-reveal
+      data-reveal-delay="1"
+    >
       {/* LEFT QUOTE */}
       <span
-        class="absolute left-0 top-0 text-[#CC0000] text-4xl sm:text-5xl md:text-7xl leading-none"
+        class="ey-type-quote-mark ey-weight-semibold ey-text-brand absolute left-0 top-0"
       >
         “
       </span>
       {/* RIGHT QUOTE */}
       <span
-        class="absolute right-0 bottom-0 text-[#CC0000] text-4xl sm:text-5xl md:text-7xl leading-none"
+        class="ey-type-quote-mark ey-weight-semibold ey-text-brand absolute right-0 bottom-0"
       >
         ”
       </span>
       {/* TEXT */}
       <p
-        class="text-lg sm:text-xl md:text-[32px] leading-relaxed md:leading-10 text-neutral-800 font-medium"
+        class="ey-type-subsection ey-weight-medium ey-text-primary"
       >
         {testimonialData.quote}
       </p>
       {/* AVATAR */}
-      <div class="mt-10 flex justify-center">
+      <div class="mt-[var(--ey-space-10)] flex justify-center">
         <div
           class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden shadow-lg"
         >
@@ -51,7 +54,7 @@ const testimonialData = Astro.props.testimonialData;
       </div>
       {/* AUTHOR */}
       <p
-        class="mt-4 md:mt-5 text-neutral-800 text-base md:text-lg font-medium italic"
+        class="mt-[var(--ey-space-4)] md:mt-[var(--ey-space-5)] ey-type-body-large ey-weight-medium ey-text-primary italic"
       >
         {testimonialData.author}
       </p>

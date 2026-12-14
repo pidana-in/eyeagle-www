@@ -1,127 +1,806 @@
 ---
 export const prerender = true;
+
 import { getCollection, render } from "astro:content";
-import MainLayout from "../../layouts/MainLayout.astro";
 import { Image } from "astro:assets";
+import MainLayout from "../../layouts/MainLayout.astro";
+import ArticleCtaImage from "../../assets/Aboutus/about-new-cta.png";
 
 export async function getStaticPaths() {
   const blogs = await getCollection("blogs");
 
   return blogs.map((blog) => ({
-    params: {
-      slug: blog.id,
-    },
+    params: { slug: blog.id },
   }));
 }
 
 const { slug } = Astro.params;
-
 const blogs = await getCollection("blogs");
-
-const blog = blogs.find((b) => b.id === slug);
+const blog = blogs.find((entry) => entry.id === slug);
 
 if (!blog) {
   throw new Error("Blog not found");
 }
 
-const { Content } = await render(blog);
+const { Content, headings } = await render(blog);
+const articleHeadings = headings.filter(({ depth }) => depth === 2).slice(0, 7);
+const relatedBlogs = blogs
+  .filter((entry) => entry.id !== blog.id)
+  .sort((a, b) => b.data.id - a.data.id)
+  .slice(0, 3);
 
 const metaTitle = blog.data.title;
-
 const metaDesc =
-  "Read the latest article on EyEagle's blog.";
-
-const site = (
-  Astro.site?.toString() ||
-  "https://eyeagle.ai"
-).replace(/\/+$/, "");
-
-const metaImage = blog.data.img
-  ? `${site}${blog.data.img.src}`
-  : "";
+  blog.data.description ?? `Read ${blog.data.title} on EyEagle's blog.`;
+const site = (Astro.site?.toString() || "https://eyeagle.ai").replace(/\/+$/, "");
+const articleUrl = `${site}/blogs/${blog.id}`;
+const encodedUrl = encodeURIComponent(articleUrl);
+const encodedTitle = encodeURIComponent(blog.data.title);
+const metaImage = `${site}${blog.data.img.src}`;
+const publishedDate = new Date(blog.data.date);
+const formattedDate = publishedDate.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
 ---
 
-<MainLayout
-  title={metaTitle}
-  desc={metaDesc}
-  metaImage={metaImage}
->
-  <style is:global>
-    .prose ul ul {
-      list-style-type: circle;
-    }
-  </style>
+<MainLayout title={metaTitle} desc={metaDesc} metaImage={metaImage} footerClass="article-footer">
+  <div class="article-page">
+    <header class="article-hero ey-section-reveal">
+      <div class="article-container article-hero-grid">
+        <div class="article-hero-copy">
+          <div class="article-meta-row ey-type-label-caps">
+            <a href="/blog" class="article-category">{blog.data.category}</a>
+            <time datetime={publishedDate.toISOString()}>{formattedDate}</time>
+          </div>
 
-  <section class="bg-[#F6F4F2] text-black lg:pt-44 pt-12 px-6 w-full">
-    <div
-      class="lg:max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-8"
-    >
-      <div>
-        <h1 class="text-4xl lg:text-5xl font-bold mb-4 lg:leading-[54px]">
-          {blog.data.title}
-        </h1>
+          <h1 class="ey-type-heading-xl">{blog.data.title}</h1>
 
-        <a
-          href="/blog"
-          class="inline-block border border-black rounded-full px-6 py-2 hover:bg-white transition"
-        >
-          Blog
-        </a>
-      </div>
-
-      <div class="flex justify-center">
-        <Image
-          src={blog.data.img}
-          alt={blog.data.title}
-          class="max-h-80 w-auto rounded-2xl"
-        />
-      </div>
-
-      <div class="flex flex-col">
-        <p class="uppercase text-lg md:text-xl font-bold tracking-widest">
-          Written by
-        </p>
-
-        <div class="flex gap-4 mb-8 py-2">
-          <div class="text-sm leading-6">
-            <p class="text-gray-900 font-semibold">
-              {blog.data.author}
-            </p>
-
-            <p class="text-gray-700 font-semibold">
-              {blog.data.authorRole}
-            </p>
-
-            <p class="text-sm text-gray-600 mt-1">
-              {
-                new Date(blog.data.date).toLocaleDateString(
-                  "en-US",
-                  {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  }
-                )
-              }
-            </p>
+          <div class="article-author">
+            <strong class="ey-type-body-default">{blog.data.author}</strong>
+            <span class="ey-type-body-xsmall">{blog.data.authorRole}</span>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <article
-    class="flex place-content-center lg:flex-row px-6 md:px-10 lg:px-20 py-16 md:py-24 lg:pt-32 lg:pb-20 font-instrument-sans gap-10 md:gap-16 lg:gap-32"
-  >
-    <div
-      class="prose prose-lg prose-headings:font-sans-instrument tracking-wide text-black marker:text-black md:text-lg max-w-full lg:max-w-6xl font-barlow
-      prose-h1:text-2xl lg:prose-h1:text-5xl prose-h1:leading-tight lg:prose-h1:leading-[1.2]
-      prose-h2:leading-snug lg:prose-h2:leading-normal
-      prose-h2:text-xl lg:prose-h2:text-4xl
-      prose-h3:text-lg lg:prose-h3:text-3xl prose-h3:font-bold
-      prose-h3:leading-snug lg:prose-h3:leading-normal"
-    >
-      <Content />
-    </div>
-  </article>
+        <div class="article-hero-image ey-image-raised">
+          <Image
+            src={blog.data.img}
+            alt={blog.data.title}
+            class="article-cover"
+            priority
+          />
+        </div>
+      </div>
+    </header>
+
+    <div class="article-divider article-container" aria-hidden="true"></div>
+
+    <section class="article-shell article-container">
+      <aside class="article-aside" aria-label="Article navigation and sharing">
+        {
+          articleHeadings.length > 0 && (
+            <nav class="article-toc ey-card" aria-label="In this article">
+              <p class="ey-type-label-caps">In this article</p>
+              <ol>
+                {articleHeadings.map((heading) => (
+                  <li>
+                    <a class="ey-type-body-default" href={`#${heading.slug}`}>
+                      {heading.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+
+        <div class="article-share">
+          <p class="ey-type-body-xsmall">Share</p>
+          <div class="article-share-links">
+            <a
+              href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share this article on X"
+            >
+              <img src="/svg/share-x.svg" alt="" width="24" height="24" />
+            </a>
+            <a
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share this article on Facebook"
+            >
+              <img src="/svg/share-facebook.svg" alt="" width="24" height="24" />
+            </a>
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share this article on LinkedIn"
+            >
+              <img src="/svg/share-linkedin.svg" alt="" width="24" height="24" />
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <article class="article-content ey-section-reveal">
+        <div class="blog-prose">
+          <Content />
+        </div>
+      </article>
+    </section>
+
+    <section class="article-next ey-section-reveal">
+      <div class="article-container article-next-panel">
+        <div>
+          <p class="ey-type-label-caps">Next step</p>
+          <h2 class="ey-type-heading-large">
+            Make every step safer before a fall happens.
+          </h2>
+          <p class="ey-type-body-default">
+            EyEagle helps families move from worry to a practical home safety
+            plan, with support that fits real rooms and real routines.
+          </p>
+        </div>
+        <a class="ey-button article-next-button" href="/protection">
+          Get bathroom assessment
+        </a>
+      </div>
+    </section>
+
+    <section class="article-related ey-section-reveal" aria-labelledby="related-reading-title">
+      <div class="article-container">
+        <div class="article-related-header">
+          <h2 id="related-reading-title" class="ey-type-heading-large">Related reading</h2>
+          <a class="ey-type-label-caps" href="/blog">View all</a>
+        </div>
+
+        <div class="article-related-grid">
+          {
+            relatedBlogs.map((entry) => (
+              <a class="article-related-card ey-card" href={`/blogs/${entry.id}`}>
+                <div class="article-related-image">
+                  <Image src={entry.data.img} alt="" loading="lazy" />
+                </div>
+                <div class="article-related-copy">
+                  <p class="ey-type-label-caps">{entry.data.category}</p>
+                  <h3 class="ey-type-heading-small">{entry.data.title}</h3>
+                  <span class="ey-type-body-xsmall">
+                    {new Date(entry.data.date).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
+                  </span>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="article-closing" aria-labelledby="article-closing-title">
+      <Image src={ArticleCtaImage} alt="" class="article-closing-image" loading="lazy" />
+      <div class="article-closing-overlay" aria-hidden="true"></div>
+      <div class="article-container article-closing-copy ey-section-reveal">
+        <p class="ey-type-body-default">A safer bathroom—without over-installing</p>
+        <h2 id="article-closing-title" class="ey-type-heading-xl">
+          You don’t need a perfect plan. You just need a first step.
+        </h2>
+        <p class="ey-type-body-default">
+          Tell us about your family and what worries you. We’ll help you choose
+          the gentlest, most effective way to make them safer.
+        </p>
+        <div class="article-closing-actions">
+          <a class="ey-button ey-button-primary" href="/plan">Get your kit today</a>
+          <a class="ey-button article-button-glass" href="/solution">Book a safety audit</a>
+        </div>
+      </div>
+    </section>
+  </div>
 </MainLayout>
+
+<style>
+  :global(.article-footer) {
+    margin-top: 0;
+  }
+
+  .article-page {
+    overflow: clip;
+    background: var(--ey-color-bg-default);
+    color: var(--ey-color-text-primary);
+  }
+
+  .article-container {
+    width: min(100% - (var(--ey-page-padding-mobile) * 2), var(--ey-container-page));
+    margin-inline: auto;
+  }
+
+  .article-hero {
+    padding-block: var(--ey-space-15) var(--ey-space-12);
+  }
+
+  .article-hero-grid {
+    display: grid;
+    gap: var(--ey-space-10);
+    align-items: center;
+  }
+
+  .article-hero-copy {
+    display: grid;
+    gap: var(--ey-space-6);
+  }
+
+  .article-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ey-space-4);
+    color: var(--ey-color-text-tertiary);
+  }
+
+  .article-category {
+    padding: 0.375rem var(--ey-space-3);
+    border-radius: var(--ey-radius-pill);
+    background: var(--ey-color-brand-primary-soft);
+    color: var(--ey-color-brand-primary);
+  }
+
+  .article-hero h1 {
+    max-width: 38rem;
+    margin: 0;
+  }
+
+  .article-author {
+    display: grid;
+    gap: var(--ey-space-1);
+  }
+
+  .article-author span {
+    color: var(--ey-color-text-secondary);
+  }
+
+  .article-hero-image {
+    aspect-ratio: 520 / 363;
+    overflow: hidden;
+    border-radius: var(--ey-radius-2xl);
+    background: var(--ey-color-bg-warm);
+  }
+
+  .article-cover,
+  :global(.article-related-image img),
+  .article-closing-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .article-divider {
+    height: 1px;
+    background: var(--ey-color-border-subtle);
+  }
+
+  .article-shell {
+    display: grid;
+    gap: var(--ey-space-10);
+    padding-block: var(--ey-space-10) var(--ey-space-20);
+  }
+
+  .article-aside {
+    display: grid;
+    align-content: start;
+    gap: var(--ey-space-8);
+  }
+
+  .article-toc {
+    padding: var(--ey-space-6);
+    background: var(--ey-color-brand-primary-soft);
+  }
+
+  .article-toc > p,
+  .article-next .ey-type-label-caps,
+  .article-related-copy .ey-type-label-caps {
+    color: var(--ey-color-brand-primary);
+  }
+
+  .article-toc ol {
+    display: grid;
+    gap: var(--ey-space-4);
+    margin: var(--ey-space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .article-toc a {
+    display: block;
+    color: var(--ey-color-text-secondary);
+    transition: color var(--ey-duration-fast) var(--ey-ease-standard);
+  }
+
+  .article-toc a:hover {
+    color: var(--ey-color-brand-primary);
+  }
+
+  .article-share {
+    display: grid;
+    gap: var(--ey-space-4);
+    color: var(--ey-color-text-secondary);
+  }
+
+  .article-share-links {
+    display: flex;
+    gap: var(--ey-space-4);
+  }
+
+  .article-share-links a {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid var(--ey-color-border-subtle);
+    border-radius: 50%;
+    transition:
+      border-color var(--ey-duration-fast) var(--ey-ease-standard),
+      transform var(--ey-duration-fast) var(--ey-ease-standard);
+  }
+
+  .article-share-links a:hover {
+    border-color: var(--ey-color-brand-primary);
+    transform: translateY(-2px);
+  }
+
+  .article-share-links img {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .article-content {
+    min-width: 0;
+  }
+
+  :global(.blog-prose) {
+    color: var(--ey-color-text-secondary);
+    font-size: var(--ey-type-body-default-size);
+    font-weight: var(--ey-type-body-weight);
+    line-height: var(--ey-type-body-default-line);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  :global(.blog-prose > :first-child) {
+    margin-top: 0;
+  }
+
+  :global(.blog-prose h1),
+  :global(.blog-prose h2),
+  :global(.blog-prose h3) {
+    scroll-margin-top: 7rem;
+    color: var(--ey-color-text-primary);
+    font-weight: var(--ey-type-heading-weight);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  :global(.blog-prose h1) {
+    margin: 0 0 var(--ey-space-5);
+    font-size: var(--ey-type-heading-large-size);
+    line-height: var(--ey-type-heading-large-line);
+  }
+
+  :global(.blog-prose h2) {
+    margin: var(--ey-space-10) 0 var(--ey-space-4);
+    font-size: var(--ey-type-heading-medium-size);
+    line-height: var(--ey-type-heading-medium-line);
+  }
+
+  :global(.blog-prose h3) {
+    margin: var(--ey-space-8) 0 var(--ey-space-3);
+    font-size: var(--ey-type-heading-small-size);
+    line-height: var(--ey-type-heading-small-line);
+  }
+
+  :global(.blog-prose p),
+  :global(.blog-prose ul),
+  :global(.blog-prose ol),
+  :global(.blog-prose blockquote) {
+    margin: 0 0 var(--ey-space-4);
+  }
+
+  :global(.blog-prose ul),
+  :global(.blog-prose ol) {
+    padding-left: var(--ey-space-6);
+  }
+
+  :global(.blog-prose li + li) {
+    margin-top: var(--ey-space-2);
+  }
+
+  :global(.blog-prose a) {
+    color: inherit !important;
+    text-decoration: underline !important;
+    text-underline-offset: 0.18em;
+  }
+
+  :global(.blog-prose strong) {
+    color: var(--ey-color-text-primary);
+    font-weight: var(--ey-font-semibold);
+  }
+
+  :global(.blog-prose blockquote) {
+    padding: var(--ey-space-2) var(--ey-space-3);
+    border-left: 2px solid var(--ey-color-brand-primary);
+    color: var(--ey-color-text-primary);
+    font-size: var(--ey-type-heading-small-size);
+    font-weight: var(--ey-font-semibold);
+    line-height: var(--ey-type-heading-small-line);
+  }
+
+  :global(.blog-prose img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block: var(--ey-space-8);
+    border-radius: var(--ey-radius-2xl);
+  }
+
+  :global(.blog-prose figure) {
+    margin: var(--ey-space-10) 0;
+  }
+
+  :global(.blog-prose figure img) {
+    margin-block: 0;
+  }
+
+  :global(.blog-prose figcaption) {
+    margin-top: var(--ey-space-3);
+    color: var(--ey-color-text-tertiary);
+    font-size: var(--ey-type-body-xsmall-size);
+    line-height: var(--ey-type-body-xsmall-line);
+  }
+
+  :global(.blog-prose .article-visual) {
+    overflow: hidden;
+    border-radius: var(--ey-radius-2xl);
+    background: var(--ey-color-bg-warm);
+  }
+
+  :global(.blog-prose .article-visual img) {
+    border-radius: 0;
+  }
+
+  :global(.blog-prose .article-visual figcaption) {
+    margin: 0;
+    padding: var(--ey-space-4) var(--ey-space-5);
+  }
+
+  :global(.blog-prose .article-insight) {
+    display: grid;
+    gap: var(--ey-space-5);
+    margin: var(--ey-space-10) 0;
+    padding: var(--ey-space-6);
+    border-radius: var(--ey-radius-2xl);
+    background: var(--ey-color-brand-primary-soft);
+  }
+
+  :global(.blog-prose .article-insight > p) {
+    margin: 0;
+  }
+
+  :global(.blog-prose .article-insight-kicker) {
+    color: var(--ey-color-brand-primary);
+    font-size: var(--ey-type-label-caps-size);
+    font-weight: var(--ey-type-label-caps-weight);
+    line-height: var(--ey-type-label-caps-line);
+    letter-spacing: var(--ey-type-label-caps-tracking);
+    text-transform: uppercase;
+  }
+
+  :global(.blog-prose .article-checklist) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ey-space-3);
+    margin: var(--ey-space-6) 0 var(--ey-space-8);
+    padding: 0;
+    list-style: none;
+  }
+
+  :global(.blog-prose .article-checklist li) {
+    position: relative;
+    margin: 0;
+    padding: var(--ey-space-4) var(--ey-space-4) var(--ey-space-4)
+      calc(var(--ey-space-4) + 1.5rem);
+    border: 1px solid var(--ey-color-border-subtle);
+    border-radius: var(--ey-radius-xl);
+    color: var(--ey-color-text-primary);
+  }
+
+  :global(.blog-prose .article-checklist li::before) {
+    position: absolute;
+    top: var(--ey-space-4);
+    left: var(--ey-space-4);
+    color: var(--ey-color-brand-primary);
+    content: "✓";
+    font-weight: var(--ey-font-semibold);
+  }
+
+  :global(.blog-prose .article-faq) {
+    display: grid;
+    gap: var(--ey-space-3);
+  }
+
+  :global(.blog-prose .article-faq details) {
+    padding: var(--ey-space-5) 0;
+    border-top: 1px solid var(--ey-color-border-subtle);
+  }
+
+  :global(.blog-prose .article-faq details:last-child) {
+    border-bottom: 1px solid var(--ey-color-border-subtle);
+  }
+
+  :global(.blog-prose .article-faq summary) {
+    cursor: pointer;
+    color: var(--ey-color-text-primary);
+    font-weight: var(--ey-font-semibold);
+  }
+
+  :global(.blog-prose .article-faq details p) {
+    margin: var(--ey-space-3) 0 0;
+  }
+
+  :global(.blog-prose .article-disclaimer) {
+    margin-top: var(--ey-space-10);
+    padding: var(--ey-space-5);
+    border: 1px solid var(--ey-color-border-subtle);
+    border-radius: var(--ey-radius-xl);
+    color: var(--ey-color-text-tertiary);
+    font-size: var(--ey-type-body-xsmall-size);
+    line-height: var(--ey-type-body-xsmall-line);
+  }
+
+  .article-next {
+    padding: var(--ey-space-10) var(--ey-page-padding-mobile);
+  }
+
+  .article-next-panel {
+    display: grid;
+    gap: var(--ey-space-8);
+    padding: var(--ey-space-8);
+    border-radius: var(--ey-radius-2xl);
+    background: var(--ey-color-brand-primary);
+    color: var(--ey-color-text-inverse);
+  }
+
+  .article-next-panel > div {
+    display: grid;
+    gap: var(--ey-space-3);
+    max-width: 40rem;
+  }
+
+  .article-next h2,
+  .article-next p {
+    margin: 0;
+    color: inherit;
+  }
+
+  .article-next-button {
+    justify-self: start;
+    background: var(--ey-color-bg-default);
+    color: var(--ey-color-text-primary);
+  }
+
+  .article-related {
+    padding-block: var(--ey-space-10) var(--ey-space-20);
+  }
+
+  .article-related-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ey-space-4);
+    margin-bottom: var(--ey-space-8);
+  }
+
+  .article-related-header h2 {
+    margin: 0;
+  }
+
+  .article-related-header a {
+    color: var(--ey-color-brand-primary);
+  }
+
+  .article-related-grid {
+    display: grid;
+    gap: var(--ey-space-5);
+  }
+
+  .article-related-card {
+    overflow: hidden;
+    transition:
+      transform var(--ey-duration-base) var(--ey-ease-standard),
+      box-shadow var(--ey-duration-base) var(--ey-ease-standard);
+  }
+
+  .article-related-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ey-shadow-raised);
+  }
+
+  .article-related-image {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--ey-color-bg-warm);
+  }
+
+  .article-related-copy {
+    display: grid;
+    gap: var(--ey-space-3);
+    padding: var(--ey-space-5);
+  }
+
+  .article-related-copy h3,
+  .article-related-copy p {
+    margin: 0;
+  }
+
+  .article-related-copy span {
+    color: var(--ey-color-text-tertiary);
+  }
+
+  .article-closing {
+    position: relative;
+    min-height: 34rem;
+    overflow: hidden;
+    background: var(--ey-color-bg-black);
+    color: var(--ey-color-text-inverse);
+  }
+
+  .article-closing-image,
+  .article-closing-overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .article-closing-overlay {
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.12)),
+      linear-gradient(180deg, rgba(0, 0, 0, 0), var(--ey-color-bg-black));
+  }
+
+  .article-closing-copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--ey-space-5);
+    max-width: 31.875rem;
+    margin-inline: 0 auto;
+    padding-block: var(--ey-space-30);
+  }
+
+  .article-closing-copy h2,
+  .article-closing-copy p {
+    margin: 0;
+    color: inherit;
+  }
+
+  .article-closing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ey-space-3);
+  }
+
+  .article-button-glass {
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--ey-color-text-inverse);
+    backdrop-filter: blur(1rem);
+  }
+
+  @media (min-width: 48rem) {
+    .article-container {
+      width: min(100% - (var(--ey-page-padding-tablet) * 2), var(--ey-container-page));
+    }
+
+    .article-hero {
+      padding-block: var(--ey-space-20);
+    }
+
+    .article-hero-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ey-space-20);
+    }
+
+    .article-shell {
+      grid-template-columns: 17.5rem minmax(0, 1fr);
+      gap: var(--ey-space-20);
+    }
+
+    .article-aside {
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+    }
+
+    .article-next-panel {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      padding: var(--ey-space-10);
+    }
+
+    .article-next-button {
+      justify-self: end;
+      padding-inline: var(--ey-space-10);
+    }
+
+    .article-related-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+  }
+
+  @media (min-width: 64rem) {
+    .article-container {
+      width: min(100% - (var(--ey-page-padding-desktop) * 2), var(--ey-container-page));
+    }
+
+    .article-hero {
+      padding-top: calc(var(--ey-space-20) + var(--ey-space-6));
+    }
+
+    .article-shell {
+      padding-block: var(--ey-space-10) var(--ey-space-25);
+    }
+
+    .article-next {
+      padding-inline: var(--ey-page-padding-desktop);
+    }
+
+    .article-closing {
+      min-height: 51.4375rem;
+    }
+  }
+
+  @media (max-width: 47.9375rem) {
+    .article-hero h1 {
+      font-size: var(--ey-type-heading-large-size);
+      line-height: var(--ey-type-heading-large-line);
+    }
+
+    .article-toc {
+      display: none;
+    }
+
+    .article-aside {
+      order: 2;
+    }
+
+    .article-content {
+      order: 1;
+    }
+
+    .article-shell {
+      padding-top: var(--ey-space-6);
+    }
+
+    .article-closing-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    :global(.blog-prose .article-checklist) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .article-cover {
+      transition: transform 700ms var(--ey-ease-standard);
+    }
+
+    .article-hero-image:hover .article-cover {
+      transform: scale(1.025);
+    }
+  }
+</style>

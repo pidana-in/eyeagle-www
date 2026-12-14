@@ -21,44 +21,44 @@ const sectionHeaders = Astro.props.sectionHeaders;
 const kitData = Astro.props.kitData;
 ---
 
-<section id="Overview" class="py-10">
-  <div class="2xl:container mx-auto px-3">
-    <div class="text-center">
-      <h2 class="text-3xl md:text-5xl font-bold md:leading-[56px]">
+<section id="Overview" class="py-16 md:py-20">
+  <div class="mx-auto w-full max-w-[1190px] px-4">
+    <div class="mx-auto max-w-[950px] text-center">
+      <h2 class="ey-type-heading-xl ey-text-primary mb-5">
         More than a single bar.<br />
         A complete bathroom protection kit.
       </h2>
 
-      <p class="mt-6 text-base md:text-lg md:px-[120px]">
+      <p class="ey-type-body-large ey-text-secondary mx-auto max-w-[950px]">
         Instead of selling a single grab bar and leaving the rest to guesswork,
         we combine grab bars, floor grip and a planned layout into one system
         tailored to your bathroom and the people who use it.
       </p>
     </div>
     <div
-      class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-10 max-w-[960px] mx-auto"
+      class="mx-auto mt-16 grid max-w-[922px] grid-cols-1 gap-8 md:mt-20 md:grid-cols-2"
     >
       {
         overviewCards.map((card: OverviewCard) => (
-          <div class="relative w-full">
+          <article class="group relative h-[480px] w-full overflow-hidden rounded-[28px] border border-black/10 bg-[#f9f7f7]">
             <Image
               src={card.image}
               alt={card.title}
-              class="w-full object-cover rounded-[28px]"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
             />
             <div
-              class={`absolute left-6 right-6 ${
-                card.textPosition === "bottom" ? "bottom-6" : "top-6"
+              class={`absolute left-10 right-10 ${
+                card.textPosition === "bottom" ? "bottom-10" : "top-10"
               }`}
             >
-              <h4 class="text-xl font-bold text-black">{card.title}</h4>
-              <p class="mt-2 text-base text-black/70">{card.desc}</p>
+              <h3 class="ey-type-home-card-title text-black">{card.title}</h3>
+              <p class="ey-type-body-default mt-3 text-black/60">{card.desc}</p>
             </div>
-          </div>
+          </article>
         ))
       }
     </div>
-    <p class="mt-12 text-center text-sm text-gray-500 italic">
+    <p class="ey-type-body-large mx-auto mt-8 max-w-[760px] text-center text-black/60">
       We plan the quantity and placement with you, based on your bathroom and
       who uses it.
     </p>
@@ -66,16 +66,16 @@ const kitData = Astro.props.kitData;
 </section>
 <section id="About Bars">
   <div
-    class="xl:container mx-auto py-16 md:my-10 px-4 md:px-10 lg:px-16 xl:px-24"
+    class="mx-auto w-full max-w-[1200px] px-4 py-16 md:px-8 md:py-20 lg:px-[120px]"
   >
     <div
       class="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-[120px] text-start"
     >
-      <h2 class="text-2xl md:text-[32px] font-bold leading-tight">
+      <h2 class="ey-type-heading-large">
         {sectionHeaders.bars.title}
       </h2>
 
-      <p class="text-base leading-7 max-w-xl mx-auto lg:mx-0">
+      <p class="ey-type-body-default mx-auto max-w-xl text-black/70 lg:mx-0">
         {sectionHeaders.bars.description}
       </p>
     </div>
@@ -86,8 +86,8 @@ const kitData = Astro.props.kitData;
         barFeatures.map((f: FeatureItem, i: number) => (
           <>
             <div class="md:flex-1">
-              <p class="text-[#CC0000] text-xl font-bold">{f.title}</p>
-              <p class="my-2 text-base leading-7 text-black opacity-60 max-w-[240px] mx-auto">
+              <p class="ey-type-home-card-title text-[#CC0000]">{f.title}</p>
+              <p class="ey-type-body-default mx-auto my-2 max-w-[240px] text-black/60">
                 {f.desc}
               </p>
             </div>
@@ -125,16 +125,16 @@ const kitData = Astro.props.kitData;
   <section id="About Matte">
     <div class="bg-white">
       <div
-        class="xl:container mx-auto py-16 md:my-14 px-4 md:px-10 lg:px-16 xl:px-24"
+        class="mx-auto w-full max-w-[1200px] px-4 py-16 md:px-8 md:py-20 lg:px-[120px]"
       >
         <div
           class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-[120px] text-start"
         >
-          <h2 class="text-2xl md:text-[32px] font-bold leading-tight">
+          <h2 class="ey-type-heading-large">
             {sectionHeaders.mat.title}
           </h2>
 
-          <p class="text-base leading-7 max-w-xl mx-auto lg:mx-0">
+          <p class="ey-type-body-default mx-auto max-w-xl text-black/70 lg:mx-0">
             {sectionHeaders.mat.description}
           </p>
         </div>
@@ -145,8 +145,8 @@ const kitData = Astro.props.kitData;
             matFeatures.map((f: FeatureItem, i: number) => (
               <>
                 <div class="md:px-4">
-                  <p class="text-[#CC0000] text-xl font-bold">{f.title}</p>
-                  <p class="my-2 text-base leading-7 text-black opacity-60">
+                  <p class="ey-type-home-card-title text-[#CC0000]">{f.title}</p>
+                  <p class="ey-type-body-default my-2 text-black/60">
                     {f.desc}
                   </p>
                 </div>
@@ -176,15 +176,15 @@ const kitData = Astro.props.kitData;
   </section>
   <section id="About Tape">
     <div
-      class="xl:container mx-auto py-16 md:mt-12 px-4 md:px-10 lg:px-16 xl:px-24"
+      class="mx-auto w-full max-w-[1200px] px-4 py-16 md:px-8 md:py-20 lg:px-[120px]"
     >
       <div
         class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-[120px] text-start"
       >
-        <h2 class="text-2xl lg:text-[32px] font-bold leading-tight">
+        <h2 class="ey-type-heading-large">
           {sectionHeaders.tape.title}
         </h2>
-        <p class="text-base leading-7 max-w-xl mx-auto lg:mx-0">
+        <p class="ey-type-body-default mx-auto max-w-xl text-black/70 lg:mx-0">
           {sectionHeaders.tape.description}
         </p>
       </div>
@@ -195,8 +195,8 @@ const kitData = Astro.props.kitData;
           tapeFeatures.map((f: FeatureItem, i: number) => (
             <>
               <div class="flex-1">
-                <p class="text-[#CC0000] text-xl font-bold">{f.title}</p>
-                <p class="my-2 text-base leading-7 text-black opacity-60">
+                <p class="ey-type-home-card-title text-[#CC0000]">{f.title}</p>
+                <p class="ey-type-body-default my-2 text-black/60">
                   {f.desc}
                 </p>
               </div>
@@ -216,7 +216,7 @@ const kitData = Astro.props.kitData;
       </div>
     </div>
   </section>
-  <div class="md:py-20 py-10 2xl:container">
+  <div class="mx-auto w-full max-w-[1440px] py-10 md:py-20">
     <Image
       src={kitData.img4}
       alt="Bathroom floor"

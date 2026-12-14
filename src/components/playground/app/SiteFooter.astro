@@ -1,0 +1,42 @@
+---
+import { groups, policies } from "../footer-options/data";
+import { playgroundRoutes as routes } from "../routes";
+import SiteLogo from "./SiteLogo.astro";
+import styles from "./site-footer.module.css";
+
+const navigation = groups.map((group, index) => {
+  const links = group.links.filter(({ href }) => href !== "/protection");
+  return index === 1 ? [{ label: "Become a member", href: routes.store }, ...links] : links;
+});
+const currentPath = Astro.url.pathname.replace(/\/+$/, "");
+const currentPage = (href: string) => href === currentPath ? "page" : undefined;
+---
+
+<footer class={styles.footer} data-playground-footer aria-label="EyEagle footer">
+  <div class={styles.primary}>
+    <a class={styles.brand} href={routes.home} aria-label="EyEagle home" aria-current={currentPage(routes.home)}><SiteLogo inverse size="footer" /></a>
+    <div class={styles.verticalDivider} aria-hidden="true"></div>
+    <nav class={styles.navigation} aria-label="Footer navigation">
+      {navigation.map((group) => (
+        <div class={styles.linkGroup}>
+          {group.map(({ label, href }) => (
+            <a
+              class={styles.link}
+              href={href}
+              aria-current={currentPage(href)}
+              data-analytics-event={href === routes.store ? "become_a_member_click" : undefined}
+              data-analytics-section={href === routes.store ? "footer" : undefined}
+            >{label}</a>
+          ))}
+        </div>
+      ))}
+    </nav>
+  </div>
+  <div class={styles.horizontalDivider} aria-hidden="true"></div>
+  <div class={styles.secondary}>
+    <nav class={styles.legalNavigation} aria-label="Legal navigation">
+      {policies.map(({ label, href }) => <a class={styles.link} href={href} aria-current={currentPage(href)}>{label}</a>)}
+    </nav>
+    <p class={styles.disclaimer}>© 2026 EyEagle. All rights reserved.<br />Service availability and applicable conditions may vary.</p>
+  </div>
+</footer>

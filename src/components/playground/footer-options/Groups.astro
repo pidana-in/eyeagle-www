@@ -1,0 +1,21 @@
+---
+import { groups } from "./data";
+import styles from "./footer-options.module.css";
+const { collapsible = false, headings = true } = Astro.props;
+---
+<nav class:list={[styles.groups, collapsible && styles.disclosureGroups]} aria-label="Footer navigation">
+  {groups.map(group => collapsible ? (
+    <details class={styles.group} open data-footer-group>
+      <summary class={styles.groupTitle}>
+        {group.label}
+        <svg class={styles.plus} width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="1.5" /></svg>
+      </summary>
+      <div class={styles.groupLinks}>{group.links.map(link => <a href={link.href}>{link.label}</a>)}</div>
+    </details>
+  ) : (
+    <div class={styles.group}>
+      {headings && <h2 class={styles.groupTitle}>{group.label}</h2>}
+      <div class={styles.groupLinks}>{group.links.map(link => <a href={link.href}>{link.label}</a>)}</div>
+    </div>
+  ))}
+</nav>

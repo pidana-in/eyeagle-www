@@ -1,0 +1,30 @@
+# EyEagle cinematic hero photography
+
+Generated with the built-in image generator using the supplied EyEagle mockup as a reference for composition and lighting.
+
+## hero-desktop.webp
+
+Create a new, clean Edge-to-edge EyEagle commercial campaign photographic plate. The attached image is visual direction for warm directional sun, mood, recognizable older Indian woman at ease and device subtly visible in a contemporary Indian home bathroom. Re-create the photography as a fresh professional frame with natural skin and fabric detail, real architectural stone, exciting restrained warm backlight and natural window bounce. Quiet candid moment; silver-haired woman about 70 in profile softly smiling in a heavy oatmeal linen bathrobe with subtle muted burgundy trim, fully clothed, brown skin. A small wall-mounted matte warm-white rounded home alert device with a muted deep red shield-shaped grille and discreet tiny LED is visible in soft focus on a wall near a brushed-steel grab bar. Match the reference’s restraint with natural stone, one trailing plant, warm sunlight across the wall. No replicated UI, lettering, text, watermark, graphic overlays, black bars or visible camera.
+
+Ultra-wide 16:9 landscape photograph for a desktop hero. Keep camera pulled back to environment scale. Person right of center with face centered around 62–67% of frame width and 40–43% of height. The device is centered around 83% of width and 36–43% of height. Preserve margins to keep them comfortably visible with website cover crops. Left 45% is mostly dark soft-focus charcoal-brown plaster and subtle garden reflections, a very quiet consistent backdrop for off-white HTML copy, especially lower left. Keep the top dark and low detail behind the site navigation. The right half has rich warm angled sun, with skin and eyes catching soft window bounce and texture in the shadows. Hero photo alone with no text or interfaces.
+
+## hero-mobile.webp
+
+Create a new, clean Edge-to-edge EyEagle commercial campaign photographic plate. The attached image is visual direction for warm directional sun, mood, recognizable older Indian woman at ease and device subtly visible in a contemporary Indian home bathroom. Re-create the photography as a fresh professional frame with natural skin and fabric detail, real architectural stone, exciting restrained warm backlight and natural window bounce. Quiet candid moment; silver-haired woman about 70 in profile softly smiling in a heavy oatmeal linen bathrobe with subtle muted burgundy trim, fully clothed, brown skin. A small wall-mounted matte warm-white rounded home alert device with a muted deep red shield-shaped grille and discreet tiny LED is visible in soft focus on a wall near a brushed-steel grab bar. Match the reference’s restraint with natural stone, one trailing plant, warm sunlight across the wall. No replicated UI, lettering, text, watermark, graphic overlays, black bars or visible camera.
+
+Vertical 9:19 frame for the same campaign, art-directed for a full-height mobile hero. Match the woman's silver low bun, profile, clothing and lighting in the reference; stage the face clearly at x 42%, y 34% with her clasped robe centered below and the illuminated alert device visibly separate beside her around x 72%, y 34%. Keep both of these focal points within the central 65% width for crops. Top 13% is dark atmospheric low-detail wall and glass, free for an overlaid website nav. Lower 45% rapidly falls into even deep warm-brown shadow with extremely low visual detail, a natural shaded wall and less defined robe, so cream web headlines remain legible. Strong warm angled sun on the face and stone in the middle third, no baked-in typography or interface. Vertical version of the same bathroom campaign, not a collage.
+
+
+## Original device replacement
+
+Edited with the built-in image generator. Each original hero crop was the base image, and the supplied EyEagle device cutout was the product reference.
+
+Precise object replacement in image 1. Image 1 is the exact base website hero photography and must retain its full framing, aspect ratio, crop, position of everything, woman and expression, warm directional sunlight, shadows, wall tiles, foliage, grab bar, and dark areas for live website text. Image 2 is the exact original EyEagle product reference on transparency. Replace only the large rounded rectangular mockup on the tile wall above the small white square box with the hardware shown in image 2. Transfer the actual device faithfully: the entire outer ivory-white housing is a pointed shield, with a peaked top and a tapered downward point, glossy red shield inset, exact white radio emblem with central circular dark hole, the same bold uppercase “EYEAGLE” text under it, and the slim lower white line. Preserve its original side thickness and small side reset slider where naturally visible. The product reference is a cutout, so give it the same three-dimensional orientation as a device installed flush on this wall and color the housing with the existing warm light. Mount it in the same wall location and physical scale as the old device, roughly the same height, casting a matching natural soft shadow onto the stone at right. Remove the old housing and its tiny LED and perforated grille completely. Keep the already-present small square wall fixture and cable, adapting just the cable endpoint as needed beneath the shield tip. Do not enlarge the product or move it to a new place. Do not add any text except the existing wordmark on the device itself. Make this a localized inpaint only. Preserve every other area of the base photo, including its exact composition and exposure.
+
+### hero-desktop-original-device.webp
+
+Desktop base: 16:9 landscape. The device is in the far right, center at about 85% of the image width and 38% of image height. Preserve the dark left half for the headline.
+
+### hero-mobile-original-device.webp
+
+Mobile base: tall original portrait, approximately 9:17. The device is near the right edge at about 78% of width and 32% of height. Preserve breathing room around the device and the full dark lower region for the headline.

@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
 type BathroomKit = {
@@ -8,63 +7,278 @@ type BathroomKit = {
   desc: string;
   subtitle: string;
   features: string[];
+  includedItems?: string[];
   img: ImageMetadata;
 };
 
 const bathroomKit = Astro.props.bathroomKit as BathroomKit;
+const includedItems = bathroomKit.includedItems ?? [
+  "Grab bars",
+  "Anti-slip mats",
+  "Handrails",
+  "High-visibility anti-slip tape",
+  "and more",
+];
 ---
 
-<section class="py-8 md:py-20 mx-auto max-w-fit 2xl:container">
-  <div class="flex flex-col items-center text-center">
-    <div
-      class="size-9 md:size-10 rounded-full bg-[#FBEBEB] text-[#CC0000] text-sm md:text-base font-bold flex items-center justify-center"
-    >
-      {bathroomKit.step}
+<section class="kit-section mx-auto px-[var(--ey-space-4)] py-0 md:px-[var(--ey-space-8)]">
+  <div class="kit-shell">
+    <div class="kit-header" data-reveal>
+      <div class="kit-step ey-type-step ey-weight-bold">
+        {bathroomKit.step}
+      </div>
+      <h2 class="ey-type-home-feature ey-text-primary">
+        {bathroomKit.title}
+      </h2>
+      <p class="ey-type-body-large ey-weight-medium ey-text-secondary">
+        {bathroomKit.subtitle}
+      </p>
+      <p class="ey-type-body ey-weight-medium ey-text-secondary">
+        {bathroomKit.desc}
+      </p>
     </div>
-    <h2 class="text-2xl md:text-[32px] font-bold my-5">
-      {bathroomKit.title}
-    </h2>
-    <p
-      class="text-lg md:text-xl font-medium opacity-60 max-w-[960px] mb-5 leading-relaxed"
-    >
-      {bathroomKit.subtitle}
-    </p>
-    <p
-      class="text-lg md:text-xl font-medium opacity-60 max-w-[960px] leading-relaxed"
-    >
-      {bathroomKit.desc}
-    </p>
-    <div
-      class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-0 text-base md:text-xl font-bold text-[#CC0000] max-w-[1200px] md:mt-[60px] mt-8 mb-12 md:mb-20"
-    >
+
+    <div class="kit-feature-row" data-reveal-stagger>
       {
         bathroomKit.features.map((feature, index) => (
-          <p
-            class={`font-semibold px-4 md:px-6  md:py-4 text-center
-              ${
-                index !== bathroomKit.features.length - 1
-                  ? "md:border-r md:border-[#CC0000]"
-                  : ""
-              }
-            `}
-          >
-            <span class="text-black mr-1">✔</span>
-            <span>{feature}</span>
-          </p>
+          <div class="kit-feature">
+            <span class="material-symbols-rounded kit-feature-icon" aria-hidden="true">
+              check
+            </span>
+            <p class="ey-type-body-large ey-weight-semibold ey-text-brand">{feature}</p>
+            {index < bathroomKit.features.length - 1 && (
+              <span class="kit-feature-divider" aria-hidden="true" />
+            )}
+          </div>
         ))
       }
     </div>
-    <Image
-      src={bathroomKit.img}
-      alt="Bathroom protection kit in use"
-      class="w-full mb-8 md:mb-10"
-      loading="lazy"
-    />
-    <a
-      href="/protection"
-      class="inline-block rounded-full bg-[#090D15] text-white py-2 px-3  md:px-6 md:py-3 text-sm font-semibold"
+
+    <div
+      class="kit-media-wrap"
+      data-reveal
+      data-reveal-scale
+      data-reveal-delay="1"
     >
-      Learn more
-    </a>
+      <div
+        class="kit-image-placeholder"
+        role="img"
+        aria-label="Bathroom protection kit image placeholder"
+        data-image-placeholder
+      />
+      <aside class="kit-glass-card" aria-label="Bathroom protection kit includes">
+        <ul>
+          {
+            includedItems.map((item) => (
+              <li>
+                <span class="material-symbols-rounded" aria-hidden="true">
+                  check
+                </span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
   </div>
 </section>
+
+<style>
+  .kit-section {
+    width: 100%;
+  }
+
+  .kit-shell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: var(--ey-container-wide);
+    margin-inline: auto;
+  }
+
+  .kit-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 60rem;
+    text-align: center;
+  }
+
+  .kit-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: var(--ey-space-8);
+    border-radius: var(--ey-radius-pill);
+    background: var(--ey-color-brand-primary-soft);
+    color: var(--ey-color-brand-primary);
+  }
+
+  .kit-header h2 {
+    margin-bottom: var(--ey-space-6);
+  }
+
+  .kit-header p {
+    max-width: 57rem;
+  }
+
+  .kit-header p + p {
+    margin-top: var(--ey-space-4);
+  }
+
+  .kit-feature-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: var(--ey-container-wide);
+    margin-top: var(--ey-space-15);
+    margin-bottom: var(--ey-space-20);
+  }
+
+  .kit-feature {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ey-space-2);
+    padding: var(--ey-space-5) var(--ey-space-4);
+    text-align: center;
+  }
+
+  .kit-feature + .kit-feature {
+    border-top: 1px solid rgba(204, 0, 0, 0.22);
+  }
+
+  .kit-feature p {
+    max-width: 26rem;
+  }
+
+  .kit-feature-icon {
+    flex: 0 0 auto;
+    color: var(--ey-color-text-primary);
+    font-size: 1.25rem;
+    line-height: 1;
+    font-variation-settings: "FILL" 1, "wght" 700, "GRAD" 0, "opsz" 24;
+  }
+
+  .kit-feature-divider {
+    display: none;
+  }
+
+  .kit-media-wrap {
+    position: relative;
+    width: 100%;
+    max-width: var(--ey-container-wide);
+  }
+
+  .kit-image-placeholder {
+    width: 100%;
+    min-height: 22rem;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--ey-radius-2xl);
+    background: var(--ey-color-bg-black);
+    box-shadow: var(--ey-shadow-image);
+  }
+
+  .kit-glass-card {
+    width: min(100%, 28rem);
+    margin: calc(var(--ey-space-6) * -1) auto 0;
+    padding: var(--ey-space-6);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: var(--ey-radius-2xl);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: var(--ey-shadow-raised);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .kit-glass-card ul {
+    display: grid;
+    gap: var(--ey-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit-glass-card li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ey-space-2);
+    color: var(--ey-color-text-primary);
+    font-family: var(--ey-font-sans);
+    font-size: var(--ey-type-home-card-title-size);
+    font-weight: var(--ey-type-home-card-title-weight);
+    line-height: var(--ey-type-home-card-title-line);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  .kit-glass-card .material-symbols-rounded {
+    flex: 0 0 auto;
+    color: var(--ey-color-text-primary);
+    font-size: 1.25em;
+    line-height: 1;
+    font-variation-settings: "FILL" 1, "wght" 700, "GRAD" 0, "opsz" 24;
+  }
+
+  @media (min-width: 48rem) {
+    .kit-step {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    .kit-image-placeholder {
+      min-height: 28rem;
+      aspect-ratio: 16 / 8;
+    }
+
+    .kit-glass-card {
+      position: absolute;
+      top: var(--ey-space-6);
+      right: var(--ey-space-6);
+      margin: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .kit-feature-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: var(--ey-space-20);
+      margin-bottom: var(--ey-space-25);
+    }
+
+    .kit-feature {
+      min-height: 5rem;
+      padding: var(--ey-space-4) var(--ey-space-8);
+    }
+
+    .kit-feature + .kit-feature {
+      border-top: 0;
+    }
+
+    .kit-feature-divider {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: block;
+      width: 1px;
+      height: 100%;
+      background: var(--ey-color-brand-primary);
+    }
+
+    .kit-image-placeholder {
+      min-height: 30rem;
+      aspect-ratio: 16 / 6.8;
+    }
+
+    .kit-glass-card {
+      top: var(--ey-space-6);
+      right: var(--ey-space-8);
+      width: min(29rem, 36%);
+      padding: var(--ey-space-8);
+    }
+  }
+</style>

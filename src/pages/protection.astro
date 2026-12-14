@@ -28,9 +28,6 @@ import {
   comparisonData,
   comparisonRows,
   comparisonColumns,
-  ctaImage,
-  ctaData,
-  ctaContent,
   faqsData,
 } from "../components/constants/protection";
 import CTA from "../components/NewHome/CTA.astro";
@@ -43,29 +40,85 @@ const metaDesc =
 ---
 
 <MainLayout title={metaTitle} desc={metaDesc}>
-  <HeroSection featurePoints={featurePoints} heroContent={heroContent} />
-  <KitSection
-    overviewCards={overviewCards}
-    barFeatures={barFeatures}
-    matFeatures={matFeatures}
-    tapeFeatures={tapeFeatures}
-    sectionHeaders={sectionHeaders}
-    kitData={kitData}
-  />
-  <WhereWeInstall zones={zones} installData={installData} />
-  <DesignedFor userCards={userCards} statsData={statsData} />
-  <Benefits cardsData={cardsData} />
-  <Installation
-    installSteps={installSteps}
-    installCards={installCards}
-    installFeatures={installFeatures}
-    installImages={installImages}
-  />
-  <Comparison
-    comparisonData={comparisonData}
-    comparisonRows={comparisonRows}
-    comparisonColumns={comparisonColumns}
-  />
-  <FAQs faqsData={faqsData} />
-  <CTA ctaSection={ctaSection} />
+  <div class="protection-page">
+    <HeroSection featurePoints={featurePoints} heroContent={heroContent} />
+    <KitSection
+      overviewCards={overviewCards}
+      barFeatures={barFeatures}
+      matFeatures={matFeatures}
+      tapeFeatures={tapeFeatures}
+      sectionHeaders={sectionHeaders}
+      kitData={kitData}
+    />
+    <WhereWeInstall zones={zones} installData={installData} />
+    <DesignedFor userCards={userCards} statsData={statsData} />
+    <Benefits cardsData={cardsData} />
+    <Installation
+      installSteps={installSteps}
+      installCards={installCards}
+      installFeatures={installFeatures}
+      installImages={installImages}
+    />
+    <Comparison
+      comparisonData={comparisonData}
+      comparisonRows={comparisonRows}
+      comparisonColumns={comparisonColumns}
+    />
+    <FAQs faqsData={faqsData} />
+    <div class="protection-page__cta">
+      <CTA ctaSection={ctaSection} />
+    </div>
+  </div>
 </MainLayout>
+
+<style is:global>
+  .protection-page__cta #footer-cta > [data-reveal],
+  .protection-page__cta #footer-cta > [data-reveal] > .relative.z-20 {
+    min-height: 823px;
+  }
+
+  .protection-hero-title {
+    text-wrap: balance;
+  }
+
+  .protection-page .ey-type-display-small,
+  .protection-page .ey-type-heading-xl,
+  .protection-page .ey-type-heading-large {
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .protection-page .ey-type-display-small {
+      font-size: 2.5rem;
+      line-height: 3rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .protection-page__cta #footer-cta > [data-reveal],
+    .protection-page__cta #footer-cta > [data-reveal] > .relative.z-20 {
+      min-height: 620px;
+    }
+
+    .protection-hero-title {
+      font-size: 3rem;
+      line-height: 3.25rem;
+    }
+
+    .protection-page .ey-type-display-small {
+      font-size: 2.25rem;
+      line-height: 2.75rem;
+    }
+
+    .protection-page .ey-type-heading-xl {
+      font-size: 2rem;
+      line-height: 2.375rem;
+    }
+
+    .protection-page .ey-type-heading-large {
+      font-size: 1.5rem;
+      line-height: 1.875rem;
+    }
+  }
+</style>

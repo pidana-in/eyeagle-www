@@ -1,0 +1,69 @@
+---
+import PolicyCanvas from "../../components/playground/policy/PolicyCanvas.astro";
+
+const introduction = "At PIDANA TECHNOLOGIES PRIVATE LIMITED, we strive to provide efficient and reliable shipping services. The following terms apply to the shipping of our products:";
+
+const sections = [
+  {
+    id: "shipping-times",
+    title: "Shipping Times:",
+    blocks: [
+      "Orders are processed and shipped within 2-5 business days unless otherwise stated. Delivery times may vary based on the shipping destination and method selected."
+    ]
+  },
+  {
+    id: "shipping-charges",
+    title: "Shipping Charges:",
+    blocks: [
+      "Shipping charges are calculated at checkout based on the weight, dimensions, and destination of the order. Any applicable taxes or duties are the responsibility of the customer."
+    ]
+  },
+  {
+    id: "order-tracking",
+    title: "Order Tracking:",
+    blocks: [
+      "Once your order is shipped, you will receive a tracking number via email to monitor the delivery status."
+    ]
+  },
+  {
+    id: "damaged-or-lost-shipments",
+    title: "Damaged or Lost Shipments:",
+    blocks: [
+      "If your order is damaged or lost during transit, please contact our Customer Service team within 7 days of the expected delivery date for assistance."
+    ]
+  },
+  {
+    id: "international-shipping",
+    title: "International Shipping:",
+    blocks: [
+      "For international orders, delivery times and costs may vary. Customers are responsible for any customs duties or import taxes imposed by their country."
+    ]
+  }
+];
+
+const highlights = [
+  {
+    question: "When will my order ship?",
+    answer: "Orders are processed and shipped within 2–5 business days unless otherwise stated. Delivery time depends on the destination and shipping method."
+  },
+  {
+    question: "How much does shipping cost?",
+    answer: "Shipping is calculated at checkout based on the order’s weight, dimensions and destination."
+  },
+  {
+    question: "How do I track my order?",
+    answer: "You’ll receive a tracking number by email once your order ships."
+  }
+];
+---
+
+<PolicyCanvas
+  title="Shipping Policy | EyEagle"
+  description="See when orders ship, how shipping charges are calculated, and how to track a delivery."
+  heading="Shipping policy"
+  date="Last updated on 09-01-2025"
+  overviewTitle="Shipping at a glance"
+  introduction={introduction}
+  sections={sections}
+  highlights={highlights}
+/>

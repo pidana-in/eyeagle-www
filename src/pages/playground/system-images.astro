@@ -1,0 +1,139 @@
+---
+import "../../components/playground/study-theme.css";
+import SiteHeader from "../../components/playground/app/SiteHeader.astro";
+import SiteFooter from "../../components/playground/app/SiteFooter.astro";
+const assets = "/playground/homepage-assets/figma-home";
+const groups = [
+  {
+    label: "Device",
+    current: "system-call-help-wired-v3-hires.png",
+    currentAlt: "Wall-mounted EyEagle alarm outside a bathroom",
+    options: [
+      { slug: "device-detail", title: "Installed close-up", alt: "A close, angled view of the wall-mounted EyEagle alarm and its cable" },
+      { slug: "device-in-context", title: "Alarm in context", alt: "The EyEagle alarm in focus as a family member notices it from a doorway" },
+    ],
+  },
+  {
+    label: "App",
+    current: "system-app-alert-hires.png",
+    currentAlt: "A family member looking at the EyEagle app",
+    options: [
+      { slug: "app-alert-closeup", title: "Alert close-up", alt: "A hand holding a phone with a red EyEagle alert concept on screen" },
+      { slug: "app-reaction", title: "Alert in the moment", alt: "A daughter glancing at an EyEagle alert concept on her phone" },
+    ],
+  },
+  {
+    label: "Response Team",
+    current: "system-response-team-polo-v2-hires.png",
+    currentAlt: "An EyEagle response specialist at her desk",
+    options: [
+      { slug: "response-mid-call", title: "Mid-call portrait", alt: "A response specialist speaking on a headset" },
+      { slug: "response-coordination", title: "At the response desk", alt: "A response specialist looking at a monitor while taking call notes" },
+    ],
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>System card image alternatives | EyEagle</title>
+    <link rel="icon" href="/FavIcon.png" type="image/png" />
+  </head>
+  <body class="eyeagle-home-v3 eyeagle-home-v4 eyeagle-study-theme">
+    <SiteHeader />
+    <main>
+      <header>
+        <h1>System card image alternatives</h1>
+        <a href="/playground/hero#system-title">Open homepage canvas</a>
+      </header>
+      {groups.map(({ label, current, currentAlt, options }) => (
+        <section aria-label={label}>
+          <h2>{label}</h2>
+          {label === "App" && <p class="note">The alternative images show concept alert screens.</p>}
+          <div class="grid">
+            <figure>
+              <a href={`${assets}/${current}`} aria-label={`View previous ${label} image`}>
+                <img src={`${assets}/${current}`} alt={currentAlt} width="1254" height="1254" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Previous</figcaption>
+            </figure>
+            {options.map(({ slug, title, alt }) => {
+              const src = `${assets}/alternatives/${slug}.webp`;
+              return (
+                <figure>
+                  <a href={src} aria-label={`View full image of ${title}`}>
+                    <img src={src} alt={alt} width="1254" height="1254" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>{title}</figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+
+  :global(body) {
+    margin: 0;
+    background: #14171b;
+    color: #f5f5f5;
+    font-family: var(--study-font-body);
+  }
+
+  main {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: clamp(20px, 4vw, 56px);
+    padding-block-start: calc(var(--site-header-height) + clamp(20px, 4vw, 56px));
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  h1,
+  h2 { margin: 0; letter-spacing: var(--study-display-tracking); }
+  h1 { font: var(--study-type-canvas-title); }
+  h2 { margin-bottom: 16px; font: var(--study-type-feature); }
+  .note { margin: -8px 0 16px; color: #c1c6cf; }
+  section { margin-top: 40px; }
+  a { color: inherit; text-underline-offset: .25em; }
+  a:focus-visible { outline: 2px solid #d3ddff; outline-offset: 4px; }
+  figure { margin: 0; }
+  figure a { display: block; border-radius: 16px; }
+  figcaption { margin-top: 10px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+    background: #24282e;
+  }
+
+  @media (max-width: 540px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    figure:first-child { grid-column: 1 / -1; max-width: min(45vw, 200px); }
+  }
+</style>

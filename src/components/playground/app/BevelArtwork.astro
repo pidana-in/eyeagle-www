@@ -1,0 +1,100 @@
+---
+import art from "./bevel-artwork.module.css";
+import type { ComponentProps } from "astro/types";
+import type AppArtwork from "./AppArtwork.astro";
+
+type Artwork = ComponentProps<typeof AppArtwork>["kind"];
+type Shot = { src: string; width: number; height: number; surface: string };
+type Position = "left" | "center" | "right" | "before" | "after" | "profile" | "document" | "solo";
+type Crop = { shot: Shot; area?: [left: number, top: number, width: number, height: number] };
+
+interface Props { kind: Artwork; label: string; alertScreen?: "device" | "support" }
+const { kind, label, alertScreen = "device" } = Astro.props;
+const base = "/playground/app-assets/nest-screens";
+const shot = (name: string, width: number, height: number, surface = "#f6f4f2"): Shot => ({
+  src: `${base}/${name}.webp`, width, height, surface,
+});
+
+const home = shot("nest-home", 412, 946, "#fff");
+const device = shot("device-sos", 824, 1824, "#ff3645");
+const support = shot("response-support", 824, 1824, "#ff3645");
+const responders = shot("responder-status", 904, 272, "transparent");
+const before = shot("before-sos", 824, 1824, "#fff");
+const after = shot("after-sos", 824, 1824, "#ff3645");
+const document = shot("document-detail", 412, 912, "#fff");
+const profile = shot("member-profile", 412, 1498);
+
+const phones: Partial<Record<Artwork, { shot: Shot; position: Position }[]>> = {
+  hero: [
+    { shot: device, position: "left" },
+    { shot: home, position: "center" },
+    { shot: support, position: "right" },
+  ],
+  alert: [{ shot: alertScreen === "support" ? support : device, position: "solo" }],
+  location: [
+    { shot: before, position: "before" },
+    { shot: after, position: "after" },
+  ],
+  pin: [{ shot: device, position: "solo" }],
+  records: [
+    { shot: profile, position: "profile" },
+    { shot: document, position: "document" },
+  ],
+  download: [{ shot: home, position: "solo" }],
+};
+
+const crops: Partial<Record<Artwork, Crop>> = {
+  responders: { shot: responders },
+  team: { shot: support, area: [48, 1316, 728, 240] },
+  oneTap: { shot: before, area: [154, 704, 516, 590] },
+  pin: { shot: device, area: [46, 1126, 732, 102] },
+  nest: { shot: after, area: [48, 1392, 728, 160] },
+  health: { shot: profile, area: [20, 585, 372, 175] },
+  insurance: { shot: profile, area: [212, 986, 176, 152] },
+  documents: { shot: document, area: [18, 465, 376, 281] },
+};
+
+const labels: Record<Artwork, string> = {
+  hero: "Three Nest screenshots showing a device SOS, the Nest home screen, and an alert with the EyEagle Support card.",
+  alert: alertScreen === "support"
+    ? "An EyEagle SOS screen confirms that the support team is handling the alert."
+    : "The device SOS screen shows the alarm and the Cannot Attend and On the way response options.",
+  responders: "The Nest responder strip shows the Cannot Attend, On my way, and No Response statuses.",
+  team: "An EyEagle Support card says the support team is handling the situation and offers Call Support.",
+  location: "The Shield tab before and after sending an SOS, with the Tap to send SOS and SOS Triggered states side by side.",
+  oneTap: "The red Tap to send SOS control in the Nest Shield tab.",
+  pin: "The device SOS screen shows which alarm was triggered, with an enlarged view of the location, distance, and estimated travel time.",
+  nest: "The app confirms that the SOS was raised in the Nest.",
+  records: "The Nest member profile alongside the detail sheet for a saved vaccination card.",
+  health: "Health conditions saved on a Nest member profile.",
+  insurance: "The Insurance Details tile in the member’s documents.",
+  documents: "A saved vaccination card shown in the Nest document detail sheet.",
+  download: "The Nest home screen, with family members and a linked device.",
+};
+
+const crop = crops[kind];
+const area = crop && (crop.area ?? [0, 0, crop.shot.width, crop.shot.height]);
+const cropPosition = crop && area ? {
+  aspectRatio: `${area[2]} / ${area[3]}`,
+  "--shot-width": `${crop.shot.width / area[2] * 100}%`,
+  "--shot-left": `${-area[0] / area[2] * 100}%`,
+  "--shot-top": `${-area[1] / area[3] * 100}%`,
+} : undefined;
+---
+
+<figure class:list={[art.figure, art[kind]]} data-artwork="option-2" role="img" aria-label={labels[kind] ?? label}>
+  <div class={art.canvas} aria-hidden="true">
+    {phones[kind]?.map(({ shot, position }) => (
+      <div class:list={[art.phone, art[position]]} style={{ "--screen-surface": shot.surface }}>
+        <div class={art.screen}>
+          <img src={shot.src} width={shot.width} height={shot.height} alt="" decoding="async" loading={kind === "hero" ? "eager" : "lazy"} />
+        </div>
+      </div>
+    ))}
+    {crop && (
+      <div class={art.detail} style={cropPosition}>
+        <img src={crop.shot.src} width={crop.shot.width} height={crop.shot.height} alt="" decoding="async" loading="lazy" />
+      </div>
+    )}
+  </div>
+</figure>

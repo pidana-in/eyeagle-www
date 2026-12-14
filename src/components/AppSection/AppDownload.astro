@@ -5,29 +5,29 @@ const contentData = Astro.props.contentData;
 const stores = Astro.props.stores;
 ---
 
-<section class="2xl:container relative overflow-hidden">
+<section class="relative mx-auto h-[512px] w-full max-w-[1440px] overflow-hidden">
   <!-- Background Ellipse -->
-  <Image src={contentData.image} alt="CTA Image" class="absolute size-full" />
+  <Image src={contentData.image} alt="CTA Image" class="absolute inset-0 size-full object-cover" />
   <!-- Foreground Content -->
   <div
-    class="flex flex-col px-5 items-center justify-center text-center relative z-10 py-40"
+    class="relative z-10 flex h-full flex-col items-center justify-center px-5 text-center"
   >
     <div class="md:px-[120px]">
-      <h2 class="text-[28px] md:text-5xl font-bold leading-none tracking-wide">
+      <h2 class="ey-type-home-section">
         {contentData.title}
       </h2>
       <p
-        class="md:text-lg text-base text-[#090D15] font-medium max-w-[960px] py-8"
+        class="ey-type-body-large max-w-[960px] py-8 text-[#090D15]"
       >
         {contentData.description}
       </p>
     </div>
     <!-- Store Buttons -->
-    <div class="flex md:gap-5 px-5 items-center justify-center">
+    <div class="flex items-center justify-center gap-5 px-5">
       {
         stores.map((store: any) => (
           <a href={store.href} target="_blank" rel="noopener noreferrer">
-            <Image src={store.image} alt={store.alt} class="max-w-[200px]" />
+            <Image src={store.image} alt={store.alt} class="h-[56px] w-auto" />
           </a>
         ))
       }

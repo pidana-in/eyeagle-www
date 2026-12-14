@@ -7,21 +7,28 @@ const { appSection, appData, guardianData, kitFeatures, bathroomKit } =
   Astro.props;
 ---
 
-<section class="relative my-20">
-  <div class="max-w-[960px] mb-12 md:mb-[120px] px-4 text-center mx-auto">
-    <h2 class="text-3xl md:text-[40px] font-bold mb-2">
+<section class="relative bg-[#F6F4F2] pt-0 ey-section-b">
+  <div
+    class="ey-section-header-gap max-w-[960px] px-[var(--ey-space-4)] text-center mx-auto"
+    data-reveal
+  >
+    <h2 class="ey-type-home-section ey-text-primary mb-[var(--ey-space-5)]">
       Three pieces, one shared
-      <span class="text-[#CC0000]">goal.</span>
+      <span class="ey-text-brand">goal.</span>
     </h2>
-    <p class="text-base md:text-lg font-medium text-neutral-600 mt-6 md:mt-10">
+    <p class="ey-type-body-large ey-weight-medium ey-text-secondary">
       Not just a gadget — a complete care package.
       <br />
       EyEagle is built to keep your loved ones safe, around the clock.
     </p>
   </div>
-  <div class="sticky top-24 z-30 w-full flex justify-center px-2">
+  <div
+    class="sticky top-24 z-30 w-full flex justify-center px-[var(--ey-space-2)]"
+    data-reveal
+    data-reveal-delay="1"
+  >
     <div
-      class="flex items-center gap-2 rounded-full p-2 md:p-3 bg-[#FBEBEB] shadow-md overflow-x-auto no-scrollbar snap-x snap-mandatory"
+      class="flex items-center gap-[var(--ey-space-2)] rounded-full p-[var(--ey-space-2)] md:p-[var(--ey-space-3)] bg-[#FBEBEB] ey-surface-raised overflow-x-auto no-scrollbar snap-x snap-mandatory"
     >
       <button class="tab active shrink-0 snap-center" data-target="kit">
         Protection Kit
@@ -34,29 +41,45 @@ const { appSection, appData, guardianData, kitFeatures, bathroomKit } =
       </button>
     </div>
   </div>
-  <div id="kit" class="scroll-section pt-14 md:pt-20">
+  <div id="kit" class="scroll-section ey-section-anchor-gap">
     <BathroomKit bathroomKit={bathroomKit} />
   </div>
-  <div id="guardian" class="scroll-section pt-14 md:pt-20">
+  <div id="guardian" class="scroll-section ey-section-anchor-gap">
     <GuardianX guardianData={guardianData} kitFeatures={kitFeatures} />
   </div>
-  <div id="app" class="scroll-section pt-14 md:pt-20">
+  <div id="app" class="scroll-section ey-section-anchor-gap">
     <EyeagleApp appSection={appSection} appData={appData} />
   </div>
 </section>
 
 <style is:global>
   .tab {
-    @apply rounded-full px-3 sm:px-4 py-2 text-sm sm:text-base font-semibold
-         text-slate-600 whitespace-nowrap transition-all duration-200;
+    border-radius: var(--ey-radius-pill);
+    padding: var(--ey-space-2) var(--ey-space-3);
+    color: rgb(71 85 105);
+    white-space: nowrap;
+    transition: all 200ms var(--ey-ease-standard);
+    font-family: var(--ey-font-sans);
+    font-size: var(--ey-type-home-button-size);
+    font-weight: var(--ey-type-home-button-weight);
+    line-height: var(--ey-type-home-button-line);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  @media (min-width: 40rem) {
+    .tab {
+      padding-inline: var(--ey-space-4);
+    }
   }
 
   .tab:hover {
-    @apply text-slate-800;
+    color: rgb(30 41 59);
   }
 
   .tab.active {
-    @apply bg-[#CC0000] text-white shadow;
+    background: var(--ey-color-brand-primary);
+    color: var(--ey-color-text-inverse);
+    box-shadow: var(--ey-shadow-soft);
   }
 
   /* hide horizontal scrollbar */

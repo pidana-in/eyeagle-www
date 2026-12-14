@@ -1,11 +1,5 @@
 ---
-import EyeagleLogo from "../assets/Navbar/EyeagleLogo.png";
-import EyeagleLogoBlack from "../assets/Navbar/EyeagleLogoBlack.png";
 import {
-  navLinks,
-  userMenu,
-  ctaButtonText,
-  ctaHref,
   footerPolicyLinks,
   footerProductLinks,
   footerCompanyLinks,
@@ -13,6 +7,7 @@ import {
   socialLinks,
   siteMeta,
 } from "../data/site";
+import Navbar from "../components/layout/Navbar.astro";
 import "../styles/global.css";
 const {
   title = "EyEagle | Keeping You Safe, Wherever You Are",
@@ -20,7 +15,7 @@ const {
   metaImage = "https://eyeagle.ai/FavIcon.png",
 } = Astro.props;
 const { pathname } = Astro.url;
-const loginCredential = false;
+const isHomePage = pathname === "/";
 const footerClass = Astro.props.footerClass ?? "";
 const { noindex } = Astro.props;
 ---
@@ -46,8 +41,18 @@ const { noindex } = Astro.props;
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
       rel="stylesheet"
     />
+    <!-- TEMP: Geist trial — remove this link and flip --ey-font-sans back
+         to Plus Jakarta Sans in tokens.css to revert. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded"
       rel="stylesheet"
     />
     <link rel="icon" href="/FavIcon.png" type="image/png" />
@@ -130,266 +135,8 @@ const { noindex } = Astro.props;
     </script>
   </head>
 
-  <body class="text-gray-900">
-    <header
-      id="myNav"
-      class="fixed max-lg:hidden w-full top-0 z-40 right-0 px-10 py-4 bg-[#FFFFFF] shadow-[0px_6px_20px_0px_#0000000F]"
-    >
-      <nav class="flex items-center justify-around xl:container">
-        <div class="flex gap-4">
-          <a href="/" aria-label="EyEagle Home Page">
-            <img
-              src="/svg/tag-desktop.svg"
-              alt="Your Guardian, Wherever You Are."
-              class="h-[32px]"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-        </div>
-        <ul
-          class="hidden md:flex space-x-[26px] font-barlow pl-10 text-[15.4px] leading-[19.6px] tracking-[0.66px] font-medium px-4 mr-[10%]"
-        >
-          {
-            navLinks.map((item) => {
-              const isActive = item.children
-                ? item.children.some((c) => pathname.startsWith(c.url))
-                : pathname === item.url;
-
-              return (
-                <li class="relative">
-                  {/* Normal links */}
-                  {!item.children && (
-                    <a
-                      href={item.url}
-                      class={`hover:underline truncate ${
-                        isActive
-                          ? "text-[#CC0000]"
-                          : "text-black hover:text-[#CC0000]"
-                      }`}
-                    >
-                      {item.title}
-                    </a>
-                  )}
-                  {/* Products dropdown */}
-                  {item.children && (
-                    <div class="group relative">
-                      {/* Trigger */}
-                      <span
-                        class={`flex items-center gap-1 cursor-pointer ${
-                          isActive
-                            ? "text-[#CC0000]"
-                            : "text-black group-hover:text-[#CC0000]"
-                        }`}
-                      >
-                        {item.title}
-                        <svg
-                          class="w-3 h-3 transition-transform duration-200"
-                          viewBox="0 0 20 20"
-                          fill="currentColor"
-                        >
-                          <path
-                            fill-rule="evenodd"
-                            d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.25a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"
-                            clip-rule="evenodd"
-                          />
-                        </svg>
-                      </span>
-
-                      {/* Dropdown — NO GAP */}
-                      <ul
-                        class="absolute left-0 py-2 top-full hidden min-w-[200px]
-                       rounded-lg bg-white shadow-lg border z-[9999]
-                       group-hover:block"
-                      >
-                        {item.children.map((child) => (
-                          <li>
-                            <a
-                              href={child.url}
-                              class={`block px-4 py-2 text-sm ${
-                                pathname === child.url
-                                  ? "text-[#CC0000] font-medium"
-                                  : "text-black hover:text-[#CC0000]"
-                              } hover:bg-gray-100`}
-                            >
-                              {child.title}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </li>
-              );
-            })
-          }
-        </ul>
-
-        {
-          pathname === "/plan/" ? (
-            ""
-          ) : (
-            <div class="flex gap-5 justify-end">
-              {/* <button class="relative">
-          <Image id="account" src={Account} alt={'Account'}/>
-        </button> */}
-              <ul
-                id="accountDetails"
-                style={{ display: "none" }}
-                class="absolute hover:cursor-pointer top-[85%] right-[13%] bg-white w-[8.5rem] rounded-xl font-sans-instrument font-normal text-lg"
-              >
-                {userMenu?.map((item) => (
-                  <>
-                    {!loginCredential && item.title === "Login" && (
-                      <a href={`${item.url}`}>
-                        <li class="p-3 hover:text-primary">{item.title}</li>
-                      </a>
-                    )}
-                    {item.title !== "Login" && (
-                      <a href={`${item.url}`}>
-                        <li class="p-3 hover:text-primary">{item.title}</li>
-                      </a>
-                    )}
-                  </>
-                ))}
-              </ul>
-              {/* order button */}
-              <a href={ctaHref}>
-                <button class="bg-primary truncate text-white px-4 py-3 text-base rounded-3xl font-semibold">
-                  {ctaButtonText}
-                </button>
-              </a>
-            </div>
-          )
-        }
-      </nav>
-    </header>
-    <header
-      id="mobileNav"
-      class="lg:hidden sticky top-0 shadow z-40 bg-[#FFFFFF] w-full"
-    >
-      <nav class="flex justify-between items-center px-5 py-4">
-        <div class="flex items-center gap-4">
-          <a href="/" aria-label="EyEagle Home Page">
-            <img
-              src="/svg/tag-desktop.svg"
-              alt="EyEagle | Keeping You Safe, Wherever You Are"
-              class="h-[28px]"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-        </div>
-        <div id="hamburger">
-          <svg
-            width="48"
-            height="48"
-            viewBox="0 0 48 48"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <rect width="48" height="48" rx="24" fill="none"></rect>
-            <path
-              d="M12.3335 18.167H30.6668"
-              stroke="#000000"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-            <path
-              d="M12.3335 24H30.6668"
-              stroke="#000000"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-            <path
-              d="M12.3335 29.833H30.6668"
-              stroke="#000000"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-          </svg>
-        </div>
-        <div id="crossButton" style={{ display: "none" }}>
-          <svg
-            width="48"
-            height="48"
-            viewBox="0 0 48 48"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <rect width="48" height="48" rx="24" fill="none"></rect>
-            <path
-              d="M29.8337 18.167L18.167 29.8337M18.167 18.167L29.8337 29.8337"
-              stroke="#000000"
-              stroke-width="1.25"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-          </svg>
-        </div>
-      </nav>
-    </header>
-    <section
-      id="mobileNavContent"
-      style={{ display: "none" }}
-      class="lg:hidden fixed z-[60] top-22 bg-white h-auto w-full text-center text-lg font-normal py-5 shadow"
-    >
-      <ul class="grid gap-6 font-sans-instrument text-base">
-        {
-          navLinks.map((item) => (
-            <li class="text-center">
-              {/* Normal link */}
-              {!item.children && (
-                <a href={item.url} class="block py-2 hover:text-primary">
-                  {item.title}
-                </a>
-              )}
-
-              {/* Products dropdown */}
-              {item.children && (
-                <div class="flex flex-col items-center">
-                  {/* Trigger */}
-                  <button
-                    type="button"
-                    class="flex items-center gap-2 py-2 font-medium hover:text-primary"
-                    data-mobile-dropdown
-                  >
-                    {item.title}
-                    <svg
-                      class="w-4 h-4 transition-transform"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.25a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  </button>
-                  {/* Dropdown */}
-                  <ul
-                    class="mt-4 hidden w-full max-w-xs rounded-xl bg-gray-50 py-3 px-4 shadow-sm
-                     space-y-3 text-sm"
-                    data-mobile-dropdown-menu
-                  >
-                    {item.children.map((child) => (
-                      <li>
-                        <a
-                          href={child.url}
-                          class="block rounded-md py-2 px-3 hover:bg-white hover:text-primary"
-                        >
-                          {child.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+  <body class="text-gray-900" data-page={isHomePage ? "home" : undefined}>
+    <Navbar pathname={pathname} isHomePage={isHomePage} />
 
     <main>
       <slot />
@@ -508,12 +255,12 @@ const { noindex } = Astro.props;
         >
           {/* PRODUCT */}
           <div class="flex flex-col gap-3 min-w-[100px]">
-            <p class="font-semibold">Product</p>
+            <p class="ey-type-body ey-weight-semibold">Product</p>
             {
               footerProductLinks?.map((item) => (
                 <a
                   href={item.url}
-                  class="text-white/80 hover:text-white transition"
+                  class="ey-type-body-small ey-weight-medium text-white/80 hover:text-white transition"
                 >
                   {item.title}
                 </a>
@@ -523,12 +270,12 @@ const { noindex } = Astro.props;
 
           {/* COMPANY */}
           <div class="flex flex-col gap-3 min-w-[100px]">
-            <p class="font-semibold">Company</p>
+            <p class="ey-type-body ey-weight-semibold">Company</p>
             {
               footerCompanyLinks?.map((item) => (
                 <a
                   href={item.url}
-                  class="text-white/80 hover:text-white transition"
+                  class="ey-type-body-small ey-weight-medium text-white/80 hover:text-white transition"
                 >
                   {item.title}
                 </a>
@@ -538,12 +285,12 @@ const { noindex } = Astro.props;
 
           {/* RESOURCES */}
           <div class="flex flex-col gap-3 min-w-[100px]">
-            <p class="font-semibold">Resources</p>
+            <p class="ey-type-body ey-weight-semibold">Resources</p>
             {
               footerPolicyLinks?.map((item) => (
                 <a
                   href={item.url}
-                  class="text-white/80 hover:text-white transition"
+                  class="ey-type-body-small ey-weight-medium text-white/80 hover:text-white transition"
                 >
                   {item.title}
                 </a>
@@ -554,7 +301,7 @@ const { noindex } = Astro.props;
       </div>
 
       <p
-        class="text-center font-normal text-sm leading-[1.4rem] opacity-70 mt-20"
+        class="ey-type-body-xsmall ey-weight-medium text-center opacity-70 mt-20"
       >
         {footerCopyright}
       </p>
@@ -587,7 +334,7 @@ const { noindex } = Astro.props;
   h2,
   h3,
   p {
-    font-family: "Plus Jakarta Sans", sans-serif;
+    font-family: var(--ey-font-sans);
   }
   html::-webkit-scrollbar-thumb:hover,
   body::-webkit-scrollbar-thumb:hover {
@@ -617,20 +364,29 @@ const { noindex } = Astro.props;
     }
   }
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
+    scroll-padding-top: 7.5rem;
+    overflow-x: hidden;
+    overflow-x: clip;
   }
+
+  body {
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  [id] {
+    scroll-margin-top: 7.5rem;
+  }
+
 </style>
 
-<script is:inline define:vars={{ EyeagleLogoBlack, EyeagleLogo }}>
-  let waitButton = document.getElementById("waitBtn");
-  let footer = document.getElementById("footer");
-  let hamburger = document.getElementById("hamburger");
-  let mobileNavContent = document.getElementById("mobileNavContent");
-  let account = document.getElementById("account");
-  let accountDetails = document.getElementById("accountDetails");
-  let crossButton = document.getElementById("crossButton");
+<script is:inline>
+  const waitButton = document.getElementById("waitBtn");
+  const footer = document.getElementById("footer");
 
   function toggleButtonVisibility() {
+    if (!footer || !waitButton) return;
     const footerRect = footer.getBoundingClientRect();
     const buttonRect = waitButton.getBoundingClientRect();
 
@@ -647,31 +403,74 @@ const { noindex } = Astro.props;
   window.addEventListener("scroll", toggleButtonVisibility);
   window.addEventListener("resize", toggleButtonVisibility);
 
-  hamburger?.addEventListener("click", function () {
-    hamburger.style.display = "none";
-    crossButton.style.display = "block";
-    mobileNavContent.style.display = "";
-  });
+  function setupScrollReveals() {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const revealItems = new Set();
 
-  crossButton?.addEventListener("click", () => {
-    hamburger.style.display = "block";
-    crossButton.style.display = "none";
-    mobileNavContent.style.display = `none`;
-  });
+    document
+      .querySelectorAll(
+        'body[data-page="home"] main > section:not(:first-child), body[data-page="home"] .home-overlap-stack > section',
+      )
+      .forEach((section) => {
+        if (section.hasAttribute("data-no-section-reveal")) return;
+        section.setAttribute("data-reveal-section", "");
+        revealItems.add(section);
+      });
 
-  account?.addEventListener("click", () => {
-    let display = accountDetails.style.display;
-    accountDetails.style.display = `${display ? "" : "none"}`;
-  });
-</script>
-<script is:inline>
-  document.querySelectorAll("[data-mobile-dropdown]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const menu = btn.nextElementSibling;
-      const arrow = btn.querySelector("svg");
+    document
+      .querySelectorAll("[data-reveal], [data-reveal-section]")
+      .forEach((item) => revealItems.add(item));
 
-      menu.classList.toggle("hidden");
-      arrow?.classList.toggle("rotate-180");
+    document.querySelectorAll("[data-reveal-stagger]").forEach((group) => {
+      Array.from(group.children).forEach((item, index) => {
+        if (!item.hasAttribute("data-reveal-delay")) {
+          item.setAttribute("data-reveal-delay", String(Math.min(index, 4)));
+        }
+        revealItems.add(item);
+      });
     });
-  });
+
+    if (!revealItems.size) return;
+
+    revealItems.forEach((item) => {
+      const delay = Number(item.getAttribute("data-reveal-delay") || 0);
+      const revealClass = item.hasAttribute("data-reveal-section")
+        ? "ey-section-reveal"
+        : item.hasAttribute("data-reveal-scale")
+          ? "ey-reveal-scale"
+          : "ey-reveal";
+
+      item.classList.add(
+        revealClass,
+      );
+      if (delay > 0) {
+        item.style.transitionDelay = `${Math.min(delay, 6) * 90}ms`;
+      }
+    });
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        rootMargin: "0px 0px -8% 0px",
+        threshold: 0.16,
+      },
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+  }
+
+  setupScrollReveals();
 </script>

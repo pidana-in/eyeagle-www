@@ -1,0 +1,26 @@
+---
+import { playgroundRoutes as routes } from "../routes";
+import Brand from "./Brand.astro";
+import Arrow from "./Arrow.astro";
+import Groups from "./Groups.astro";
+import Legal from "./Legal.astro";
+import styles from "./footer-options.module.css";
+---
+<footer class={styles.footer} data-direction="invitation" aria-label="EyEagle footer">
+  <div class={styles.inner}>
+    <div class={styles.invitationTop}>
+      <div>
+        <h2 class={styles.invitationTitle}>Closer to home.<br /><span>Even from afar.</span></h2>
+      </div>
+      <div class={styles.invitationActions}>
+        <a class={styles.button} href={routes.store}>Become a member <Arrow /></a>
+        <a class={styles.textAction} href={routes.contact}>Talk to our team <Arrow /></a>
+      </div>
+    </div>
+    <div class={styles.invitationMain}>
+      <div class={styles.invitationBrand}><Brand inverse /></div>
+      <Groups headings={false} />
+    </div>
+    <Legal />
+  </div>
+</footer>

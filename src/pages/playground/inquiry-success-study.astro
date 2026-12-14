@@ -1,0 +1,81 @@
+---
+import MaterialIcon from "../../components/common/MaterialIcon.astro";
+import MainLayout from "../../components/playground/homepage/layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="Enquiry received | EyEagle"
+  desc="What happens after you send EyEagle an enquiry."
+>
+  <main id="main-content" class="confirmation study-paper-surface">
+    <div class="wrap">
+      <div class="message">
+        <span class="check" aria-hidden="true"><MaterialIcon name="check" /></span>
+        <h1>Enquiry <em>received.</em></h1>
+        <p>Thanks for reaching out. We’ll follow up on the number you shared.</p>
+      </div>
+
+      <p class="preview-note">Preview only. No enquiry was sent.</p>
+    </div>
+  </main>
+</MainLayout>
+
+<style>
+  .confirmation {
+    display: grid;
+    min-block-size: min(660px, calc(100svh - 72px));
+    align-items: center;
+    padding-block: clamp(116px, 10vw, 150px) clamp(58px, 7vw, 94px);
+    text-align: center;
+  }
+
+  .wrap {
+    width: min(540px, 100% - var(--space-page-x) * 2);
+    margin-inline: auto;
+  }
+
+  .check {
+    display: grid;
+    width: clamp(48px, 5vw, 60px);
+    aspect-ratio: 1;
+    place-items: center;
+    margin: 0 auto clamp(18px, 2vw, 26px);
+    border: 1px solid rgb(48 88 60 / 21%);
+    border-radius: 50%;
+    background: #e3ede4;
+    color: #30583c;
+    font-size: clamp(25px, 2.8vw, 32px);
+  }
+
+  .message h1 {
+    font: var(--study-type-hero);
+    letter-spacing: var(--study-hero-tracking);
+    text-wrap: balance;
+  }
+
+  .message em {
+    font: var(--study-type-hero-emphasis);
+    letter-spacing: var(--study-hero-emphasis-tracking);
+    line-height: inherit;
+  }
+
+  .message p {
+    max-width: 38ch;
+    margin: 16px auto 0;
+    color: var(--color-text-soft);
+    font-size: var(--study-section-lead-size);
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .preview-note {
+    margin-block-start: 28px;
+    color: var(--color-text-soft);
+    font-size: var(--study-fine-size);
+    line-height: var(--study-fine-line);
+  }
+
+  @media (max-width: 560px) {
+    .confirmation { min-block-size: 0; padding-block-start: 118px; }
+  }
+</style>

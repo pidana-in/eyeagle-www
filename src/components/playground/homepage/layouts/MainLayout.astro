@@ -1,0 +1,72 @@
+---
+import SiteHeader from "../../app/SiteHeader.astro";
+import SiteFooter from "../../app/SiteFooter.astro";
+import "../../study-theme.css";
+
+interface Props {
+  title?: string;
+  desc?: string;
+  bodyClass?: string;
+  heroOverlay?: boolean;
+}
+
+const { title = "Homepage canvas | EyEagle", desc = "", bodyClass = "", heroOverlay = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="description" content={desc} />
+    <title>{title} · Canvas</title>
+    <link rel="icon" href="/FavIcon.png" type="image/png" />
+    <link rel="preload" href="/playground/hero-assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/playground/hero-assets/faculty-glyphic-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class:list={["eyeagle-home-v3", "eyeagle-home-v4", "eyeagle-study-theme", bodyClass]}>
+    <SiteHeader heroOverlay={heroOverlay} />
+    <slot />
+    <SiteFooter />
+  </body>
+</html>
+<style>
+
+  :global(*), :global(*::before), :global(*::after) { box-sizing: border-box; }
+  :global(main a) { text-decoration: none; }
+
+  :global(html),
+  :global(body) {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100%;
+    background: #14171b;
+  }
+
+  :global(a) { color: inherit; text-decoration: none; }
+  :global(button) { margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  :global(img), :global(svg) { display: block; vertical-align: middle; }
+  :global(img) { max-width: 100%; height: auto; }
+  :global(h1), :global(h2), :global(h3), :global(p), :global(figure) { margin: 0; }
+  :global(ol), :global(ul) { margin: 0; padding: 0; list-style: none; }
+  :global(table) { border-collapse: collapse; }
+  :global(html) { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+  :global([hidden]) { display: none !important; }
+  :global(.sr-only) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+</style>
+<style is:global>
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--site-header-height) + 16px); }
+  body { min-height: 100%; overflow-x: hidden; background: var(--color-surface); color: var(--color-text); font-family: var(--type-font-family); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  [hidden] { display: none !important; }
+  summary::-webkit-details-marker { display: none; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  ::selection { background: var(--color-action); color: var(--color-on-action); }
+  article img { border-radius: 16px; }
+  .prose ul ul { list-style-type: circle; }
+  .prose blockquote { margin: 2rem 0; border: 0; border-radius: 16px; background: #fbebeb; padding: 1.5rem; color: #262626; font-style: normal; }
+  .prose blockquote p { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.75; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+</style>

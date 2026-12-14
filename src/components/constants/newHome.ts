@@ -1,4 +1,4 @@
-import HeroImage from "../../assets/NewHome/HomeImage.png";
+import HomeHeroImage from "../../assets/Home/home-bg.png";
 import Moment1 from "../../assets/NewHome/Moment1.png";
 import Moment2 from "../../assets/NewHome/Moment2.png";
 import Moment3 from "../../assets/NewHome/Moment3.png";
@@ -26,10 +26,31 @@ import HelpImageMobile from "../../assets/NewHome/HelpImageMobile.png";
 import testimonialImg from "../../assets/NewHome/Testimonial.png";
 
 export const heroContent = {
-  eyebrow: "Stop Today, Don’t Regret Tomorrow",
-  heading: ["Parents", "fall", "can", "destroy", "all"],
+  heading: ["Peace of mind", "start at home"],
   description:
-    "When an older parent is alone, small moments can turn serious fast. EyEagle reduces risk in the bathroom—and helps families respond quickly if something still goes wrong.",
+    "EyEagle helps families reduce bathroom fall risks, respond faster, and stay connected when loved ones need support.",
+  primaryCta: {
+    label: "Become a member",
+    href: "/plan/",
+  },
+  secondaryCta: {
+    label: "How it works",
+    href: "#how-it-works",
+  },
+  highlights: [
+    {
+      title: "Preventive",
+      description: "Identifies hidden risks",
+    },
+    {
+      title: "Responsive",
+      description: "Alerts loved ones faster",
+    },
+    {
+      title: "Trusted",
+      description: "Built around family care",
+    },
+  ],
 };
 
 // export const ctaButtons = [
@@ -46,7 +67,7 @@ export const heroContent = {
 // export const featureTicks = ["No cameras", "No complex setup"];
 
 export const heroData = {
-  img: HeroImage,
+  img: HomeHeroImage,
 };
 
 export const principles = [
@@ -151,6 +172,13 @@ export const bathroomKit = {
     "Expert safety audit, elder-first",
     "Premium, proven fall-prevention hardware",
     "Installed based on actual need (not a fixed kit size)",
+  ],
+  includedItems: [
+    "Grab bars",
+    "Anti-slip mats",
+    "Handrails",
+    "High-visibility anti-slip tape",
+    "and more",
   ],
   img: BathroomKitImage,
 };
@@ -307,7 +335,7 @@ export const ctaSection = {
     "Tell us about your family — who you’re thinking about, what worries you, and what life looks like right now. We’ll help you choose the gentlest, most effective way to make them safer without overwhelming anyone.",
   primaryCta: {
     label: "Get your kit today",
-    href: "https://shop.eyeagle.ai/",
+    href: "/plan/",
   },
   secondaryCta: {
     label: "Book a safety audit",

@@ -1,0 +1,26 @@
+---
+import styles from "./site-logo.module.css";
+
+interface Props {
+  inverse?: boolean;
+  compact?: boolean;
+  size?: "header" | "footer";
+}
+
+const { inverse = false, compact = false, size = "header" } = Astro.props;
+const tone = inverse ? "light" : "dark";
+---
+
+<span class={styles.logo} data-size={size} data-tone={tone} data-compact={compact || undefined}>
+  <span class={styles.wordmark}>
+    <img alt="" class={styles.shield} height="28" src={`/playground/navbar-assets/eyeagle-shield-${tone}.svg`} width="28" />
+    <img alt="EyEagle" class={styles.name} height="19" src={`/playground/navbar-assets/eyeagle-wordmark-${tone}.svg`} width="105" />
+  </span>
+  {!compact && <>
+    <span class={styles.divider} aria-hidden="true"></span>
+    <span class={styles.tagline}>
+      <span>Preventing Falls</span>
+      <span>Saving Lives</span>
+    </span>
+  </>}
+</span>

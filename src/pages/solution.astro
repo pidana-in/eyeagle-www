@@ -7,6 +7,8 @@ import BottomContextsSection from "../components/Manifesto/BottomSection.astro";
 import MainLayout from "../layouts/MainLayout.astro";
 import DesireSection from "../components/Home/DesireSection.astro";
 import desireImage from "../assets/Navbar/desireImage.png";
+import { Image } from "astro:assets";
+import heroImage from "../assets/Protection/Overall.png";
 import {descriptionButton,desireSection1} from "../components/constants/home";
 import WorldSafety from "../components/Manifesto/WorldSafety.astro";
 import Benifits from "../components/Manifesto/Benifits.astro";
@@ -19,6 +21,36 @@ const metaDesc =
 ---
 
 <MainLayout title={metaTitle} desc={metaDesc}>
+  <section class="solution-hero">
+    <div class="solution-hero-copy">
+      <div class="solution-hero-title">
+        <h1>A safer bathroom plan that just works</h1>
+      </div>
+      <div class="solution-hero-actions">
+        <p>
+          From audit to installation to emergency alerts, EyEagle turns bathroom
+          safety into a clear step-by-step system for your family.
+        </p>
+        <div>
+          <a href="/plan/" class="ey-button solution-hero-primary">
+            Choose your plan
+          </a>
+          <a href="#how-it-works" class="ey-button solution-hero-secondary">
+            See how it works
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="solution-hero-media">
+      <Image
+        src={heroImage}
+        alt="EyEagle bathroom safety setup"
+        class="solution-hero-image"
+        loading="eager"
+      />
+    </div>
+  </section>
   <!-- <HeroSection /> -->
   <!-- <BannerSection1 /> -->
   <!-- <ContextSection /> -->
@@ -31,3 +63,120 @@ const metaDesc =
     <DesireSection item={desireImage} desireSection1={desireSection1} descriptionButton={descriptionButton} className="mt-0 bg-white"/>
   </section>
 </MainLayout>
+
+<style>
+  .solution-hero {
+    overflow: hidden;
+    background: var(--ey-color-bg-default);
+    color: var(--ey-color-text-primary);
+    padding-top: calc(var(--ey-space-30) + var(--ey-space-2));
+  }
+
+  .solution-hero-copy {
+    display: grid;
+    width: min(100% - (var(--ey-page-padding-mobile) * 2), var(--ey-container-page));
+    margin-inline: auto;
+    gap: var(--ey-space-8);
+    padding-bottom: var(--ey-space-12);
+  }
+
+  .solution-hero-title {
+    border-left: 1px solid var(--ey-color-border-subtle);
+    padding-left: var(--ey-space-6);
+  }
+
+  .solution-hero h1 {
+    max-width: 42rem;
+    font-size: var(--ey-type-hero-size);
+    font-weight: var(--ey-font-semibold);
+    line-height: var(--ey-type-hero-line);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  .solution-hero-actions {
+    display: grid;
+    align-content: start;
+    gap: var(--ey-space-6);
+  }
+
+  .solution-hero-actions p {
+    max-width: 31rem;
+    color: var(--ey-color-text-secondary);
+    font-size: var(--ey-type-body-large-size);
+    font-weight: var(--ey-font-medium);
+    line-height: var(--ey-type-body-large-line);
+    letter-spacing: var(--ey-tracking-default);
+  }
+
+  .solution-hero-actions > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ey-space-3);
+  }
+
+  .solution-hero-primary {
+    background: var(--ey-color-bg-black);
+    color: var(--ey-color-text-inverse);
+    box-shadow: 0 1rem 2.5rem rgba(17, 24, 39, 0.18);
+  }
+
+  .solution-hero-secondary {
+    border-color: var(--ey-color-border-subtle);
+    background: var(--ey-color-bg-default);
+    color: var(--ey-color-text-primary);
+  }
+
+  .solution-hero-media {
+    position: relative;
+    height: clamp(18rem, 38vw, 34rem);
+    overflow: hidden;
+    background: var(--ey-color-bg-page);
+  }
+
+  .solution-hero-media::before {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 32%;
+    content: "";
+    background: linear-gradient(
+      180deg,
+      var(--ey-color-bg-default),
+      rgba(255, 255, 255, 0)
+    );
+    pointer-events: none;
+  }
+
+  .solution-hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  @media (min-width: 40rem) {
+    .solution-hero-actions > div {
+      flex-direction: row;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .solution-hero-copy {
+      width: min(100% - (var(--ey-page-padding-tablet) * 2), var(--ey-container-page));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .solution-hero {
+      padding-top: var(--ey-space-40);
+    }
+
+    .solution-hero-copy {
+      width: min(100% - (var(--ey-page-padding-desktop) * 2), var(--ey-container-page));
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: start;
+      padding-bottom: var(--ey-space-20);
+    }
+  }
+</style>

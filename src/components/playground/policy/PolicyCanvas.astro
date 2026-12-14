@@ -1,0 +1,107 @@
+---
+import { playgroundRoutes as routes } from "../routes";
+import MainLayout from "../homepage/layouts/MainLayout.astro";
+import "./policy-study.css";
+
+type PolicyListItem = string | { label: string; items: readonly string[] };
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  date: string;
+  overviewTitle: string;
+  highlights: readonly { question: string; answer: string }[];
+  documentTitle?: string;
+  introduction?: string;
+  numbered?: boolean;
+  sections: readonly {
+    id: string;
+    title: string;
+    blocks: readonly (string | readonly PolicyListItem[])[];
+    showContactLink?: boolean;
+  }[];
+}
+
+const {
+  title,
+  description,
+  heading,
+  date,
+  overviewTitle,
+  highlights,
+  documentTitle = "Full policy",
+  introduction,
+  numbered = true,
+  sections,
+} = Astro.props;
+---
+
+<MainLayout title={title} desc={description}>
+  <main class="policy study-paper-surface" id="main-content">
+    <div class="policy-wrap">
+      <header class="policy-header">
+        <h1>{heading}</h1>
+        <p class="policy-updated">{date}</p>
+      </header>
+
+      <section class="policy-overview" aria-labelledby="policy-overview-title">
+        <h2 id="policy-overview-title">{overviewTitle}</h2>
+        <div class="policy-highlights">
+          {highlights.map(({ question, answer }) => (
+            <div class="policy-highlight">
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div class="policy-layout">
+        <details class="policy-contents" open>
+          <summary>Policy contents</summary>
+          <nav aria-label="Policy contents">
+            <p aria-hidden="true">Policy contents</p>
+            <ul role="list">
+              {sections.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}
+            </ul>
+          </nav>
+        </details>
+
+        <article class="policy-text" aria-labelledby="full-policy">
+          <h2 id="full-policy" tabindex="-1">{documentTitle}</h2>
+          {introduction && <p class="policy-introduction">{introduction}</p>}
+
+          {sections.map(({ id, title, blocks, showContactLink }, index) => (
+            <section class="policy-section">
+              <h3 id={id} tabindex="-1">{numbered && `${index + 1}. `}{title}</h3>
+              {blocks.map((block) => typeof block === "string" ? <p>{block}</p> : (
+                <ul>
+                  {block.map((item) => typeof item === "string" ? <li>{item}</li> : (
+                    <li>
+                      {item.label}
+                      <ul>{item.items.map((text) => <li>{text}</li>)}</ul>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+              {showContactLink && <a class="policy-link" href={routes.contact}>Contact EyEagle <span aria-hidden="true">→</span></a>}
+            </section>
+          ))}
+        </article>
+      </div>
+    </div>
+  </main>
+</MainLayout>
+
+<script>
+  const contents = document.querySelector<HTMLDetailsElement>(".policy-contents");
+  const compactLayout = window.matchMedia("(max-width: 760px)");
+
+  if (contents) {
+    contents.open = !compactLayout.matches;
+    compactLayout.addEventListener("change", ({ matches }) => {
+      contents.open = !matches;
+    });
+  }
+</script>

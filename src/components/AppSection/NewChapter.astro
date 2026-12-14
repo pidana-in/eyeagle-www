@@ -16,25 +16,23 @@ const iosLink = HeroSectionData.ctaHref.ios;
 const chapterSection = Astro.props.chapterSection as ChapterSection;
 ---
 
-<section class="w-full py-16 lg:py-20">
-  <div class="xl:container mx-auto px-4 lg:px-12">
-    <div class="flex flex-col lg:flex-row gap-12 items-start lg:items-center">
+<section class="w-full py-16 lg:py-[200px]">
+  <div class="mx-auto max-w-[1120px] px-4 lg:px-0">
+    <div class="flex flex-col items-start gap-12 lg:flex-row lg:gap-20">
       <!-- LEFT -->
       <div class="w-full lg:w-1/2">
-        <h2
-          class="text-[32px] leading-10 lg:text-[48px] font-bold lg:leading-[56px]"
-        >
+        <h2 class="ey-type-home-section">
           {chapterSection.title.line1}
           <br class="hidden md:block" />
           {chapterSection.title.line2}
         </h2>
 
-        <p class="mt-5 text-lg leading-7 font-medium">
+        <p class="ey-type-body-large mt-5">
           {chapterSection.description}
         </p>
 
         <a
-          class="app-download-btn inline-block mt-10 bg-[#CC0000] text-white px-6 py-4 rounded-full text-xl leading-7 font-semibold shadow-md hover:bg-red-600 transition"
+          class="app-download-btn ey-type-home-button mt-10 inline-block rounded-full bg-[#CC0000] px-6 py-4 text-white shadow-[0_6px_12px_rgba(0,0,0,0.08)] transition hover:bg-[#b80000]"
           href="#"
           target="_blank"
           rel="noopener noreferrer"
@@ -45,18 +43,18 @@ const chapterSection = Astro.props.chapterSection as ChapterSection;
 
       <!-- RIGHT -->
       <div
-        class="w-full lg:w-1/2 overflow-hidden h-[240px] md:h-[360px] relative"
+        class="relative h-[255px] w-full overflow-hidden lg:w-1/2"
       >
         <div
           id="scrollContainer"
-          class="space-y-3 md:space-y-5 px-2 md:px-4 transition-transform duration-700 ease-in-out"
+          class="space-y-5 transition-transform duration-700 ease-in-out"
         >
           {
             [...chapterSection.scenarios, ...chapterSection.scenarios].map(
               (item: string, index: number) => (
                 <p
                   data-index={index}
-                  class="text-xl md:text-2xl leading-10 font-medium transition-all duration-500 ease-in-out opacity-10 text-black"
+                  class="ey-type-heading-medium text-black opacity-10 transition-all duration-500 ease-in-out"
                 >
                   {item}
                 </p>

@@ -15,39 +15,31 @@ interface NestSection {
 const nestSection = Astro.props.nestSection as NestSection;
 ---
 
-<section class="w-full py-[120px] lg:py-24">
+<section class="w-full overflow-hidden py-16 md:py-[120px]">
   <div>
     <!-- TOP -->
-    <div class="grid lg:grid-cols-2 gap-10 xl:container px-4 lg:px-12">
+    <div class="mx-auto grid max-w-[1120px] gap-10 px-4 lg:grid-cols-2 lg:gap-20 lg:px-0">
       <!-- LEFT -->
-      <h2
-        class="text-[32px] leading-10 md:text-5xl font-bold md:leading-[56px]"
-      >
-        {nestSection.title.line1}
-        <br />
+      <h2 class="ey-type-home-section">
+        {nestSection.title.line1}{" "}
         <span class="text-[#CC0000]">{nestSection.title.red1}</span>
         <br />
-        {nestSection.title.line2}
-        <br />
+        {nestSection.title.line2}{" "}
         <span class="text-[#CC0000]">{nestSection.title.red2}</span>
       </h2>
 
       <!-- RIGHT -->
-      <div class="text-base md:text-lg leading-7 space-y-10">
+      <div class="ey-type-body-large space-y-10">
         {nestSection.description.map((text: string) => <p set:html={text} />)}
       </div>
     </div>
 
     <!-- CAROUSEL (ALL DEVICES) -->
-    <div class="lg:mt-40 mt-20 overflow-hidden carousel flex justify-center">
-      <div class="flex gap-6 w-max scroll-track">
+    <div class="mx-auto mt-20 max-w-[1120px] overflow-visible">
+      <div class="flex w-max gap-[22px]">
         {
-          [
-            ...nestSection.images,
-            ...nestSection.images,
-            ...nestSection.images,
-          ].map((img: any, i: number) => (
-            <div class="w-[220px] md:w-[320px] lg:w-[340px] h-[290px] md:h-[440px] lg:h-[458px] flex-shrink-0 rounded-[20px] overflow-hidden">
+          nestSection.images.map((img: any, i: number) => (
+            <div class="h-[290px] w-[220px] flex-shrink-0 overflow-hidden rounded-[12px] md:h-[458px] md:w-[341px]">
               <Image
                 src={img}
                 alt={`image ${i}`}
@@ -60,38 +52,3 @@ const nestSection = Astro.props.nestSection as NestSection;
     </div>
   </div>
 </section>
-
-<style>
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scroll-track {
-    animation: scroll 25s linear infinite;
-    animation-play-state: paused; /* default = stopped */
-  }
-
-  .carousel:hover .scroll-track {
-    animation-play-state: running; /* start on hover */
-  }
-
-  @keyframes scroll {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-33.333%);
-    }
-  }
-  .scroll-track {
-    display: flex;
-    gap: 24px;
-    width: max-content;
-    animation: scroll 25s linear infinite;
-    animation-play-state: paused;
-    will-change: transform;
-  }
-</style>

@@ -5,7 +5,18 @@ import type { ImageMetadata } from "astro";
 type HeroContent = {
   heading: string[];
   description: string;
-  eyebrow: string;
+  primaryCta: {
+    label: string;
+    href: string;
+  };
+  secondaryCta: {
+    label: string;
+    href: string;
+  };
+  highlights: {
+    title: string;
+    description: string;
+  }[];
 };
 
 type HeroData = {
@@ -20,53 +31,124 @@ interface Props {
 const { heroContent, heroData } = Astro.props as Props;
 ---
 
-<section class="py-12 md:py-16 lg:pt-[200px] 2xl:container">
-  <div class="mx-auto max-w-[1200px] text-center">
-    <div class="max-w-[960px] mx-auto px-4">
-      <div
-        class="inline-flex py-1.5 px-3 sm:py-2 sm:px-4 rounded-full bg-[#FBEBEB]"
-      >
-        <p class="text-[#CC0000] text-sm sm:text-base md:text-lg font-bold">
-          {heroContent.eyebrow}
-        </p>
-      </div>
-      <h1
-        class="mt-7 text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold leading-tight md:leading-[80px]"
-      >
-        {heroContent.heading[0]}
-        <span class="text-[#CC0000]">{heroContent.heading[1]}</span>
-        {heroContent.heading[2]}
-        <br class="md:hidden" />
-        <span class="text-[#CC0000]">{heroContent.heading[3]}</span>
-        {heroContent.heading[4]}
-      </h1>
-      <p class="mt-4 md:mt-6 text-gray-600 text-base md:text-lg">
-        {heroContent.description}
-      </p>
-    </div>
-    <div class="mt-8 md:mt-14">
-      <a
-        href="https://shop.eyeagle.ai/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <button
-          class="px-6 sm:px-10 md:px-14 py-3 md:py-4 text-base md:text-xl font-bold bg-[#CC0000] text-white rounded-full"
-        >
-          Act Now
-        </button>
-      </a>
-      <p class="text-gray-600 font-semibold mt-4 text-sm md:text-base">
-        Make their home fall proof
-      </p>
-    </div>
-  </div>
-  <div class="mt-10 md:mt-16">
+<section class="relative min-h-[720px] overflow-hidden bg-black lg:min-h-[844px]">
+  <div class="absolute inset-0">
     <Image
       src={heroData.img}
-      alt="Elderly person fallen at home"
-      class="w-full h-auto object-cover"
+      alt="Family spending time safely at home"
+      class="hero-media h-full w-full object-cover"
       loading="eager"
     />
+    <div
+      class="absolute inset-0 bg-[linear-gradient(96deg,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.46)_46%,rgba(0,0,0,0.16)_100%)]"
+    >
+    </div>
+  </div>
+  <div
+    class="relative z-10 mx-auto flex min-h-[720px] w-full max-w-[1440px] flex-col justify-end px-[var(--ey-space-5)] pb-[var(--ey-space-12)] pt-[calc(var(--ey-space-30)+var(--ey-space-2))] text-white md:px-[var(--ey-space-10)] lg:min-h-[844px] lg:px-[var(--ey-space-20)] lg:pb-[var(--ey-space-20)]"
+  >
+    <div class="flex w-full max-w-[700px] flex-col gap-[var(--ey-space-12)] md:gap-[var(--ey-space-20)]">
+      <div class="hero-copy flex flex-col gap-[var(--ey-space-8)]">
+        <div class="flex flex-col gap-[var(--ey-space-5)]">
+          <h1 class="ey-type-home-hero ey-text-inverse">
+            {heroContent.heading[0]}
+            <br />
+            {heroContent.heading[1]}
+          </h1>
+          <p class="ey-type-home-intro ey-text-inverse max-w-[560px]">
+            {heroContent.description}
+          </p>
+        </div>
+        <div class="hero-actions flex flex-col gap-[var(--ey-space-3)] sm:flex-row">
+          <a
+            href={heroContent.primaryCta.href}
+            class="ey-button ey-type-home-button ey-button-primary"
+          >
+            {heroContent.primaryCta.label}
+          </a>
+          <a
+            href={heroContent.secondaryCta.href}
+            class="ey-button ey-type-home-button border-transparent bg-white/10 text-white backdrop-blur-md hover:bg-white/15"
+          >
+            {heroContent.secondaryCta.label}
+          </a>
+        </div>
+      </div>
+      <div class="hero-highlights flex flex-col gap-[var(--ey-space-5)] sm:flex-row sm:items-center sm:gap-[var(--ey-space-6)]">
+        {
+          heroContent.highlights.map((item, index) => (
+            <>
+              <div class="min-w-0">
+                <p class="ey-type-body ey-weight-semibold ey-text-inverse">
+                  {item.title}
+                </p>
+                <p class="ey-type-body ey-weight-regular ey-text-inverse-muted opacity-70">
+                  {item.description}
+                </p>
+              </div>
+              {index < heroContent.highlights.length - 1 && (
+                <div class="hidden h-12 w-px bg-white/20 sm:block" />
+              )}
+            </>
+          ))
+        }
+      </div>
+    </div>
   </div>
 </section>
+
+<style>
+  .hero-media {
+    animation: hero-media-in 1600ms var(--ey-ease-standard) both;
+    transform-origin: center;
+  }
+
+  .hero-copy,
+  .hero-actions,
+  .hero-highlights {
+    opacity: 0;
+    transform: translate3d(0, var(--ey-space-4), 0);
+    animation: hero-content-in 1000ms var(--ey-ease-standard) both;
+  }
+
+  .hero-copy {
+    animation-delay: 220ms;
+  }
+
+  .hero-actions {
+    animation-delay: 520ms;
+  }
+
+  .hero-highlights {
+    animation-delay: 780ms;
+  }
+
+  @keyframes hero-media-in {
+    from {
+      opacity: 0.86;
+      transform: scale(1.035);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes hero-content-in {
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media,
+    .hero-copy,
+    .hero-actions,
+    .hero-highlights {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
+</style>
