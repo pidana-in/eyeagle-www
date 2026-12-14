@@ -27,6 +27,7 @@ const previewRoutes = {
 const publicRoutes = {
   home: "/",
   app: "/app",
+  membership: "/membership",
   nri: "/for-nris",
   blog: "/blog",
   articles: "/blogs",

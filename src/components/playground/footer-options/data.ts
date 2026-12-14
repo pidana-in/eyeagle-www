@@ -4,7 +4,7 @@ export function getGroups(preview: boolean) {
   const routes = getSiteRoutes(preview);
   return [
     { label: "Explore", links: [
-      { label: "Membership", href: routes.store },
+      { label: "Membership", href: routes.membership },
       { label: "App", href: routes.app },
       { label: "Bathroom Protection", href: "/protection" },
     ] },
