@@ -2,7 +2,6 @@
 import { playgroundRoutes as routes } from "../../components/playground/routes";
 import MainLayout from "../../components/playground/homepage/layouts/MainLayout.astro";
 import ButtonLink from "../../components/playground/homepage/components/HomeV3/ButtonLink.astro";
-import ArtworkPicker from "../../components/playground/ArtworkPicker.astro";
 import FAQSection from "../../components/playground/app/FAQSection.astro";
 import MembershipArtwork from "../../components/playground/membership/MembershipArtwork.astro";
 import MembershipAppProof from "../../components/playground/membership/MembershipAppProof.astro";
@@ -18,7 +17,7 @@ const artworkOptions = [
   { value: "option-4", label: "Option 4", title: "Golden-hour lighting across the full image set" },
 ] as const;
 const requestedArtwork = Astro.url.searchParams.get("images");
-const artworkMode = artworkOptions.find(({ value }) => value === requestedArtwork)?.value ?? "none";
+const artworkMode = artworkOptions.find(({ value }) => value === requestedArtwork)?.value ?? "option-4";
 
 const membershipIncludes = [
   { title: "Installed home devices", href: "#home-devices", description: "Raise an SOS and sound an alarm that people nearby can hear." },
@@ -173,7 +172,6 @@ const featureSections = [
   desc="EyEagle Membership connects parents living alone in India with a home SOS system, alerts for their trusted contacts and a 24/7 professional response team."
 >
   <main class:list={[styles.main, "study-paper-surface"]} id="main-content" data-membership-art={artworkMode}>
-    <ArtworkPicker mode={artworkMode} options={artworkOptions} label="Membership study imagery" artworkAttribute="data-membership-art" />
     <section class={styles.hero} aria-labelledby="membership-title">
       <div class={styles.heroCopy} data-reveal>
         <p class={styles.eyebrow}>Membership</p>

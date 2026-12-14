@@ -1,12 +1,5 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import Blogs from "../components/Home/Blogs.astro";
-const metaTitle = "Blog | EyEagle";
-const metaDesc = "Read the latest article on EyEagle's blog.";
+import BlogIndex from "../components/site-v4/BlogIndex.astro";
 ---
 
-<MainLayout title="blogs" title={metaTitle} desc={metaDesc}>
-  <section class="2xl:container lg:mt-8 lg:px-20">
-  <Blogs />
-  </section>
-</MainLayout>
+<BlogIndex preview={false} />

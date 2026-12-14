@@ -1,0 +1,190 @@
+---
+import { getSiteRoutes } from "../playground/routes";
+import { Image } from "astro:assets";
+import MainLayout from "../playground/homepage/layouts/MainLayout.astro";
+import ButtonLink from "../playground/homepage/components/HomeV3/ButtonLink.astro";
+import arrowIcon from "../playground/app/assets/arrow-up-right.svg";
+import styles from "../playground/our-story/our-story-study.module.css";
+
+import nanijiPhoto from "../playground/our-story/assets/naniji.webp";
+import ajayPhoto from "../playground/our-story/assets/ajay.webp";
+import abhinavPhoto from "../playground/our-story/assets/abhinav.webp";
+import gauravPhoto from "../playground/our-story/assets/gaurav.webp";
+import vaibhavPhoto from "../playground/our-story/assets/vaibhav.webp";
+
+interface Props {
+  preview?: boolean;
+}
+
+const { preview = true } = Astro.props;
+const routes = getSiteRoutes(preview);
+
+const beliefs = [
+  { title: "Independence", description: "Support should help people keep living life on their terms." },
+  { title: "Dignity", description: "Safety shouldn’t make home feel clinical or intrusive." },
+  { title: "Response", description: "Technology matters most when it helps the right people act." },
+] as const;
+
+const team = [
+  {
+    name: "Ajay Sharma",
+    role: "Co-Founder",
+    photo: ajayPhoto,
+    detail: "Building support that protects independence without asking parents to give it up.",
+    affiliations: ["Edelweiss", "Mango Town", "IIT BHU", "IIM Ahmedabad"],
+  },
+  {
+    name: "Abhinav Kushwaha",
+    role: "Co-Founder",
+    photo: abhinavPhoto,
+    detail: "Connecting families clearly while respecting the privacy of the people they care for.",
+    affiliations: ["Ipsator", "PhonePe", "BlueJeans by Verizon", "Flipkart", "IIT BHU"],
+  },
+  {
+    name: "Gaurav Kumar",
+    role: "Co-Founder",
+    photo: gauravPhoto,
+    detail: "Making installation, testing and every response path dependable in real homes.",
+    affiliations: ["Ipsator", "Nomura", "Unoona", "IIT BHU"],
+  },
+  {
+    name: "Vaibhav Saxena",
+    role: "Co-Founder",
+    photo: vaibhavPhoto,
+    detail: "Designing calm, practical support around the routines and choices of older adults.",
+    affiliations: ["Ipsator", "IIT BHU"],
+  },
+] as const;
+---
+
+<MainLayout
+  preview={preview}
+  title="Our Story | EyEagle"
+  desc="The personal story, beliefs and people behind EyEagle."
+>
+  <main class:list={[styles.main, "study-paper-surface"]} id="main-content">
+    <section class={styles.intro} aria-labelledby="story-title">
+      <div class={styles.introVisual} aria-hidden="true"></div>
+      <div class:list={[styles.wrap, styles.introCopy]} data-reveal>
+        <p class={styles.eyebrow}>Our story</p>
+        <h1 id="story-title">Built from something <em>personal.</em></h1>
+        <p class={styles.heroDescription}>EyEagle began with a loss in our own family, a belief that ageing shouldn’t mean giving up independence.</p>
+      </div>
+    </section>
+
+    <div class={styles.editorial}>
+      <div class:list={[styles.spread, styles.story]}>
+        <section class={styles.origin} aria-labelledby="naniji-title">
+          <h2 id="naniji-title">It started with Naniji.</h2>
+          <div class={styles.storyCopy}>
+            <p>Our Naniji, Savitri Devi Sharma, was widowed at just 24. She moved from Rajasthan to Kolkata and raised five children, building a life defined by courage, resilience and an unmistakable joy.</p>
+            <p class={styles.emphasis}>Years later, we lost her following a fall in the bathroom.</p>
+            <p>That loss changed the way we thought about safety at home. It showed us that protecting someone should not begin after their independence has already been taken away.</p>
+            <p>EyEagle began in Naniji’s memory—with a determination to make support easier to reach while preserving the dignity she lived with throughout her life.</p>
+          </div>
+        </section>
+
+        <Image
+          src={nanijiPhoto}
+          alt="A framed family photograph of Savitri Devi Sharma"
+          class={styles.storyPhoto}
+          widths={[320, 550, 780, 1100]}
+          sizes="(max-width: 374px) calc(100vw - 44px), (max-width: 760px) 330px, (max-width: 900px) 40vw, 360px"
+        />
+
+        <section class:list={[styles.spread, styles.changed]} aria-labelledby="changed-title">
+          <header class={styles.sectionHead}>
+            <p class={styles.eyebrow}>What it changed</p>
+            <h2 id="changed-title"><span>We started with falls.</span> <span>We found a bigger problem.</span></h2>
+          </header>
+          <div class={styles.storyCopy}>
+            <p>A fall showed us the risk. But building EyEagle showed us something larger: families don’t only need to know that something happened.</p>
+            <p>They need a clear way to respond when they can’t be there themselves.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class={styles.beliefs} aria-labelledby="beliefs-title">
+        <header class:list={[styles.spread, styles.beliefsHeading]}>
+          <div class={styles.sectionHead}>
+            <p class={styles.eyebrow}>What we believe</p>
+            <h2 id="beliefs-title">Independence is worth protecting.</h2>
+          </div>
+          <p class={styles.sectionDescription}>Most safety products stop at the alert. We wanted to think about everything that needs to happen after it.</p>
+        </header>
+        <div class={styles.beliefsList}>
+          {beliefs.map((belief) => (
+            <article class={styles.belief}>
+              <h3>{belief.title}</h3>
+              <p>{belief.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="leadership-title">
+        <header class={styles.sectionHead}>
+          <p class={styles.eyebrow}>Leadership</p>
+          <h2 id="leadership-title">The people building EyEagle.</h2>
+        </header>
+        <div class={styles.teamList}>
+          {team.map((member) => (
+            <article class={styles.teamMember}>
+              <Image
+                src={member.photo}
+                alt=""
+                class={styles.teamPortrait}
+                widths={[112, 176, 240, 352, 480]}
+                sizes="(max-width: 520px) 104px, (max-width: 900px) 144px, (max-width: 1467px) 12vw, 176px"
+              />
+              <div class={styles.teamBio}>
+                <div class={styles.teamIdentity}>
+                  <h3>{member.name}</h3>
+                  <p>{member.role}</p>
+                </div>
+                <div class={styles.teamDetail}>
+                  <p class={styles.teamLabel}>What they focus on</p>
+                  <p>{member.detail}</p>
+                </div>
+                <div class={styles.teamDetail}>
+                  <p class={styles.teamLabel}>Experience across</p>
+                  <p>{member.affiliations.join(", ")}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class:list={[styles.spread, styles.closing]} aria-labelledby="closing-title">
+        <div class={styles.sectionHead}>
+          <h2 id="closing-title">We’re building a better way to be there.</h2>
+          <p class={styles.sectionDescription}>For parents who want to keep living independently. And families who want to support them, wherever they are.</p>
+        </div>
+        <div class={styles.actions}>
+          <ButtonLink class={styles.primaryAction} href={routes.store} size="large">Get EyEagle <img alt="" src={arrowIcon.src} width="20" height="20" /></ButtonLink>
+          <ButtonLink class={styles.secondaryAction} href={`${routes.app}#download`} size="large" variant="inverse">Get App <img alt="" src={arrowIcon.src} width="20" height="20" /></ButtonLink>
+        </div>
+      </section>
+    </div>
+  </main>
+</MainLayout>
+
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (!reducedMotion.matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.removeAttribute("data-reveal-pending");
+        observer.unobserve(target);
+      }
+    }, { threshold: 0.1 });
+
+    for (const element of document.querySelectorAll("#main-content [data-reveal]")) {
+      element.setAttribute("data-reveal-pending", "");
+      observer.observe(element);
+    }
+  }
+</script>

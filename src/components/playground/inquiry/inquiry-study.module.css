@@ -306,6 +306,9 @@
   line-height: var(--study-fine-line);
 }
 
+.error a { text-decoration: underline; }
+.confirmation p { margin-block-start: 8px; }
+
 @media (hover: hover) {
   .back:hover { color: var(--color-text); text-decoration: underline; }
   .option:not(:has(:checked)):hover { background: var(--study-paper); }

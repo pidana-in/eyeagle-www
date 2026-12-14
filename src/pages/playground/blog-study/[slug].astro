@@ -1,84 +1,10 @@
 ---
-import { getEntry, render } from "astro:content";
-import MainLayout from "../../../components/playground/homepage/layouts/MainLayout.astro";
-import ArticleBody from "../../../components/playground/blog/ArticleBody.astro";
-import ArticleShare from "../../../components/playground/blog/ArticleShare.astro";
-import styles from "../../../components/playground/blog/article-study.module.css";
+import { getEntry } from "astro:content";
+import BlogArticle from "../../../components/site-v4/BlogArticle.astro";
 
-const blogHref = "/playground/blog-study";
 const { slug } = Astro.params;
 const entry = slug ? await getEntry("blogs", slug) : undefined;
 if (!entry) return new Response("Article not found", { status: 404 });
-
-const { Content, headings } = await render(entry);
-const { title: originalTitle, description, category, author, authorRole, date } = entry.data;
-const title = originalTitle.replace(/\s*\|\s*EyEagle\s*$/i, "");
-const normalizeTitle = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-const firstHeading = headings[0];
-const repeatedTitle = firstHeading?.depth === 1 &&
-  /^\s*<h1[\s>]/i.test(entry.rendered?.html ?? "") &&
-  normalizeTitle(firstHeading.text) === normalizeTitle(title) ? firstHeading : undefined;
-const sections = headings.filter((heading) => heading.depth <= 2 && heading !== repeatedTitle);
-const published = new Intl.DateTimeFormat("en-IN", { dateStyle: "long", timeZone: "UTC" }).format(date);
-const articleUrl = new URL(`/blogs/${entry.id}`, Astro.site ?? "https://eyeagle.ai").href;
 ---
 
-<MainLayout title={`${title} | EyEagle`} desc={description ?? ""}>
-  <main id="main-content" class:list={[styles.page, "study-paper-surface"]} data-paper="light">
-    <article aria-labelledby="article-title">
-      <header class={styles.opening}>
-        <div class:list={[styles.wrap, styles.masthead]}>
-          <div class={styles.heading}>
-            <div class={styles.breadcrumb}>
-              <a href={blogHref}>Blog</a>
-              {category !== "Blog" && <><span aria-hidden="true">/</span><span>{category}</span></>}
-            </div>
-            <h1 id="article-title">
-              {repeatedTitle && repeatedTitle.slug !== "article-title" && <span id={repeatedTitle.slug} aria-hidden="true"></span>}
-              {title}
-            </h1>
-            {description && <p class={styles.standfirst}>{description}</p>}
-
-            <div class={styles.byline}>
-              <p><strong>{author}</strong>{authorRole && <span>{authorRole}</span>}</p>
-              <time datetime={date.toISOString()}>{published}</time>
-            </div>
-
-            <ArticleShare articleUrl={articleUrl} title={title} />
-          </div>
-
-          <div class={styles.cover} aria-hidden="true"></div>
-        </div>
-      </header>
-
-      <div class:list={[styles.wrap, styles.reading]}>
-        {sections.length > 1 && (
-          <aside class={styles.readingAside}>
-            <details class={styles.contents} data-article-contents>
-              <summary>In this article</summary>
-              <nav aria-label="In this article">
-                <ol>
-                  {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
-                </ol>
-              </nav>
-            </details>
-            <div class={styles.sidebarShare}>
-              <p>Share article</p>
-              <ArticleShare articleUrl={articleUrl} title={title} />
-            </div>
-          </aside>
-        )}
-        <div class={styles.prose}>
-          <ArticleBody omitLeadingTitle={Boolean(repeatedTitle)}><Content /></ArticleBody>
-          <div class={styles.articleEnd}><a href={blogHref}>← All stories</a></div>
-        </div>
-      </div>
-    </article>
-  </main>
-</MainLayout>
-
-<script>
-  const contents = document.querySelector<HTMLDetailsElement>("[data-article-contents]");
-
-  if (contents && window.matchMedia("(min-width: 901px)").matches) contents.open = true;
-</script>
+<BlogArticle entry={entry} />

@@ -1,0 +1,177 @@
+---
+import { getSiteRoutes } from "../playground/routes";
+import MainLayout from "../playground/homepage/layouts/MainLayout.astro";
+import ButtonLink from "../playground/homepage/components/HomeV3/ButtonLink.astro";
+import StudyArtwork from "../playground/app/StudyArtwork.astro";
+import FAQSection from "../playground/app/FAQSection.astro";
+import { artworkOptions } from "../playground/app/artwork-options";
+import { stores } from "../constants/app";
+import styles from "../playground/app/app-study.module.css";
+
+import arrowIcon from "../playground/app/assets/arrow-up-right.svg";
+
+interface Props {
+  preview?: boolean;
+}
+
+const { preview = true } = Astro.props;
+const routes = getSiteRoutes(preview);
+
+const downloadStores = preview ? stores.filter(({ type }) => type === "ios") : stores;
+const requestedArtwork = preview ? Astro.url.searchParams.get("images") : null;
+const artworkMode = artworkOptions.find(({ value }) => value === requestedArtwork)?.value ?? "option-3";
+const overview = [
+  {
+    label: "Device alerts",
+    title: "Know right away.",
+    description: "Receive an emergency alert when the EyEagle device is triggered.",
+    artwork: "alert",
+    alt: "An example alert for an SOS triggered by the EyEagle device at home.",
+  },
+  {
+    label: "Your Nest",
+    title: "See who’s responding.",
+    description: "Know who has seen the SOS, who’s on the way and who can’t attend.",
+    artwork: "responders",
+    alt: "Example Nest status list. Asha is on the way, Ravi has seen the alert, and Sana has been alerted.",
+  },
+  {
+    label: "Response team",
+    title: "We step in when needed.",
+    description: "If no one responds, the EyEagle Response Team steps in and helps coordinate what happens next.",
+    artwork: "team",
+    alt: "Example updates show the SOS being received and the response team coordinating help.",
+  },
+] as const;
+
+const featureSections = [
+  {
+    id: "app-sos",
+    headingId: "sos-title",
+    label: "SOS from app",
+    headline: ["Ask for help.", "Wherever you are."],
+    description: "Send an SOS directly from the Nest app when the EyEagle button isn’t nearby.",
+    artwork: "location",
+    alt: "A location pin over a neighborhood with a message confirming that the location is visible to your Nest.",
+    cards: [
+      { title: "One-tap SOS", description: "Ask for help directly from your phone.", artwork: "oneTap", alt: "The Send SOS control in the Nest app." },
+      { title: "Share your location", description: "Let responders know where help is needed.", artwork: "pin", alt: "A map showing the location attached to an SOS." },
+      { title: "Alert your Nest", description: "Family and trusted responders are notified together.", artwork: "nest", alt: "Example notification confirming that Asha, Ravi and Sana were alerted." },
+    ],
+  },
+  {
+    id: "app-documents",
+    headingId: "documents-title",
+    label: "Health & documents",
+    headline: ["Everything important.", "Ready."],
+    description: "Keep essential health, insurance and identity information together in Nest, so it’s available when it’s needed.",
+    artwork: "records",
+    alt: "A Nest phone screen brings health, insurance and documents together in one place.",
+    cards: [
+      { title: "Health", description: "Health conditions, allergies, medications and other important medical information.", artwork: "health", alt: "An example medical profile with an allergy and medication list." },
+      { title: "Insurance", description: "Keep health insurance details ready when hospital care is needed.", artwork: "insurance", alt: "An example health insurance card with a masked policy number." },
+      { title: "Documents", description: "Keep Aadhaar, medical records and admission-related documents together.", artwork: "documents", alt: "An example of identity and medical record PDFs saved in Nest." },
+    ],
+  },
+] as const;
+const faqs = [
+  { question: "Does Nest only work with the EyEagle device?", answer: "No. Nest receives SOS alerts from the EyEagle device, and an SOS can also be raised directly from the app." },
+  { question: "Who receives an SOS?", answer: "The family members, neighbours and other trusted responders added to your Nest receive the alert together." },
+  { question: "What if nobody responds?", answer: "For eligible memberships, the EyEagle Response Team takes ownership of an unanswered alert and helps coordinate the next steps." },
+  { question: "Will I know who is responding?", answer: "Yes. Nest shows who has seen the alert, who has accepted it and who is on the way, so the family has one clear view of the response." },
+  { question: "Do SOS alerts work on Silent or Do Not Disturb?", answer: "Nest can deliver critical alerts through Silent and Do Not Disturb when the required notification permissions are enabled on the phone." },
+  { question: "Can someone send an SOS when they’re away from home?", answer: "Yes. An SOS can be raised from the Nest app and the phone’s location can be shared with responders when location access is enabled." },
+  { question: "What information can I keep in Nest?", answer: "You can keep key health conditions, allergies, medications, insurance information, identity documents and medical records together." },
+  { question: "Can I speak to a doctor through Nest?", answer: "Yes. Eligible members can use Nest to speak with an on-call doctor and connect with specialist support when needed." },
+] as const;
+---
+
+<MainLayout preview={preview} title="Nest App | EyEagle" desc="Nest keeps family, trusted responders and essential information connected when an EyEagle SOS is raised." bodyClass="eyeagle-app-study">
+  <main class:list={[styles.main, "study-paper-surface"]} id="main-content" data-app-art={artworkMode}>
+    <section class={styles.hero} aria-labelledby="app-title">
+      <div class={styles.heroCopy}>
+        <p class={styles.eyebrow}>EyEagle App</p>
+        <h1 id="app-title">Your family, connected <em>when it matters.</em></h1>
+        <p class={styles.heroText}>From an SOS to the people responding, Nest keeps everyone connected to what’s happening.</p>
+        <ButtonLink href="#download" size="large" class={styles.heroButton}>Download App <img src={arrowIcon.src} alt="" /></ButtonLink>
+      </div>
+      <div class={styles.heroMedia}>
+        <StudyArtwork kind="hero" label="The Nest app with an SOS notification from home and a responder on the way." />
+      </div>
+    </section>
+
+    <section class={styles.overview} id="app-overview" aria-labelledby="overview-title">
+      <header class={styles.sectionHeading}>
+        <h2 id="overview-title">From alert to response.</h2>
+      </header>
+      <div class={styles.overviewGrid}>
+        {overview.map(({ label, title, description, artwork, alt }) => (
+          <article class:list={[styles.overviewCard, styles[artwork]]} data-reveal>
+            <div class={styles.overviewCopy}>
+              <p class={styles.eyebrow}>{label}</p>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
+            <div class={styles.overviewMedia}>
+              <StudyArtwork kind={artwork} label={alt} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {featureSections.map(({ id, headingId, label, headline: [firstLine, secondLine], description, artwork, alt, cards }) => (
+      <section class={styles.featureSection} id={id} aria-labelledby={headingId}>
+        <div class:list={[styles.featureBanner, styles[artwork]]} data-reveal>
+          <header class={styles.featureIntro}>
+            <p class={styles.eyebrow}>{label}</p>
+            <h2 id={headingId}>{firstLine} <br />{secondLine}</h2>
+            <p>{description}</p>
+          </header>
+          <div class={styles.featureMedia}><StudyArtwork kind={artwork} label={alt} /></div>
+        </div>
+        <div class={styles.featureGrid}>
+          {cards.map(({ title, description, artwork, alt }) => (
+            <article class={styles.featureCard} data-reveal>
+              <div class={styles.featureCardMedia}><StudyArtwork kind={artwork} label={alt} /></div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class={styles.download} id="download" aria-labelledby="download-title">
+      <div class={styles.downloadPanel} data-reveal>
+        <div class={styles.downloadCopy}>
+          <h2 id="download-title">Everything around them, connected.</h2>
+          <p>Nest brings alerts, response, important information and support together in one place.</p>
+          <div class={styles.actions}>
+            <ButtonLink class={styles.downloadPrimary} href={routes.store} size="large">Get EyEagle <img src={arrowIcon.src} alt="" /></ButtonLink>
+            {downloadStores.map(({ href, alt }) => (
+              <ButtonLink class={styles.downloadSecondary} href={href} size="large" target="_blank" rel="noopener noreferrer" variant="inverse">{preview ? "Get App" : alt}</ButtonLink>
+            ))}
+          </div>
+        </div>
+        <div class={styles.downloadMedia}><StudyArtwork kind="download" label="Nest, the EyEagle app." /></div>
+      </div>
+    </section>
+
+    <FAQSection eyebrow="EyEagle Membership" class={styles.faq} items={faqs} />
+  </main>
+</MainLayout>
+
+<script>
+  const revealElements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) revealElements.forEach((element) => element.dataset.visible = "true");
+  else {
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      (entry.target as HTMLElement).dataset.visible = "true";
+      observer.unobserve(entry.target);
+    }), { rootMargin: "0px 0px -8%", threshold: 0.08 });
+    revealElements.forEach((element) => observer.observe(element));
+    document.querySelector("main")?.setAttribute("data-reveal-ready", "");
+  }
+</script>

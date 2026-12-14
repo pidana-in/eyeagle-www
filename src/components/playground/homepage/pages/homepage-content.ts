@@ -56,6 +56,13 @@ export const membershipGroups = [
   ] },
 ] as const;
 
+export const membershipSummaries = {
+  "A Ready Home": "Equipment, installation and regular safety checks",
+  "A Connected Circle": "A shared response plan for family and caregivers",
+  "Human Support": "Monthly wellbeing check-ins for your parent",
+  "Emergency Response": "24/7 coordination with doctors, ambulances and local help",
+} satisfies Record<(typeof membershipGroups)[number]["label"], string>;
+
 export const bathroomSteps = [
   ["Assess the Bathroom", "We review access, movement, flooring, lighting and fixtures."],
   ["Recommend What Matters", "Improvements are based on your parent, their routine and their bathroom."],

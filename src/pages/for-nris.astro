@@ -2,7 +2,8 @@
 import { Image } from "astro:assets";
 
 import MainLayout from "../layouts/MainLayout.astro";
-import { bookCallHref } from "../data/site";
+import { bookCallHref, ctaHref } from "../data/site";
+import { EYEAGLE_SHOPIFY_CONFIG, estimateGstInr, formatInr, getEyEagleDevicePurchase } from "../components/playground/store/shopify-configurator";
 import HeroImage from "../assets/Aboutus/about-new-cta.png";
 import PreparedImage from "../assets/Aboutus/about-new-hero.png";
 import SeniorImage from "../assets/Protection/SeniorParent.png";
@@ -10,6 +11,10 @@ import SeniorImage from "../assets/Protection/SeniorParent.png";
 const metaTitle = "For NRIs | A Local Safety Plan for Parents in India";
 const metaDesc =
   "EyEagle helps families abroad prepare a safer home, a physical SOS route, and a clear local response plan for parents living in India.";
+const devicePrice = getEyEagleDevicePurchase().totalInr;
+const membershipMonthly = EYEAGLE_SHOPIFY_CONFIG.membershipMonthlyInr;
+const firstYearPrice = formatInr(devicePrice + estimateGstInr(devicePrice));
+const ongoingPrice = formatInr(membershipMonthly + estimateGstInr(membershipMonthly));
 
 const storySteps = [
   ["2:13 AM", "Three missed calls from home"],
@@ -168,11 +173,11 @@ const questions = [
 
         <div class="nri-flight-mosaic">
           <article class="nri-price-panel nri-reveal">
-            <p class="nri-eyebrow nri-eyebrow-light">Plans start at</p>
-            <p class="nri-price">₹24,999</p>
-            <p class="nri-monthly">+ ₹1,999 / month</p>
-            <p class="nri-price-note">One-time setup + ongoing coverage.<br />Prices include 18% GST.</p>
-            <a href="/plan" class="nri-inline-link">Explore plan details <span>↗</span></a>
+            <p class="nri-eyebrow nri-eyebrow-light">Device and first year of membership</p>
+            <p class="nri-price">{firstYearPrice}</p>
+            <p class="nri-monthly">{ongoingPrice} / month after the first year</p>
+            <p class="nri-price-note">Installation included.<br />Prices include GST.</p>
+            <a href={ctaHref} class="nri-inline-link">View store <span>↗</span></a>
           </article>
 
           <article class="nri-comparison-panel nri-reveal">
@@ -322,7 +327,7 @@ const questions = [
         </p>
         <div class="nri-actions">
           <a class="nri-button nri-button-primary" href={bookCallHref}>Book a family call</a>
-          <a class="nri-button nri-button-glass" href="/plan">Explore plans</a>
+          <a class="nri-button nri-button-glass" href={ctaHref}>View store</a>
         </div>
       </div>
     </section>

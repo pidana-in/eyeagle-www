@@ -1,26 +1,5 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import HeaderSection from "../components/AboutUs/HeaderSection.astro";
-import FoundersSection from "../components/AboutUs/FoundersSection.astro";
-import BannerSection from "../components/AboutUs/BannerSection.astro";
-import CoreValues from "../components/AboutUs/CoreValues.astro";
-import Explanation from "../components/AboutUs/Explanation.astro";
-import CTA from "../components/NewHome/CTA.astro";
-import { ctaSection } from "../components/constants/newHome";
-import Blogs from "../components/Home/Blogs.astro";
-import { blogsData } from "../components/constants/home";
-
-const metaTitle = "EyEagle | Keeping You Safe, Wherever You Are";
-const metaDesc =
-  "From bathroom fall prevention to real-time emergency response — EyEagle is a complete safety system for families and groups who look out for each other.";
+import OurStory from "../components/site-v4/OurStory.astro";
 ---
 
-<MainLayout title={metaTitle} desc={metaDesc}>
-  <HeaderSection />
-  <BannerSection />
-  <CoreValues />
-  <Explanation />
-  <FoundersSection />
-  <Blogs blogsData={blogsData} showSeeMoreButton={true} />
-  <CTA ctaSection={ctaSection} />
-</MainLayout>
+<OurStory preview={false} />

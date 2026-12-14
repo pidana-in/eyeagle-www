@@ -308,6 +308,17 @@
 .main[data-app-art="none"] .downloadPanel { display: block; min-height: 0; }
 .main[data-app-art="none"] .downloadCopy { padding: var(--panel-padding); }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .main :is(:global([data-app-artwork-layer]), :global([data-app-artwork-layers] > *)) {
+    transition: translate var(--motion-duration-ui) var(--motion-ease-standard);
+  }
+
+  :is(.heroMedia, .overviewCard, .featureBanner, .featureCard, .downloadMedia):hover
+    :is(:global([data-app-artwork-layer]), :global([data-app-artwork-layers] > *)) {
+    translate: 0 -6px;
+  }
+}
+
 @media (max-width: 760px) {
   .main:is([data-app-art="option-2"], [data-app-art="option-3"], [data-app-art="none"]) .overviewGrid { grid-template-columns: minmax(0, 1fr); }
   .main:is([data-app-art="option-2"], [data-app-art="option-3"]) .overviewCopy { padding: 24px 24px 0; }

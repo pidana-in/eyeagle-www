@@ -1,0 +1,293 @@
+---
+import { getSiteRoutes } from "../playground/routes";
+import MaterialIcon from "../common/MaterialIcon.astro";
+import { countries } from "../constants/common";
+import MainLayout from "../playground/homepage/layouts/MainLayout.astro";
+import { SUPPORT_EMAIL_LINK } from "../playground/contact/contact-content";
+import styles from "../playground/inquiry/inquiry-study.module.css";
+
+interface Props {
+  preview?: boolean;
+}
+
+const { preview = true } = Astro.props;
+const routes = getSiteRoutes(preview);
+
+const contactHref = routes.contact;
+const countryOptions = [...countries].sort((a, b) => a.name.localeCompare(b.name));
+const defaultCountryCode = "IN";
+const defaultDialCode = countryOptions.find((country) => country.code === defaultCountryCode)?.dial_code ?? "+91";
+
+// General enquiry options from the production form.
+const topics = [
+  "EyEagle home system",
+  "Membership and response support",
+  "EyEagle app and connected alerts",
+  "Bathroom safety or home assessment",
+  "Pricing, installation or availability",
+  "Help with an existing system or order",
+  "Partnership or bulk enquiry",
+  "Something else",
+];
+const contactTimes = ["Morning", "Afternoon", "Evening"];
+---
+
+<MainLayout
+  preview={preview}
+  title="Contact EyEagle | Send an enquiry"
+  desc="Ask EyEagle about the home system, membership, app, installation, pricing, support, partnerships, or a home safety assessment."
+>
+  <main id="main-content" class:list={[styles.main, "study-paper-surface"]}>
+    <div class={styles.layout}>
+      <div class={styles.intro}>
+        <a class={styles.back} href={contactHref}>
+          <MaterialIcon name="arrow_back" />
+          Contact Us
+        </a>
+        <h1>How can we <em>help?</em></h1>
+        <p class={styles.lead}>
+          Tell us what you’re looking for. We’ll help you find the right next step for your family.
+        </p>
+      </div>
+
+      <div class={styles.panel}>
+        <form method="post" aria-label="Send an enquiry" data-inquiry-form data-preview={String(preview)}>
+          <section class={styles.section} aria-labelledby="inquiry-details">
+            <h2 id="inquiry-details">Your details</h2>
+            <div class={styles.fields}>
+              <div class={styles.field}>
+                <label for="inquiry-name">Full name <span class={styles.required} aria-hidden="true">*</span></label>
+                <input class={styles.input} id="inquiry-name" name="fullName" autocomplete="name" maxlength="80" aria-describedby="inquiry-name-error" required />
+                <p class={styles.error} id="inquiry-name-error" role="alert" hidden>Enter your full name.</p>
+              </div>
+              <div class={styles.field}>
+                <label for="inquiry-phone">Phone or WhatsApp <span class={styles.required} aria-hidden="true">*</span></label>
+                <div class={styles.phone}>
+                  <div class={styles.select}>
+                    <select name="phCode" autocomplete="tel-country-code" aria-label="Country calling code">
+                      {countryOptions.map((country) => (
+                        <option value={country.dial_code} selected={country.code === defaultCountryCode}>{country.dial_code} {country.name}</option>
+                      ))}
+                    </select>
+                    <span class={styles.dialCode} data-dial-code aria-hidden="true" hidden>{defaultDialCode}</span>
+                    <MaterialIcon name="expand_more" />
+                  </div>
+                  <input class:list={[styles.input, styles.phoneNumber]} id="inquiry-phone" type="tel" name="phoneNumber" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{6,15}" maxlength="15" aria-describedby="inquiry-phone-error" required />
+                </div>
+                <p class={styles.error} id="inquiry-phone-error" role="alert" hidden>Enter a phone number with 6 to 15 digits.</p>
+              </div>
+              <div class:list={[styles.field, styles.wide]}>
+                <label for="inquiry-location">City or location <span class={styles.optional}>(optional)</span></label>
+                <input class={styles.input} id="inquiry-location" name="siteLocation" autocomplete="address-level2" maxlength="160" />
+              </div>
+            </div>
+          </section>
+
+          <div class={styles.section}>
+            <fieldset class={styles.question} aria-describedby="inquiry-topic-hint inquiry-topic-error">
+              <legend class={styles.groupTitle}>What can we help with? <span class={styles.required} aria-hidden="true">*</span></legend>
+              <p id="inquiry-topic-hint" class={styles.hint}>Choose all that apply.</p>
+              <div class={styles.choices}>
+                {topics.map((topic) => (
+                  <label class:list={[styles.choice, styles.option]}>
+                    <input type="checkbox" name="safetyConcerns" value={topic} />
+                    <span>{topic}</span>
+                  </label>
+                ))}
+              </div>
+              <p class={styles.error} id="inquiry-topic-error" role="alert" hidden>Choose at least one topic.</p>
+            </fieldset>
+            <div class={styles.field}>
+              <label for="inquiry-message">Anything else we should know? <span class={styles.optional}>(optional)</span></label>
+              <textarea class:list={[styles.input, styles.textArea]} id="inquiry-message" name="concernDescription" rows="3" maxlength="2000"></textarea>
+            </div>
+          </div>
+
+          <div class={styles.section}>
+            <fieldset class={styles.question}>
+              <legend class={styles.groupTitle}>Preferred callback time</legend>
+              <div class={styles.times}>
+                {["No preference", ...contactTimes].map((time, index) => (
+                  <label class:list={[styles.choice, styles.option]}>
+                    <input type="radio" name="preferredContactTime" value={index === 0 ? "" : time} checked={index === 0} />
+                    <span>{time}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <div class={styles.actions}>
+            <label class={styles.choice}>
+              <input type="checkbox" name="consent" value="yes" required />
+              <span>I agree to be contacted about this request. <span class={styles.required} aria-hidden="true">*</span></span>
+            </label>
+            <button class={styles.submit} type="submit" aria-describedby={preview ? "inquiry-preview-note" : undefined} disabled>
+              <span data-submit-label>Send enquiry</span> <MaterialIcon name="arrow_outward" />
+            </button>
+            {preview && <p class={styles.previewNote} id="inquiry-preview-note">Preview only. Your details stay on this page.</p>}
+            {!preview && (
+              <>
+                <p class={styles.error} role="alert" data-inquiry-error hidden>
+                  <span data-inquiry-error-message></span> <a href={SUPPORT_EMAIL_LINK}>Email our team</a> if you need help.
+                </p>
+                <noscript><p><a href={SUPPORT_EMAIL_LINK}>Email your enquiry</a>.</p></noscript>
+              </>
+            )}
+          </div>
+        </form>
+        {!preview && (
+          <section class:list={[styles.section, styles.confirmation]} aria-labelledby="enquiry-received" tabindex="-1" data-inquiry-confirmation hidden>
+            <h2 id="enquiry-received">Enquiry received.</h2>
+            <p>Thanks for reaching out. We’ll follow up on the number you shared.</p>
+          </section>
+        )}
+      </div>
+
+      <section class={styles.next} aria-labelledby="inquiry-next">
+        <h2 id="inquiry-next">What happens next</h2>
+        <p>Our team reviews your enquiry and gets in touch using the details you share.</p>
+      </section>
+    </div>
+  </main>
+</MainLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-inquiry-form]");
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const name = form?.querySelector<HTMLInputElement>("#inquiry-name");
+  const phone = form?.querySelector<HTMLInputElement>("#inquiry-phone");
+  const country = form?.querySelector<HTMLSelectElement>('select[name="phCode"]');
+  const dialCode = form?.querySelector<HTMLElement>("[data-dial-code]");
+  const nameError = form?.querySelector<HTMLElement>("#inquiry-name-error");
+  const phoneError = form?.querySelector<HTMLElement>("#inquiry-phone-error");
+  const topicError = form?.querySelector<HTMLElement>("#inquiry-topic-error");
+  const topics = form?.querySelectorAll<HTMLInputElement>('input[name="safetyConcerns"]');
+
+  if (form && submit && name && phone && country && dialCode && nameError && phoneError && topicError && topics) {
+    const showDialCode = () => { dialCode.textContent = country.value; };
+    country.addEventListener("change", showDialCode);
+    showDialCode();
+    dialCode.hidden = false;
+
+    for (const [field, error] of [[name, nameError], [phone, phoneError]] as const) {
+      field.addEventListener("invalid", () => {
+        field.setAttribute("aria-invalid", "true");
+        error.hidden = false;
+      });
+      field.addEventListener("input", () => {
+        field.removeAttribute("aria-invalid");
+        error.hidden = true;
+      });
+    }
+
+    phone.addEventListener("input", () => {
+      phone.value = phone.value.replace(/\D/g, "");
+    });
+
+    const hasTopic = () => Array.from(topics).some((topic) => topic.checked);
+    for (const topic of topics) {
+      topic.addEventListener("change", () => {
+        if (hasTopic()) topicError.hidden = true;
+      });
+    }
+
+    const preview = form.dataset.preview === "true";
+    const submissionError = form.querySelector<HTMLElement>("[data-inquiry-error]");
+    const errorMessage = form.querySelector<HTMLElement>("[data-inquiry-error-message]");
+    const submitLabel = submit.querySelector<HTMLElement>("[data-submit-label]");
+    const confirmation = document.querySelector<HTMLElement>("[data-inquiry-confirmation]");
+    const submissionKey = "eyeagle_inquiry_submission_id";
+    let submissionId: string | undefined;
+
+    const getSubmissionId = () => {
+      if (submissionId) return submissionId;
+      try {
+        submissionId = sessionStorage.getItem(submissionKey) ?? crypto.randomUUID();
+        sessionStorage.setItem(submissionKey, submissionId);
+      } catch {
+        submissionId ??= crypto.randomUUID();
+      }
+      return submissionId;
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const validName = /^[\p{L}\p{M} .’'-]{2,80}$/u.test(name.value.trim());
+      if (!validName) {
+        name.setAttribute("aria-invalid", "true");
+        nameError.hidden = false;
+        name.focus();
+        return;
+      }
+
+      topicError.hidden = hasTopic();
+      if (!topicError.hidden) {
+        topics[0]?.focus();
+        return;
+      }
+
+      if (preview) {
+        form.reset();
+        window.location.assign("/playground/inquiry-success-study");
+        return;
+      }
+
+      if (!submissionError || !errorMessage || !submitLabel || !confirmation) return;
+      submissionError.hidden = true;
+      const fields = new FormData(form);
+      const payload = {
+        clientSubmissionId: getSubmissionId(),
+        name: name.value.trim(),
+        phone: `${country.value} ${phone.value}`,
+        location: String(fields.get("siteLocation") ?? "").trim(),
+        mainConcerns: fields.getAll("safetyConcerns"),
+        description: String(fields.get("concernDescription") ?? "").trim(),
+        preferredTiming: fields.get("preferredContactTime") ?? "",
+        contactConsent: fields.get("consent") === "yes",
+        consideringFor: ["General enquiry"],
+        immediateConcern: "Not specified",
+        interestedIn: "General enquiry",
+        preferredDay: "No preference",
+      };
+      submit.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      submitLabel.textContent = "Sending…";
+
+      let failureMessage = "We couldn’t send your enquiry. Please try again.";
+      try {
+        const response = await fetch("/api/assessment-submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await response.json().catch(() => null);
+        if (!response.ok || String(data?.status).toLowerCase() !== "success") {
+          const message = data?.error?.message;
+          if (typeof message === "string" && message.trim()) failureMessage = message;
+          throw new Error(failureMessage);
+        }
+
+        form.reset();
+        form.hidden = true;
+        confirmation.hidden = false;
+        confirmation.focus();
+        try {
+          sessionStorage.removeItem(submissionKey);
+        } catch {
+          // The enquiry has already been received.
+        }
+      } catch {
+        errorMessage.textContent = failureMessage;
+        submissionError.hidden = false;
+      } finally {
+        form.removeAttribute("aria-busy");
+        submit.disabled = false;
+        submitLabel.textContent = "Send enquiry";
+      }
+    });
+
+    submit.disabled = false;
+  }
+</script>

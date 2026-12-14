@@ -1,0 +1,441 @@
+---
+import { getSiteRoutes } from "../playground/routes";
+import MainLayout from "../playground/homepage/layouts/MainLayout.astro";
+import BevelArtwork from "../playground/app/BevelArtwork.astro";
+import ButtonLink from "../playground/homepage/components/HomeV3/ButtonLink.astro";
+import TestimonialRail from "../playground/homepage/components/HomeV3/TestimonialRail.astro";
+import { testimonialData } from "../constants/newHome";
+import { estimateGstInr, formatInr, getEyEagleDevicePurchase } from "../playground/store/shopify-configurator";
+import arrowIcon from "../playground/app/assets/arrow-up-right.svg";
+import styles from "../playground/homepage/styles/HomeV3/homepage-study.module.css";
+import {
+  systemParts,
+  ownershipSteps,
+  membershipGroups,
+  membershipSummaries,
+  bathroomSteps,
+  flightOptions,
+} from "../playground/homepage/pages/homepage-content";
+
+interface Props {
+  preview?: boolean;
+}
+
+const { preview = true } = Astro.props;
+const routes = getSiteRoutes(preview);
+
+const photoRoot = "/playground/homepage-assets/editorial-daylight";
+const photo = (name: string) => `${photoRoot}/${name}.webp`;
+const heroPhotoRoot = "/playground/homepage-assets/cinematic-hero";
+const systemPhotoRoot = "/playground/homepage-assets/cinematic-system";
+const walkthroughPhotoRoot = "/playground/homepage-assets/cinematic-walkthrough";
+const responsePhotoRoot = "/playground/homepage-assets/cinematic-response";
+const { totalInr: bundleSubtotalInr } = getEyEagleDevicePurchase();
+const firstYearInr = bundleSubtotalInr + estimateGstInr(bundleSubtotalInr);
+const comparisonInrPerUsd = 92.43; // 11 Dec 2026 reference rate.
+const approximateFirstYearUsd = Math.round(firstYearInr / comparisonInrPerUsd / 10) * 10;
+
+const familyStories = [
+  {
+    author: "Jatin Narang, Ghaziabad",
+    quote: "The high-decibel alarm is impressively loud, and I received an alert almost immediately during testing. It gives our family confidence we'll know right away if my father needs help.",
+    context: "Testing the home alarm and app",
+  },
+  {
+    author: "Devender Kumar, Delhi",
+    quote: "As someone living in a different city from my parents, this has been a game changer. The instant alerts give me peace of mind and keep me informed when it matters most during emergencies.",
+    context: "Staying informed from another city",
+  },
+  { author: testimonialData.author.replace(/^—\s*/, ""), quote: testimonialData.quote, context: "Bathroom Protection" },
+];
+
+const systemPhotos = {
+  Device: ["system-device-original", "The original shield-shaped EyEagle alert unit mounted on a sunlit wall"],
+  "Response Team": ["system-team-on-call", "A response specialist speaking to a caller through a headset"],
+} satisfies Record<Exclude<(typeof systemParts)[number]["label"], "App">, [string, string]>;
+
+const alertMethods = [
+  {
+    title: "SOS Button",
+    description: "Press once to call for help.",
+    details: ["Installed within reach", "Works without a phone"],
+    icon: "sos",
+    image: "/playground/membership-assets/golden-light/alert-unit.webp",
+    alt: "A hand pressing the red SOS button on a sunlit bathroom wall",
+  },
+  {
+    title: "Door Lock Sensor",
+    description: "Automatically sends an alert if the bathroom door stays locked unusually long.",
+    details: ["Fits over common bathroom latches", "Helps family know to check the bathroom first"],
+    icon: "sensor",
+    image: "/playground/homepage-assets/cinematic-triggers/door-lock-sensor-golden-light.webp",
+    alt: "A sliding bolt passing into the EyEagle sensor mounted on the fixed doorframe bracket",
+  },
+];
+
+const alertRecipients = [
+  ["The alarm sounds at home", "The Home Hub sounds outside the bathroom so someone nearby can hear it.", "alert-home-canonical-hub"],
+  ["Your Nest gets a notification", "Everyone in your Nest sees the alert and where it came from in the EyEagle app.", null],
+  ["The response team is notified", "Our 24/7 team receives the same alert as your Nest and is ready to coordinate help.", "alert-team"],
+] as const;
+
+const responseTeamSummaries = {
+  "Assess & Dispatch": "Confirm what happened and where, then arrange help.",
+  "Coordinate the Response": "Call family or caregivers and coordinate help nearby.",
+  "Keep the Nest Informed": "Tell your family where your parent is going and what’s next.",
+  "Stay Until Handover": "Stay involved until admission or someone you trust takes over.",
+} satisfies Record<(typeof ownershipSteps)[number][0], string>;
+
+const responseTeamPhotos = {
+  "Assess & Dispatch": ["team-dispatch", "A response specialist reviewing a bathroom alert and its location"],
+  "Coordinate the Response": ["team-coordinate-call", "A son at home listening to the EyEagle response team on the phone"],
+  "Stay Until Handover": ["team-handover", "A clinician speaking with an older woman at her hospital bedside"],
+} satisfies Record<Exclude<(typeof ownershipSteps)[number][0], "Keep the Nest Informed">, [string, string]>;
+
+---
+
+<MainLayout preview={preview} title="EyEagle | Home safety and emergency response" desc="See how EyEagle connects parents at home with trusted people nearby and a 24/7 response team." heroOverlay>
+  <main id="main-content" class:list={[styles.page, "study-paper-surface"]}>
+    <section class={styles.hero} aria-labelledby="study-title" data-nav-hero>
+      <picture class={styles.heroPicture}>
+        <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset={`${heroPhotoRoot}/hero-mobile-original-device.webp`} />
+        <img src={`${heroPhotoRoot}/hero-desktop-original-device.webp`} alt="An older woman in a sunlit bathroom beside the shield-shaped EyEagle alert device" fetchpriority="high" />
+      </picture>
+      <div class:list={[styles.wrap, styles.heroInner]}>
+        <div class={styles.heroCopy}>
+          <h1 id="study-title">You can’t be <em>in India.</em><br />EyEagle always is.</h1>
+          <p>An emergency response system for parents living alone. 24 hours a day, 365 days a year.</p>
+          <div class={styles.actions}>
+            <ButtonLink class={styles.action} href={routes.store} analyticsEvent="get_eyeagle_click" analyticsSection="hero">Get EyEagle</ButtonLink>
+            <ButtonLink class={styles.outlineAction} href="#system-title" variant="inverse">See how it works <span aria-hidden="true">↓</span></ButtonLink>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class:list={[styles.band, styles.system]} id="how-it-works" aria-labelledby="system-title">
+      <div class={styles.wrap}>
+        <header class={styles.sectionHead}>
+          <h2 id="system-title">One system.<br />From prevention to response.</h2>
+          <p>The device calls for help at home. The app alerts your Nest. The response team is ready to step in.</p>
+        </header>
+        <div class={styles.systemGrid} data-study-cards>
+          {systemParts.map((part, index) => (
+            <article class:list={[styles.systemCard, styles.placeholder]} data-active={String(index === 0)} data-study-card>
+              {part.label === "App" ? (
+                <div class:list={[styles.cardPhoto, styles.appAlertArtwork]}>
+                  <BevelArtwork kind="alert" label="The EyEagle app showing a device SOS alert" />
+                </div>
+              ) : (
+                <img class={styles.cardPhoto} src={`${systemPhotoRoot}/${systemPhotos[part.label][0]}.webp`} alt={systemPhotos[part.label][1]} loading="lazy" decoding="async" />
+              )}
+              <div class={styles.cardCopy}>
+                <h3>
+                  <button type="button" data-study-card-button aria-expanded={String(index === 0)} aria-controls={`study-system-${index}`}>
+                    <span class={styles.cardLabel}>{part.label}</span>
+                    <span>{part.title}</span>
+                  </button>
+                </h3>
+                <div class={styles.cardDetails} id={`study-system-${index}`} data-study-card-details inert={index !== 0}>
+                  <div><p>{part.description}</p></div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class={styles.band} aria-labelledby="trigger-title">
+      <div class={styles.wrap}>
+        <header class={styles.sectionHead}>
+          <p class={styles.eyebrow}>The Alert Unit</p>
+          <h2 id="trigger-title">Two ways an alert can start.</h2>
+        </header>
+        <div class={styles.alertMethods}>
+          {alertMethods.map(({ title, description, details, icon, image, alt }) => (
+            <article class={styles.alertMethod}>
+              <div class:list={[styles.placeholder, styles.alertPanel]}>
+                <img src={image} alt={alt} loading="lazy" decoding="async" />
+              </div>
+              <div class={styles.alertCaption}>
+                <div class={styles.alertCaptionHead}>
+                  <span class={styles.alertIcon} data-icon={icon} aria-hidden="true"></span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
+                </div>
+                <ul class={styles.alertDetails} role="list">
+                  {details.map((detail) => <li>{detail}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class:list={[styles.band, styles.response]} id="response" aria-labelledby="response-title">
+      <div class:list={[styles.wrap, styles.responseLayout]}>
+        <header class={styles.sectionHead}>
+          <h2 id="response-title">How an alert works</h2>
+        </header>
+        <fieldset class={styles.responseChoices} aria-labelledby="response-title">
+          {alertRecipients.map(([title, description], index) => (
+            <label class={styles.responseChoice}>
+              <input type="radio" name="alert-recipient" value={index} checked={index === 0}
+                aria-labelledby={`recipient-title-${index}`} aria-describedby={`recipient-copy-${index}`} />
+              <span class={styles.responseNumber} aria-hidden="true">{index + 1}</span>
+              <span>
+                <strong id={`recipient-title-${index}`}>{title}</strong>
+                <span class={styles.responseDescription} id={`recipient-copy-${index}`}>{description}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+        <div class:list={[styles.placeholder, styles.responsePanel]} aria-hidden="true">
+          {alertRecipients.map(([, , image], index) => image ? (
+            <img src={`${walkthroughPhotoRoot}/${image}.webp`} alt="" data-scene={index} loading="lazy" decoding="async" />
+          ) : (
+            <div class:list={[styles.appAlertArtwork, styles.responseAppArt]} data-scene={index}>
+              <BevelArtwork kind="alert" label="The EyEagle app showing a device SOS alert" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonial" aria-labelledby="testimonial-title">
+      <div class={styles.wrap}>
+        <TestimonialRail stories={familyStories} />
+      </div>
+    </section>
+
+    <section class:list={[styles.band, styles.ownership]} id="ownership" aria-labelledby="ownership-title">
+      <div class={styles.wrap}>
+        <header class={styles.sectionHead}>
+          <h2 id="ownership-title">When your Nest can’t respond,<br />EyEagle takes over.</h2>
+          <p>Our 24/7 response team follows your family’s plan and stays involved through handover.</p>
+        </header>
+        <ol class={styles.ownershipGrid}>
+          {ownershipSteps.map(([title]) => (
+            <li class:list={[styles.ownershipStep, styles.placeholder]}>
+              {title === "Keep the Nest Informed" ? (
+                <div class:list={[styles.cardPhoto, styles.appAlertArtwork, styles.ownershipAppArt]}>
+                  <BevelArtwork kind="alert" alertScreen="support" label="EyEagle Support update in the Nest app" />
+                </div>
+              ) : (
+                <img class={styles.cardPhoto} src={`${responsePhotoRoot}/${responseTeamPhotos[title][0]}.webp`} alt={responseTeamPhotos[title][1]} loading="lazy" decoding="async" />
+              )}
+              <h3>{title}</h3>
+              <p>{responseTeamSummaries[title]}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class:list={[styles.band, styles.independence]} id="independence" aria-labelledby="independence-title">
+      <div class:list={[styles.wrap, styles.independenceLayout]}>
+        <div class={styles.independenceCopy}>
+          <header class={styles.sectionHead}>
+            <h2 id="independence-title">Your parents can keep their routine.</h2>
+          </header>
+          <ul class={styles.independenceFacts} role="list">
+            <li>
+              Call for help without a phone
+              <p>Press the wall-mounted SOS button.</p>
+            </li>
+            <li>Nothing to wear or charge</li>
+            <li>No cameras or microphones</li>
+          </ul>
+        </div>
+        <div class:list={[styles.placeholder, styles.independencePhoto]}>
+          <img
+            src="/playground/homepage-assets/cinematic-independence/morning-crossword.webp"
+            alt="An older woman doing a crossword over tea by a sunny window"
+            width="1440"
+            height="960"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class:list={[styles.band, styles.membership]} id="membership" aria-labelledby="membership-title">
+      <div class:list={[styles.wrap, styles.membershipLayout]}>
+        <header class:list={[styles.sectionHead, styles.membershipIntro]}>
+          <p class={styles.eyebrow}>EyEagle Membership</p>
+          <h2 id="membership-title">Ready before it matters.</h2>
+          <p>We set up the system, help your family make a plan and stay on call 24/7.</p>
+        </header>
+        <div class={styles.membershipGroups}>
+          {membershipGroups.map(({ label, rows }) => (
+            <details name="study-membership-benefits">
+              <summary>
+                <span class={styles.membershipSummary}>
+                  <strong>{label}</strong>
+                  <span>{membershipSummaries[label]}</span>
+                </span>
+                <span class={styles.membershipChevron} aria-hidden="true"></span>
+              </summary>
+              <dl>
+                {rows.map(([term, definition]) => <div><dt>{term}</dt><dd>{definition}</dd></div>)}
+              </dl>
+            </details>
+          ))}
+        </div>
+        <ButtonLink class={[styles.action, styles.membershipAction].join(" ")} href={routes.store} analyticsEvent="explore_membership_click" analyticsSection="membership">Explore membership <img src={arrowIcon.src} alt="" /></ButtonLink>
+      </div>
+    </section>
+
+    <section class={styles.band} aria-labelledby="bathroom-title" hidden>
+      <div class={styles.wrap}>
+        <header class:list={[styles.sectionHead, styles.bathroomHead]}>
+          <div>
+            <p class={styles.eyebrow}>Bathroom protection</p>
+            <h2 id="bathroom-title">A safer bathroom starts at home.</h2>
+          </div>
+          <div>
+            <p>We assess the space, recommend practical changes, and install the improvements your family chooses.</p>
+            <ButtonLink class={styles.action} href="/protection" analyticsEvent="explore_bathroom_protection_click" analyticsSection="bathroom_protection">Explore bathroom protection <img src={arrowIcon.src} alt="" /></ButtonLink>
+          </div>
+        </header>
+        <div class:list={[styles.placeholder, styles.bathroomPhoto]}>
+          <img src={photo("bathroom")} alt="A finished home bathroom with a fitted grab bar and a shower bench" loading="lazy" decoding="async" />
+        </div>
+        <ol class={styles.bathroomSteps}>
+          {bathroomSteps.map(([title, description], index) => (
+            <li class={styles.stepText}>
+              <span class={styles.stepIndex} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <div><h3>{title}</h3><p>{description}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {preview && <section class:list={[styles.band, styles.flight]} id="flight" aria-labelledby="flight-title">
+      <div class={styles.wrap}>
+        <header class={styles.sectionHead}>
+          <h2 id="flight-title">Help can start before you fly.</h2>
+          <p>A year of EyEagle can cost less than a last-minute flight to India.</p>
+        </header>
+        <div class={styles.travelComparison}>
+          <section class={styles.flightMembership} aria-labelledby="flight-membership-title">
+            <h3 id="flight-membership-title">EyEagle</h3>
+            <dl class={styles.flightMembershipMetrics}>
+              <div>
+                <dt>First-year cost</dt>
+                <dd>
+                  <strong>≈ US${approximateFirstYearUsd}</strong>
+                  <span>{formatInr(firstYearInr)} incl. GST for the installed device and one year of membership.</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Local response</dt>
+                <dd>
+                  <strong>24/7</strong>
+                  <span>Our team can start coordinating help when an alert comes in.</span>
+                </dd>
+              </div>
+            </dl>
+          </section>
+          <div class={styles.flightFrame}>
+            <table class={styles.flightTable} aria-describedby="flight-note">
+              <caption>Last-minute flights to India</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Flying from</th>
+                  <th scope="col">Fare (USD)</th>
+                  <th scope="col">Travel time</th>
+                </tr>
+              </thead>
+              <tbody>
+                {flightOptions.map(({ origin, fare, time }) => (
+                  <tr>
+                    <th scope="row">{origin}</th>
+                    <td>{fare}</td>
+                    <td>{time}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class={styles.flightNote} id="flight-note">Flight estimates vary by city, availability and travel date. EyEagle’s USD price is approximate, based on the 11 Dec 2026 exchange rate.</p>
+      </div>
+    </section>}
+
+    <section class={styles.closing} aria-labelledby="closing-title">
+      <div class:list={[styles.wrap, styles.closingInner]}>
+        <h2 id="closing-title">Put the response plan in place.</h2>
+        <p>Connect the people, preferences, and support your parents may need before an emergency.</p>
+        <div class={styles.actions}>
+          <ButtonLink class={styles.action} href={routes.store} analyticsEvent="get_eyeagle_click" analyticsSection="closing">Get EyEagle <img src={arrowIcon.src} alt="" /></ButtonLink>
+        </div>
+      </div>
+    </section>
+  </main>
+</MainLayout>
+
+<script>
+  const walkthrough = document.querySelector<HTMLElement>("#response");
+  if (walkthrough) {
+    const choices = walkthrough.querySelector("fieldset")!;
+    const radios = Array.from(choices.querySelectorAll<HTMLInputElement>("input[type=radio]"));
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let manuallySelected = false;
+    let visible = false;
+
+    function syncPlayback() {
+      if (manuallySelected || reducedMotion.matches) {
+        walkthrough!.removeAttribute("data-playback");
+        return;
+      }
+      walkthrough!.dataset.playback = !visible || document.hidden ? "paused" : "running";
+    }
+
+    choices.addEventListener("animationend", (event) => {
+      if (walkthrough.dataset.playback !== "running") return;
+      if (event.pseudoElement !== "::after" || !(event.target instanceof HTMLLabelElement)) return;
+      const index = radios.findIndex(radio => radio.checked && event.target === radio.closest("label"));
+      if (index >= 0) radios[(index + 1) % radios.length].checked = true;
+    });
+    const stopAutoAdvance = () => {
+      manuallySelected = true;
+      syncPlayback();
+    };
+    choices.addEventListener("click", stopAutoAdvance);
+    choices.addEventListener("change", stopAutoAdvance);
+    reducedMotion.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    }).observe(choices);
+    syncPlayback();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-study-cards]").forEach((group) => {
+    const cards = [...group.querySelectorAll<HTMLElement>("[data-study-card]")];
+    group.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const selected = event.target.closest("[data-study-card]");
+      if (!(selected instanceof HTMLElement) || !cards.includes(selected) || selected.dataset.active === "true") return;
+
+      group.toggleAttribute("data-animate-selection", event.detail > 0);
+      cards.forEach((card) => {
+        const active = card === selected;
+        card.dataset.active = String(active);
+        const button = card.querySelector<HTMLButtonElement>("[data-study-card-button]");
+        const description = card.querySelector<HTMLElement>("[data-study-card-details]");
+        button?.setAttribute("aria-expanded", String(active));
+        if (description) description.inert = !active;
+      });
+    });
+  });
+
+</script>

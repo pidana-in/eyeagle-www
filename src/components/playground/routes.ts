@@ -1,3 +1,5 @@
+import { ctaHref } from "../../data/site";
+
 export const playgroundRoutes = {
   home: "/playground/homepage-study",
   app: "/playground/app-study",
@@ -15,3 +17,30 @@ export const playgroundRoutes = {
   shipping: "/playground/shipping-study",
   refunds: "/playground/refunds-study",
 } as const;
+
+const previewRoutes = {
+  ...playgroundRoutes,
+  articles: playgroundRoutes.blog,
+  faqs: `${playgroundRoutes.membership}#faqs`,
+};
+
+const publicRoutes = {
+  home: "/",
+  app: "/app",
+  nri: "/for-nris",
+  blog: "/blog",
+  articles: "/blogs",
+  story: "/about-us",
+  contact: "/contact",
+  inquiry: "/inquiry",
+  store: ctaHref,
+  faqs: "/app#faqs",
+  privacy: "/privacy",
+  terms: "/tnc",
+  shipping: "/shipping",
+  refunds: "/refund",
+};
+
+export function getSiteRoutes(preview: boolean) {
+  return preview ? previewRoutes : publicRoutes;
+}

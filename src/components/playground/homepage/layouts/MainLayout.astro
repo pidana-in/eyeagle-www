@@ -1,6 +1,8 @@
 ---
 import SiteHeader from "../../app/SiteHeader.astro";
 import SiteFooter from "../../app/SiteFooter.astro";
+import SiteAnalytics from "../../../site-v4/SiteAnalytics.astro";
+import SocialImage from "../../../site-v4/SocialImage.astro";
 import "../../study-theme.css";
 
 interface Props {
@@ -8,26 +10,50 @@ interface Props {
   desc?: string;
   bodyClass?: string;
   heroOverlay?: boolean;
+  preview?: boolean;
+  metaImage?: string;
+  metaType?: "website" | "article";
 }
 
-const { title = "Homepage canvas | EyEagle", desc = "", bodyClass = "", heroOverlay = false } = Astro.props;
+const {
+  title = "Homepage canvas | EyEagle",
+  desc = "",
+  bodyClass = "",
+  heroOverlay = false,
+  preview = true,
+  metaImage,
+  metaType = "website",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 <!doctype html>
 <html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="description" content={desc} />
-    <title>{title} · Canvas</title>
+    <title>{preview ? `${title} · Canvas` : title}</title>
+    {preview ? (
+      <meta name="robots" content="noindex, nofollow, noarchive" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical.href} />
+        <meta property="og:type" content={metaType} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={desc} />
+        <meta property="og:url" content={canonical.href} />
+        <SocialImage src={metaImage} />
+        <SiteAnalytics />
+      </>
+    )}
     <link rel="icon" href="/FavIcon.png" type="image/png" />
     <link rel="preload" href="/playground/hero-assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/playground/hero-assets/faculty-glyphic-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body class:list={["eyeagle-home-v3", "eyeagle-home-v4", "eyeagle-study-theme", bodyClass]}>
-    <SiteHeader heroOverlay={heroOverlay} />
+    <SiteHeader heroOverlay={heroOverlay} preview={preview} />
     <slot />
-    <SiteFooter />
+    <SiteFooter preview={preview} />
   </body>
 </html>
 <style>

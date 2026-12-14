@@ -85,14 +85,14 @@ const cropPosition = crop && area ? {
 <figure class:list={[art.figure, art[kind]]} data-artwork="option-2" role="img" aria-label={labels[kind] ?? label}>
   <div class={art.canvas} aria-hidden="true">
     {phones[kind]?.map(({ shot, position }) => (
-      <div class:list={[art.phone, art[position]]} style={{ "--screen-surface": shot.surface }}>
+      <div class:list={[art.phone, art[position]]} style={{ "--screen-surface": shot.surface }} data-app-artwork-layer>
         <div class={art.screen}>
           <img src={shot.src} width={shot.width} height={shot.height} alt="" decoding="async" loading={kind === "hero" ? "eager" : "lazy"} />
         </div>
       </div>
     ))}
     {crop && (
-      <div class={art.detail} style={cropPosition}>
+      <div class={art.detail} style={cropPosition} data-app-artwork-layer>
         <img src={crop.shot.src} width={crop.shot.width} height={crop.shot.height} alt="" decoding="async" loading="lazy" />
       </div>
     )}

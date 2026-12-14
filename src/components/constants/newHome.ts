@@ -24,6 +24,7 @@ import app from "../../assets/NewHome/app.png";
 import HelpImage from "../../assets/NewHome/HelpImage.png";
 import HelpImageMobile from "../../assets/NewHome/HelpImageMobile.png";
 import testimonialImg from "../../assets/NewHome/Testimonial.png";
+import { ctaHref } from "../../data/site";
 
 export const heroContent = {
   heading: ["Peace of mind", "start at home"],
@@ -31,7 +32,7 @@ export const heroContent = {
     "EyEagle helps families reduce bathroom fall risks, respond faster, and stay connected when loved ones need support.",
   primaryCta: {
     label: "Become a member",
-    href: "/plan/",
+    href: ctaHref,
   },
   secondaryCta: {
     label: "How it works",
@@ -335,7 +336,7 @@ export const ctaSection = {
     "Tell us about your family — who you’re thinking about, what worries you, and what life looks like right now. We’ll help you choose the gentlest, most effective way to make them safer without overwhelming anyone.",
   primaryCta: {
     label: "Get your kit today",
-    href: "/plan/",
+    href: ctaHref,
   },
   secondaryCta: {
     label: "Book a safety audit",

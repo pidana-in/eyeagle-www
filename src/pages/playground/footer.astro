@@ -9,7 +9,7 @@ import "../../components/playground/footer-options/picker.css";
 const variants = [Quiet, Invitation, Signature];
 const names = ["Quiet", "Invitation", "Signature"];
 const requested = Number(Astro.url.searchParams.get("v"));
-const selected = Number.isInteger(requested) && requested >= 1 && requested <= 3 ? requested - 1 : 0;
+const selected = Number.isInteger(requested) && requested >= 1 && requested <= variants.length ? requested - 1 : 1;
 const Selected = variants[selected];
 const background = Astro.url.searchParams.get("background") === "dark" ? "dark" : "light";
 ---

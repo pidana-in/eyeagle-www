@@ -1,35 +1,37 @@
 ---
 import ButtonLink from "../homepage/components/HomeV3/ButtonLink.astro";
-import { playgroundRoutes as routes } from "../routes";
+import { getSiteRoutes, playgroundRoutes } from "../routes";
 import SiteLogo from "./SiteLogo.astro";
 import styles from "./site-header.module.css";
 
 interface Props {
   heroOverlay?: boolean;
+  preview?: boolean;
 }
 
-const { heroOverlay = false } = Astro.props;
-const currentPath = Astro.url.pathname.replace(/\/+$/, "");
-const { home: homeHref, store: storeHref } = routes;
+const { heroOverlay = false, preview = true } = Astro.props;
+const routes = getSiteRoutes(preview);
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const { home: homeHref, store } = routes;
 const actionLabel = "Become a member";
 const actionEvent = "become_a_member_click";
 const navigation = [
   { label: "App", href: routes.app },
-  { label: "Membership", href: routes.membership },
+  { label: "Membership", href: store },
   { label: "For NRIs", href: routes.nri },
-  { label: "Blog", href: routes.blog },
+  { label: "Blog", href: routes.blog, sectionPrefix: routes.articles },
   { label: "Our Story", href: routes.story },
-  { label: "Contact Us", href: routes.contact, related: [routes.inquiry, routes.inquirySuccess] },
+  { label: "Contact Us", href: routes.contact, related: preview ? [routes.inquiry, playgroundRoutes.inquirySuccess] : [routes.inquiry] },
 ];
 
-function currentLink(href: string, related: readonly string[] = []): "page" | "location" | undefined {
-  if (currentPath === href) return "page";
-  if (currentPath.startsWith(`${href}/`) || related.includes(currentPath)) return "location";
+function currentLink(href: string, related: readonly string[] = [], sectionPrefix = href): "page" | "location" | undefined {
+  if (currentPath === (href.replace(/\/+$/, "") || "/")) return "page";
+  if (currentPath.startsWith(`${sectionPrefix}/`) || related.includes(currentPath)) return "location";
 }
 
-const homeCurrent = currentLink(homeHref, ["/playground/hero"]);
-const storeCurrent = currentLink(storeHref, ["/playground/store-study-before", "/playground/store-revamp", routes.checkout]);
-const items = navigation.map((item) => ({ ...item, current: currentLink(item.href, item.related) }));
+const homeCurrent = currentLink(homeHref, preview ? ["/playground/hero"] : []);
+const actionCurrent = currentLink(store, preview ? ["/playground/store-study-before", "/playground/store-revamp", playgroundRoutes.checkout] : []);
+const items = navigation.map((item) => ({ ...item, current: currentLink(item.href, item.related, item.sectionPrefix) }));
 ---
 
 <header class={styles.header} data-home-v3-header data-hero-header={heroOverlay || undefined} data-over-hero={heroOverlay || undefined}>
@@ -48,11 +50,11 @@ const items = navigation.map((item) => ({ ...item, current: currentLink(item.hre
     </nav>
 
     <div class={styles.desktopAction}>
-      <ButtonLink href={storeHref} size="small" class={styles.action} analyticsEvent={actionEvent} analyticsSection="header" aria-current={storeCurrent}>{actionLabel}</ButtonLink>
+      <ButtonLink href={store} size="small" class={styles.action} analyticsEvent={actionEvent} analyticsSection="header" aria-current={actionCurrent}>{actionLabel}</ButtonLink>
     </div>
 
     <div class={styles.mobileActions}>
-      <ButtonLink href={storeHref} size="small" class={styles.action} analyticsEvent={actionEvent} analyticsSection="header" aria-current={storeCurrent}>
+      <ButtonLink href={store} size="small" class={styles.action} analyticsEvent={actionEvent} analyticsSection="header" aria-current={actionCurrent}>
         <span class={styles.fullLabel}>{actionLabel}</span>
         <span class={styles.compactLabel}>Join now</span>
       </ButtonLink>
@@ -81,7 +83,7 @@ const items = navigation.map((item) => ({ ...item, current: currentLink(item.hre
 
     <div class={styles.mobileMenuFooter}>
       <p>Device, app and human response.</p>
-      <ButtonLink href={storeHref} size="large" analyticsEvent={actionEvent} analyticsSection="header" aria-current={storeCurrent}>{actionLabel}</ButtonLink>
+      <ButtonLink href={store} size="large" analyticsEvent={actionEvent} analyticsSection="header" aria-current={actionCurrent}>{actionLabel}</ButtonLink>
     </div>
   </div>
 </header>

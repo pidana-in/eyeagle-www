@@ -1,26 +1,28 @@
 ---
-import { playgroundRoutes as routes } from "../routes";
+import { getSiteRoutes } from "../routes";
 import Brand from "./Brand.astro";
 import Arrow from "./Arrow.astro";
 import Groups from "./Groups.astro";
 import Legal from "./Legal.astro";
 import styles from "./footer-options.module.css";
+const { preview = true } = Astro.props;
+const routes = getSiteRoutes(preview);
 ---
-<footer class={styles.footer} data-direction="invitation" aria-label="EyEagle footer">
+<footer class={styles.footer} data-direction="invitation" data-playground-footer aria-label="EyEagle footer">
   <div class={styles.inner}>
     <div class={styles.invitationTop}>
       <div>
         <h2 class={styles.invitationTitle}>Closer to home.<br /><span>Even from afar.</span></h2>
       </div>
       <div class={styles.invitationActions}>
-        <a class={styles.button} href={routes.store}>Become a member <Arrow /></a>
+        <a class={styles.button} href={routes.store} data-analytics-event="become_a_member_click" data-analytics-section="footer">Become a member <Arrow /></a>
         <a class={styles.textAction} href={routes.contact}>Talk to our team <Arrow /></a>
       </div>
     </div>
     <div class={styles.invitationMain}>
-      <div class={styles.invitationBrand}><Brand inverse /></div>
-      <Groups headings={false} />
+      <div class={styles.invitationBrand}><Brand inverse preview={preview} /></div>
+      <Groups headings={false} showBathroomProtection={false} preview={preview} />
     </div>
-    <Legal />
+    <Legal preview={preview} />
   </div>
 </footer>

@@ -14,6 +14,7 @@ import WorldSafety from "../components/Manifesto/WorldSafety.astro";
 import Benifits from "../components/Manifesto/Benifits.astro";
 import Blogs from "../components/Home/Blogs.astro";
 import { blogsData } from "../components/constants/home";
+import { ctaHref } from "../data/site";
 
 const metaTitle = "EyEagle | Keeping You Safe, Wherever You Are";
 const metaDesc =
@@ -32,8 +33,8 @@ const metaDesc =
           safety into a clear step-by-step system for your family.
         </p>
         <div>
-          <a href="/plan/" class="ey-button solution-hero-primary">
-            Choose your plan
+          <a href={ctaHref} class="ey-button solution-hero-primary">
+            Get EyEagle
           </a>
           <a href="#how-it-works" class="ey-button solution-hero-secondary">
             See how it works

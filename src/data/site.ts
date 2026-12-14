@@ -10,7 +10,7 @@ export const navLinks = [
   { title: "For NRIs", url: "/for-nris" },
   { title: "Bathroom Assessment", url: "/protection" },
   { title: "App", url: "/app" },
-  { title: "About Us", url: "/about-new" },
+  { title: "About Us", url: "/about-us" },
   { title: "Blog", url: "/blog" },
 ];
 
@@ -22,7 +22,7 @@ export const userMenu = [
 ];
 
 export const ctaButtonText = "Become a member";
-export const ctaHref = "/plan/";
+export const ctaHref = "/store";
 
 // Use the live contact flow until a dedicated scheduling destination is chosen.
 export const bookCallHref = "/contact";
@@ -39,7 +39,7 @@ export const footerProductLinks = [
 ];
 
 export const footerCompanyLinks = [
-  { title: "About Us", url: "/about-new" },
+  { title: "About Us", url: "/about-us" },
   { title: "Contact Us", url: "/contact" },
 ];
 

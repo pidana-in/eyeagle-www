@@ -1,3 +1,6 @@
+.footer,
+.footer * { box-sizing: border-box; }
+
 .footer {
   --footer-surface: #fff;
   --footer-text: #202124;
@@ -13,8 +16,9 @@
   padding: 56px 48px 28px;
   background: var(--footer-surface);
   color: var(--footer-text);
-  font-family: "Geist", Arial, sans-serif;
+  font-family: var(--study-font-body);
 }
+.footer a { text-decoration: none; }
 .inner { width: min(1280px, 100%); margin-inline: auto; }
 .brand { display: inline-flex; width: fit-content; align-items: center; gap: 5px; min-height: 44px; }
 .shield { display: block; width: 30px; height: 30px; }
