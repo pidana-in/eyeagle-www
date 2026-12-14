@@ -2,11 +2,13 @@
 import { Image } from "astro:assets";
 
 import MainLayout from "../layouts/MainLayout.astro";
-import { bookCallHref, ctaHref } from "../data/site";
+import { bookCallHref, ctaHref, showNriPage } from "../data/site";
 import { EYEAGLE_SHOPIFY_CONFIG, estimateGstInr, formatInr, getEyEagleDevicePurchase } from "../components/playground/store/shopify-configurator";
 import HeroImage from "../assets/Aboutus/about-new-cta.png";
 import PreparedImage from "../assets/Aboutus/about-new-hero.png";
 import SeniorImage from "../assets/Protection/SeniorParent.png";
+
+if (!showNriPage) return Astro.redirect("/", 302);
 
 const metaTitle = "For NRIs | A Local Safety Plan for Parents in India";
 const metaDesc =

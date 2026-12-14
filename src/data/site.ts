@@ -5,9 +5,11 @@ export const siteMeta = {
   gtmId: "G-7HPVGH0CKQ",
 };
 
+export const showNriPage = false;
+
 export const navLinks = [
   { title: "How it Works", url: "/solution" },
-  { title: "For NRIs", url: "/for-nris" },
+  ...(showNriPage ? [{ title: "For NRIs", url: "/for-nris" }] : []),
   { title: "Bathroom Assessment", url: "/protection" },
   { title: "App", url: "/app" },
   { title: "About Us", url: "/about-us" },
