@@ -1,0 +1,15 @@
+.logo { display: inline-flex; align-items: center; gap: 4px; }
+.shield { display: block; width: 28px; height: 28px; }
+.wordmark { display: block; width: 108px; height: auto; }
+.logo[data-size="footer"] { gap: 5px; }
+.logo[data-size="footer"] .shield { width: 30px; height: 30px; }
+.logo[data-size="footer"] .wordmark { width: 122px; }
+
+@media (max-width: 600px) {
+  .logo[data-size="header"] .shield { width: 26px; height: 26px; }
+  .logo[data-size="header"] .wordmark { width: 96px; }
+}
+
+@media (max-width: 360px) {
+  .logo[data-size="header"] .wordmark { width: 90px; }
+}
