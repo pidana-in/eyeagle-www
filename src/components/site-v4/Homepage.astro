@@ -35,18 +35,31 @@ const firstYearInr = bundleSubtotalInr + estimateGstInr(bundleSubtotalInr);
 const comparisonInrPerUsd = 92.43; // 11 Dec 2026 reference rate.
 const approximateFirstYearUsd = Math.round(firstYearInr / comparisonInrPerUsd / 10) * 10;
 
+const videoStory = (file: string, author?: string, label = "Video testimonial") => ({
+  author,
+  label: author ? `${label} by ${author}` : label,
+  video: `/testimonials/${file}.mp4`,
+  poster: `/testimonials/${file}.webp`,
+});
+
 const familyStories = [
+  videoStory("ritika-sharma", "Dr. Ritika Sharma"),
   {
     author: "Jatin Narang, Ghaziabad",
     quote: "The high-decibel alarm is impressively loud, and I received an alert almost immediately during testing. It gives our family confidence we'll know right away if my father needs help.",
     context: "Testing the home alarm and app",
   },
+  videoStory("anil-jain", "Anil Jain"),
+  videoStory("dr-piyush", "Dr. Piyush"),
   {
     author: "Devender Kumar, Delhi",
     quote: "As someone living in a different city from my parents, this has been a game changer. The instant alerts give me peace of mind and keep me informed when it matters most during emergencies.",
     context: "Staying informed from another city",
   },
+  videoStory("ashok-kumar", "Ashok Kumar"),
+  videoStory("lokash", "Lokash"),
   { author: testimonialData.author.replace(/^—\s*/, ""), quote: testimonialData.quote, context: "Bathroom Protection" },
+  videoStory("using-the-sos-device", undefined, "Using the SOS device"),
 ];
 
 const systemPhotos = {
@@ -207,9 +220,7 @@ const responseTeamPhotos = {
     </section>
 
     <section id="testimonial" aria-labelledby="testimonial-title">
-      <div class={styles.wrap}>
-        <TestimonialRail stories={familyStories} />
-      </div>
+      <TestimonialRail stories={familyStories} />
     </section>
 
     <section class:list={[styles.band, styles.ownership]} id="ownership" aria-labelledby="ownership-title">
