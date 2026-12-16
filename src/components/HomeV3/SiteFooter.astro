@@ -1,5 +1,5 @@
 ---
-import SiteLogo from "./SiteLogo.astro";
+import SiteBrand from "./SiteBrand.astro";
 import styles from "../../styles/HomeV3/site-footer.module.css";
 
 interface Props {
@@ -8,67 +8,58 @@ interface Props {
   variant?: "default" | "figmaHome";
 }
 
-const { storeHref = "/store", storeLabel = "Get membership", variant = "default" } = Astro.props;
-
-const defaultFooterNavigation = [
-  [
-    { label: "Bathroom Protection", href: "/protection" },
-  ],
-  [
-    { label: storeLabel, href: storeHref },
-  ],
-  [
-    { label: "About Us", href: "/about-us" },
-    { label: "Contact", href: "/contact" },
-    { label: "Blog", href: "/blog" },
-  ],
-] as const;
-
-const figmaFooterNavigation = [
+const { storeHref = "/store", storeLabel = "Become a member", variant = "figmaHome" } = Astro.props;
+const actionEvent = storeLabel === "Become a member" ? "become_a_member_click" : storeLabel === "Get membership" ? "get_membership_click" : undefined;
+const navigation = [
   [
     { label: "Membership", href: "/membership" },
     { label: "App", href: "/app" },
     { label: "Bathroom Protection", href: "/protection" },
   ],
   [
-    { label: "Become a member", href: storeHref },
+    { label: "Our Story", href: "/about-us" },
     { label: "Blog", href: "/blog" },
   ],
   [
-    { label: "Our Story", href: "/about-us" },
     { label: "Contact", href: "/contact" },
     { label: "FAQs", href: "/membership#faqs" },
   ],
-] as const;
-
-const footerNavigation = variant === "figmaHome" ? figmaFooterNavigation : defaultFooterNavigation;
-
-// Warranty and service terms live in /tnc, so every footer links the same four policy pages.
-const legalNavigation = [
+];
+const policies = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Use", href: "/tnc" },
   { label: "Shipping", href: "/shipping" },
   { label: "Refunds", href: "/refund" },
-] as const;
+];
 ---
 
-<footer class={styles.footer} data-variant={variant}>
-  <div class={styles.primary}>
-    <a class={styles.brand} href="/" aria-label="EyEagle home"><SiteLogo inverse size="footer" /></a>
-    <div class={styles.verticalDivider} aria-hidden="true"></div>
-    <nav class={styles.navigation} aria-label="Footer navigation">
-      {footerNavigation.map((group) => (
-        <div class={styles.linkGroup}>
-          {group.map((item) => <a class={styles.link} href={item.href} data-analytics-event={item.label === "Become a member" ? "become_a_member_click" : item.label === "Get membership" ? "get_membership_click" : undefined} data-analytics-section="footer">{item.label}</a>)}
-        </div>
-      ))}
-    </nav>
-  </div>
-  <div class={styles.horizontalDivider} aria-hidden="true"></div>
-  <div class={styles.secondary}>
-    <nav class={styles.legalNavigation} aria-label="Legal navigation">
-      {legalNavigation.map((item) => <a class={styles.link} href={item.href}>{item.label}</a>)}
-    </nav>
-    <p class={styles.disclaimer}>© 2026 EyEagle. All rights reserved.<br />Service availability and applicable conditions may vary.</p>
+<footer class={styles.footer} data-variant={variant} aria-label="EyEagle footer">
+  <div class={styles.inner}>
+    <div class={styles.invitationTop}>
+      <h2 class={styles.title}>Closer to home.<br /><span>Even from afar.</span></h2>
+      <div class={styles.actions}>
+        <a class={styles.button} href={storeHref} data-analytics-event={actionEvent} data-analytics-section="footer">
+          {storeLabel}
+          <svg class={styles.arrow} width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" /></svg>
+        </a>
+        <a class={styles.secondaryButton} href="/contact">
+          Talk to our team
+          <svg class={styles.arrow} width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" /></svg>
+        </a>
+      </div>
+    </div>
+    <div class={styles.main}>
+      <a class={styles.brand} href="/" aria-label="EyEagle home"><SiteBrand inverse size="footer" /></a>
+      <nav class={styles.navigation} aria-label="Footer navigation">
+        {navigation.map(group => <div class={styles.linkGroup}>{group.map(item => <a class={styles.link} href={item.href}>{item.label}</a>)}</div>)}
+      </nav>
+    </div>
+    <div class={styles.legal}>
+      <p class={styles.copyright}>© 2026 EyEagle. All rights reserved.</p>
+      <nav class={styles.policies} aria-label="Legal navigation">
+        {policies.map(item => <a href={item.href}>{item.label}</a>)}
+      </nav>
+      <p class={styles.disclaimer}>Service availability and applicable conditions may vary.</p>
+    </div>
   </div>
 </footer>
