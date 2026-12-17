@@ -29,7 +29,6 @@ interface Props {
 
 const { preview = true } = Astro.props;
 const routes = getSiteRoutes(preview);
-const shippingStartLabel = "Shipping starts on 20th December";
 
 const {
   basePriceInr,
@@ -161,8 +160,8 @@ const faqItems = [
   },
   orderingOpen
     ? {
-      question: "When will my system ship?",
-      answer: `${shippingStartLabel}. After you order, installation details and the response plan are completed with our team.`,
+      question: "What happens after I order?",
+      answer: "Our team will work with you to arrange installation and set up your family’s response plan.",
     }
     : {
       question: "When can I order?",
@@ -212,9 +211,7 @@ const faqItems = [
     <div class={styles.layout}>
       <header class={styles.intro}>
         <div>
-          {orderingOpen
-            ? <p class={styles.eyebrow}>{shippingStartLabel}</p>
-            : <p class={styles.eyebrow}><span class={styles.dot} aria-hidden="true"></span> Ordering is currently unavailable</p>}
+          {!orderingOpen && <p class={styles.eyebrow}><span class={styles.dot} aria-hidden="true"></span> Ordering is currently unavailable</p>}
           <h1 id="store-title">Buy EyEagle</h1>
           {completeSystemOpen && deviceOnlyAvailable
             ? <p class={styles.introPrice}>From <span data-inr={EYEAGLE_DEVICE_ONLY.devicePriceInr}>{formatInr(EYEAGLE_DEVICE_ONLY.devicePriceInr)}</span> <span>+ GST <small class={styles.inrAlt} data-inr-alt={EYEAGLE_DEVICE_ONLY.devicePriceInr} data-suffix=" + GST" hidden></small> · installation included, plus membership</span></p>
@@ -433,13 +430,13 @@ const faqItems = [
             </form>
           )}
           <button class={styles.shareAction} data-share type="button">Share this setup with family</button>
-          <p class={styles.finePrint}>{orderingOpen && `${shippingStartLabel}. `}Checkout is in INR, and prices exclude GST, which is added at checkout. After any membership paid ahead here, it continues at {formatInr(membershipMonthlyInr)}/month + GST, billed separately, until cancelled. Installation is currently available in India.</p>
+          <p class={styles.finePrint}>Checkout is in INR, and prices exclude GST, which is added at checkout. After any membership paid ahead here, it continues at {formatInr(membershipMonthlyInr)}/month + GST, billed separately, until cancelled. Installation is currently available in India.</p>
           <p class={styles.finePrint} data-local-note hidden></p>
         </div>
       </div>
     </section>
 
-    <FAQSection eyebrow="Buying EyEagle" title="Questions before you buy." description="Delivery, installation, pricing and what happens after three years." items={faqItems} id="store-faqs" class={styles.faq} />
+    <FAQSection eyebrow="Buying EyEagle" title="Questions before you buy." description="Installation, pricing and membership." items={faqItems} id="store-faqs" class={styles.faq} />
   </main>
 </MainLayout>
 

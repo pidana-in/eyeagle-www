@@ -1,9 +1,11 @@
 ---
 import { getPolicies } from "./data";
+import { getSiteRoutes } from "../routes";
 import styles from "./footer-options.module.css";
 const { preview = true } = Astro.props;
-const policies = getPolicies(preview);
+const routes = getSiteRoutes(preview);
 const currentPath = Astro.url.pathname.replace(/\/+$/, "");
+const policies = getPolicies(preview).filter(link => currentPath !== routes.store || link.href !== routes.shipping);
 ---
 <div class={styles.legal}>
   <p class={styles.copyright}>© 2026 EyEagle. All rights reserved.</p>
