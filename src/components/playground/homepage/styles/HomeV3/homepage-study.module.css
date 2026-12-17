@@ -125,7 +125,7 @@
   .christmasHero .heroPicture img { object-position: 68% center; }
   .christmasHero .heroInner { padding-block-end: clamp(44px, 7.5svh, 72px); }
   .christmasHero .heroCopy { gap: 16px; }
-  .christmasHero .heroCopy h1 { font-size: clamp(44px, 12.8vw, 78px); }
+  .christmasHero .heroCopy h1 { font-size: clamp(38px, 15vw - 9px, 78px); }
 }
 
 .system .sectionHead { justify-items: center; text-align: center; }
