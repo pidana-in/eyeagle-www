@@ -1,0 +1,144 @@
+@import "./homepage/styles/home-v3-tokens.css";
+@import "./homepage/styles/home-v4-tokens.css";
+
+@font-face {
+  font-family: "Geist";
+  src: url("/playground/hero-assets/geist-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Faculty Glyphic";
+  src: url("/playground/hero-assets/faculty-glyphic-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/playground/hero-assets/instrument-serif-latin-400-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+body.eyeagle-study-theme {
+  /* Homepage study foundations. Page modules use these by role. */
+  --study-font-body: "Geist", Arial, sans-serif;
+  --study-font-display: "Faculty Glyphic", var(--study-font-body);
+  --study-hero-emphasis-font: "Instrument Serif", Georgia, serif;
+
+  --study-ink: #16191b;
+  --study-muted: #575b5d;
+  --study-rule: rgb(22 25 27 / 17%);
+  --study-paper: #f6f4ef;
+  --study-dark: #14171b;
+  --study-action: #d11f2b;
+  --study-action-hover: #b91b25;
+  --study-on-action: #fff;
+  --study-focus: #315efb;
+  --study-placeholder-fill: #deddd9;
+  --study-paper-grain: url("/playground/homepage-assets/paper-grain.png");
+  --study-paper-grain-size: 144px 144px;
+
+  --study-content-max: 1440px;
+  --study-page-gutter: clamp(32px, 5vw, 80px);
+  --study-section-spacing: clamp(80px, 8vw, 120px);
+  --study-section-gap: clamp(28px, 3.5vw, 44px);
+  --study-button-radius: 12px;
+  --study-button-secondary: #2a2a2a;
+  --study-card-radius: 16px;
+  --study-media-radius: 24px;
+
+  /* Blend the narrow-phone and desktop scales at 390px without a breakpoint jump. */
+  --study-hero-title-size: clamp(2rem, min(.557rem + 7.214vw, 1.454rem + 3.534vw), 5.5rem);
+  --study-hero-tracking: -.05em;
+  --study-hero-emphasis-tracking: -.01em;
+  --study-hero-support-size: clamp(17px, 1.5vw, 23px);
+  --study-section-title-size: clamp(2rem, .9375rem + 2.84375vw, 2.75rem);
+  --study-section-title-line: clamp(2.2rem, 1.03125rem + 3.125vw, 3.025rem);
+  --study-section-lead-size: clamp(16px, 1.4vw, 18px);
+  --study-section-lead-line: 1.5;
+
+  /* Font shorthands keep family, size, weight and line height together. */
+  --study-type-hero: 400 var(--study-hero-title-size) / 1.02 var(--study-font-display);
+  --study-type-hero-emphasis: italic 400 1.14em var(--study-hero-emphasis-font);
+  --study-type-section: 400 var(--study-section-title-size) / var(--study-section-title-line) var(--study-font-display);
+  --study-type-compact-title: var(--study-type-section);
+  --study-type-group: 400 var(--study-group-title-size) / 1.16 var(--study-font-display);
+  --study-type-feature: 500 var(--study-feature-title-size) / 1.25 var(--study-font-body);
+  --study-type-card: 500 var(--study-card-title-size) / 1.25 var(--study-font-body);
+  --study-type-canvas-title: 500 clamp(26px, 4vw, 42px) / 1.15 var(--study-font-body);
+  --study-eyebrow-size: 13px;
+  --study-eyebrow-tracking: .11em;
+  --study-display-tracking: -.025em;
+  --study-group-title-size: clamp(20px, 1.7vw, 26px);
+  --study-feature-title-size: clamp(18px, 1.65vw, 24px);
+  --study-card-title-size: 18px;
+  --study-figure-size: clamp(30px, 3vw, 40px);
+  --study-body-size: 16px;
+  --study-body-line: 1.48;
+  --study-body-sm-size: 15px;
+  --study-body-sm-line: 1.45;
+  --study-meta-size: 14px;
+  --study-meta-line: 1.43;
+  --study-fine-size: 13px;
+  --study-fine-line: 1.46;
+  --study-micro-size: 12px;
+  --study-micro-line: 1.4;
+  --study-button-size: 16px;
+  --study-button-line: 1.25;
+
+  /* Aliases for the earlier canvases and components that use the V3 names. */
+  --type-body-family: var(--study-font-body);
+  --type-display-family: var(--study-font-display);
+  --color-text: var(--study-ink);
+  --color-text-muted: var(--study-muted);
+  --color-text-soft: var(--study-muted);
+  --color-action: var(--study-action);
+  --color-action-hover: var(--study-action-hover);
+  --color-on-action: var(--study-on-action);
+  --color-focus: var(--study-focus);
+}
+
+.study-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.study-paper-surface {
+  --study-paper-gradient: linear-gradient(to right, #e8edf3, var(--study-paper) 48%, #f3e7dd);
+  background-color: var(--study-paper);
+  background-image: var(--study-paper-grain), var(--study-paper-gradient);
+  background-size: var(--study-paper-grain-size), cover;
+  background-repeat: repeat, no-repeat;
+}
+
+.study-paper-surface[data-paper="light"] {
+  --study-paper-wash: rgb(255 255 255 / 52%);
+  background-image: linear-gradient(var(--study-paper-wash), var(--study-paper-wash)),
+    var(--study-paper-grain), var(--study-paper-gradient);
+  background-size: cover, var(--study-paper-grain-size), cover;
+  background-repeat: no-repeat, repeat, no-repeat;
+}
+
+html:has(body.eyeagle-study-theme) { --site-header-height: 76px; }
+body.eyeagle-study-theme[data-menu-open="true"] { overflow: hidden; }
+
+@media (max-width: 1080px) {
+  html:has(body.eyeagle-study-theme) { --site-header-height: 70px; }
+}
+
+@media (max-width: 760px) {
+  body.eyeagle-study-theme {
+    --study-section-spacing: 66px;
+  }
+}

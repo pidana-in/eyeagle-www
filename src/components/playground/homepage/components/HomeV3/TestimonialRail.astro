@@ -1,0 +1,278 @@
+---
+type Story =
+  | { author: string; quote: string; context?: string }
+  | { video: string; label: string; poster?: string; captions?: string };
+
+interface Props {
+  stories: Story[];
+}
+
+const { stories } = Astro.props;
+---
+
+<div class="testimonial-rail" data-testimonial-rail>
+  <header class="rail-header">
+    <h2 id="testimonial-title">What families say</h2>
+  </header>
+  <ul class="rail-track" id="testimonial-track" role="list" aria-label="Family testimonials" tabindex="0">
+    {stories.map((story) => (
+      <li class:list={["story", { "story-with-video": "video" in story }]}>
+        <figure>
+          {"video" in story ? (
+            <>
+              <video src={story.video} poster={story.poster} aria-label={story.label} controls playsinline preload="none">
+                {story.captions && <track kind="captions" src={story.captions} srclang="en" label="English" />}
+              </video>
+              <button class="video-toggle" type="button" aria-label={`Play ${story.label}`} data-video-toggle hidden></button>
+            </>
+          ) : (
+            <>
+              <blockquote><p>“{story.quote}”</p></blockquote>
+              <figcaption>
+                <span>{story.author}</span>
+                {story.context && <small>{story.context}</small>}
+              </figcaption>
+            </>
+          )}
+        </figure>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .testimonial-rail {
+    --rail-gap: clamp(12px, 1.6vw, 24px);
+  }
+  .rail-header {
+    inline-size: min(100% - 2 * var(--edge), 1040px);
+    margin-inline: auto;
+    margin-block-end: var(--study-section-gap);
+  }
+  .rail-header h2 {
+    font-family: var(--type-v4-display-family);
+    font-size: var(--study-section-title-size);
+    font-weight: 400;
+    line-height: var(--study-section-title-line);
+    letter-spacing: -.025em;
+  }
+  .rail-track:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .rail-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, clamp(260px, 26vw, 304px));
+    gap: var(--rail-gap);
+    overflow-x: auto;
+    padding-block-end: 10px;
+    padding-inline: var(--edge);
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+  }
+  .story {
+    --story-padding: clamp(20px, 2.2vw, 28px);
+    aspect-ratio: 9 / 16;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--paper), white 35%);
+  }
+  .story figure {
+    position: relative;
+    block-size: 100%;
+    margin: 0;
+  }
+  .story:not(.story-with-video) figure {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 18px;
+    padding: var(--story-padding);
+  }
+  .story blockquote {
+    align-self: center;
+    max-block-size: 100%;
+    overflow-y: auto;
+    margin: 0;
+  }
+  .story blockquote p {
+    margin: 0;
+    font-size: clamp(18px, 1.5vw, 22px);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .story figcaption {
+    display: grid;
+    gap: 3px;
+    padding-block-start: 14px;
+    border-block-start: 1px solid var(--rule);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .story figcaption small { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .story video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    background: var(--ink);
+    object-fit: contain;
+  }
+  .video-toggle {
+    position: absolute;
+    inset: 0 0 48px;
+    cursor: pointer;
+  }
+  .video-toggle:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+  @media (max-width: 660px) {
+    .rail-header { margin-block-end: 22px; }
+  }
+</style>
+
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const hoverPreview = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  for (const rail of document.querySelectorAll("[data-testimonial-rail]")) {
+    const videos = Array.from(rail.querySelectorAll<HTMLVideoElement>("video"));
+    for (const video of videos) {
+      const figure = video.parentElement;
+      const toggle = figure?.querySelector<HTMLButtonElement>("[data-video-toggle]");
+      if (!figure || !toggle) continue;
+
+      const label = video.getAttribute("aria-label") ?? "testimonial";
+      let mutedBeforePreview: boolean | undefined;
+
+      const restoreAudio = () => {
+        if (mutedBeforePreview === undefined) return;
+        video.muted = mutedBeforePreview;
+        mutedBeforePreview = undefined;
+      };
+
+      const stopPreview = () => {
+        if (mutedBeforePreview === undefined) return;
+        video.pause();
+        restoreAudio();
+      };
+
+      figure.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse" || !hoverPreview.matches || videos.some((clip) => !clip.paused)) return;
+
+        mutedBeforePreview = video.muted;
+        video.muted = true;
+        video.play().catch(() => {
+          if (video.paused) restoreAudio();
+        });
+      });
+      figure.addEventListener("pointerleave", stopPreview);
+      hoverPreview.addEventListener("change", ({ matches }) => {
+        if (!matches) stopPreview();
+      });
+
+      toggle.addEventListener("click", () => {
+        if (video.paused) {
+          restoreAudio();
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+          restoreAudio();
+        }
+      });
+      toggle.hidden = false;
+
+      video.addEventListener("volumechange", () => {
+        if (!video.muted) mutedBeforePreview = undefined;
+      });
+      video.addEventListener("play", () => {
+        if (video.paused) return;
+        toggle.setAttribute("aria-label", `Pause ${label}`);
+        for (const otherVideo of videos) {
+          if (otherVideo !== video) otherVideo.pause();
+        }
+      });
+      for (const event of ["pause", "ended"]) {
+        video.addEventListener(event, () => {
+          if (!video.paused && !video.ended) return;
+          restoreAudio();
+          toggle.setAttribute("aria-label", `Play ${label}`);
+        });
+      }
+    }
+
+    const track = rail.querySelector<HTMLElement>(".rail-track");
+    if (!track) continue;
+
+    const pixelsPerSecond = 26;
+    let limit = 0;
+    let position = 0;
+    let direction = 1;
+    let frame = 0;
+    let previousTime: number | undefined;
+    let inView = false;
+    let hovered = false;
+    let touchPaused = false;
+    let touchTimeout = 0;
+
+    const advance = (time: number) => {
+      const elapsed = previousTime === undefined ? 0 : Math.min(time - previousTime, 50);
+      previousTime = time;
+      position = Math.max(0, Math.min(limit, position + direction * pixelsPerSecond * elapsed / 1000));
+      track.scrollLeft = position;
+      if (position >= limit) direction = -1;
+      if (position <= 0) direction = 1;
+      frame = requestAnimationFrame(advance);
+    };
+
+    const syncMotion = () => {
+      const shouldMove = !reducedMotion.matches && limit > 1 && inView && !hovered && !touchPaused
+        && !track.matches(":focus-within") && !videos.some((video) => !video.paused);
+
+      if (shouldMove && !frame) {
+        position = track.scrollLeft;
+        previousTime = undefined;
+        frame = requestAnimationFrame(advance);
+      } else if (!shouldMove && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
+
+    track.addEventListener("pointerenter", ({ pointerType }) => {
+      if (pointerType !== "mouse" && pointerType !== "pen") return;
+      hovered = true;
+      syncMotion();
+    });
+    track.addEventListener("pointerleave", () => {
+      hovered = false;
+      syncMotion();
+    });
+    track.addEventListener("touchstart", () => {
+      clearTimeout(touchTimeout);
+      touchPaused = true;
+      syncMotion();
+    }, { passive: true });
+    for (const event of ["touchend", "touchcancel"]) {
+      track.addEventListener(event, () => {
+        clearTimeout(touchTimeout);
+        touchTimeout = window.setTimeout(() => {
+          touchPaused = false;
+          syncMotion();
+        }, 1200);
+      }, { passive: true });
+    }
+    track.addEventListener("focusin", syncMotion);
+    track.addEventListener("focusout", () => queueMicrotask(syncMotion));
+    for (const event of ["play", "pause", "ended"]) rail.addEventListener(event, syncMotion, true);
+    reducedMotion.addEventListener("change", syncMotion);
+    new ResizeObserver(() => {
+      limit = Math.max(0, track.scrollWidth - track.clientWidth);
+      position = track.scrollLeft;
+      syncMotion();
+    }).observe(track);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncMotion();
+    }).observe(track);
+  }
+</script>
