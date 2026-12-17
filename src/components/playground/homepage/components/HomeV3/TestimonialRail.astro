@@ -1,8 +1,7 @@
 ---
-type Story = { context?: string } & (
-  | { author: string; quote: string }
-  | { author?: string; video: string; label: string; poster?: string; captions?: string }
-);
+type Story =
+  | { author: string; quote: string; context?: string }
+  | { video: string; label: string; poster?: string; captions?: string };
 
 interface Props {
   stories: Story[];
@@ -27,12 +26,14 @@ const { stories } = Astro.props;
               <button class="video-toggle" type="button" aria-label={`Play ${story.label}`} data-video-toggle hidden></button>
             </>
           ) : (
-            <blockquote><p>“{story.quote}”</p></blockquote>
+            <>
+              <blockquote><p>“{story.quote}”</p></blockquote>
+              <figcaption>
+                <span>{story.author}</span>
+                {story.context && <small>{story.context}</small>}
+              </figcaption>
+            </>
           )}
-          <figcaption>
-            <span>{"video" in story ? story.author ?? story.label : story.author}</span>
-            {story.context && <small>{story.context}</small>}
-          </figcaption>
         </figure>
       </li>
     ))}
@@ -125,16 +126,6 @@ const { stories } = Astro.props;
     cursor: pointer;
   }
   .video-toggle:focus-visible { outline: 2px solid white; outline-offset: -4px; }
-  .story-with-video figcaption {
-    position: absolute;
-    inset: 0 0 auto;
-    padding: var(--story-padding) var(--story-padding) 28px;
-    border: 0;
-    background: linear-gradient(to bottom, rgb(0 0 0 / 85%), rgb(0 0 0 / 64%) 55%, transparent);
-    color: white;
-    pointer-events: none;
-  }
-  .story-with-video figcaption small { color: rgb(255 255 255 / 90%); }
   @media (max-width: 660px) {
     .rail-header { margin-block-end: 22px; }
   }
