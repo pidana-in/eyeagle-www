@@ -3,6 +3,7 @@ import SiteHeader from "../../app/SiteHeader.astro";
 import SiteFooter from "../../app/SiteFooter.astro";
 import SiteAnalytics from "../../../site-v4/SiteAnalytics.astro";
 import SocialImage from "../../../site-v4/SocialImage.astro";
+import ChristmasCharm from "../../../site-v4/ChristmasCharm.astro";
 import "../../study-theme.css";
 
 interface Props {
@@ -54,6 +55,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <SiteHeader heroOverlay={heroOverlay} preview={preview} />
     <slot />
     <SiteFooter preview={preview} />
+    <ChristmasCharm />
   </body>
 </html>
 <style>

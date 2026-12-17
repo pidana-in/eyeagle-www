@@ -19,14 +19,26 @@ import {
 
 interface Props {
   preview?: boolean;
+  christmasHero?: boolean;
 }
 
-const { preview = true } = Astro.props;
+const { preview = true, christmasHero = false } = Astro.props;
 const routes = getSiteRoutes(preview);
 
 const photoRoot = "/playground/homepage-assets/editorial-daylight";
 const photo = (name: string) => `${photoRoot}/${name}.webp`;
 const heroPhotoRoot = "/playground/homepage-assets/cinematic-hero";
+const heroMedia = christmasHero
+  ? {
+      desktop: `${heroPhotoRoot}/hero-christmas-desktop.webp`,
+      mobile: `${heroPhotoRoot}/hero-christmas-mobile.webp`,
+      alt: "A father setting out Christmas gifts beside a tree, with a Santa-shaped shadow and an EyEagle device on the wall",
+    }
+  : {
+      desktop: `${heroPhotoRoot}/hero-desktop-original-device.webp`,
+      mobile: `${heroPhotoRoot}/hero-mobile-original-device.webp`,
+      alt: "An older woman in a sunlit bathroom beside the shield-shaped EyEagle alert device",
+    };
 const systemPhotoRoot = "/playground/homepage-assets/cinematic-system";
 const walkthroughPhotoRoot = "/playground/homepage-assets/cinematic-walkthrough";
 const responsePhotoRoot = "/playground/homepage-assets/cinematic-response";
@@ -109,15 +121,24 @@ const responseTeamPhotos = {
 
 <MainLayout preview={preview} title="EyEagle | Home safety and emergency response" desc="See how EyEagle connects parents at home with trusted people nearby and a 24/7 response team." heroOverlay>
   <main id="main-content" class:list={[styles.page, "study-paper-surface"]}>
-    <section class={styles.hero} aria-labelledby="study-title" data-nav-hero>
+    <section class:list={[styles.hero, { [styles.christmasHero]: christmasHero }]} aria-labelledby="study-title" data-nav-hero>
       <picture class={styles.heroPicture}>
-        <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset={`${heroPhotoRoot}/hero-mobile-original-device.webp`} />
-        <img src={`${heroPhotoRoot}/hero-desktop-original-device.webp`} alt="An older woman in a sunlit bathroom beside the shield-shaped EyEagle alert device" fetchpriority="high" />
+        <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset={heroMedia.mobile} />
+        <img src={heroMedia.desktop} alt={heroMedia.alt} fetchpriority="high" />
       </picture>
       <div class:list={[styles.wrap, styles.heroInner]}>
         <div class={styles.heroCopy}>
-          <h1 id="study-title">You can’t be <em>in India.</em><br />EyEagle always is.</h1>
-          <p>An emergency response system for parents living alone. 24 hours a day, 365 days a year.</p>
+          {christmasHero ? (
+            <>
+              <h1 id="study-title">A gift for the one <em>who played Santa.</em></h1>
+              <p>An at-home SOS button and a 24/7 response team for your parents in India.</p>
+            </>
+          ) : (
+            <>
+              <h1 id="study-title">You can’t be <em>in India.</em><br />EyEagle always is.</h1>
+              <p>An emergency response system for parents living alone. 24 hours a day, 365 days a year.</p>
+            </>
+          )}
           <div class={styles.actions}>
             <ButtonLink class={styles.action} href={routes.store} analyticsEvent="get_eyeagle_click" analyticsSection="hero">Get EyEagle</ButtonLink>
             <ButtonLink class={styles.outlineAction} href="#system-title" variant="inverse">See how it works <span aria-hidden="true">↓</span></ButtonLink>

@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import santaArtwork from "../../assets/Christmas/santa-sleigh.png";
+import { ctaHref } from "../../data/site";
+import { playgroundRoutes } from "../playground/routes";
+
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const storePaths = new Set<string>([
+  ctaHref,
+  "/cart",
+  playgroundRoutes.store,
+  playgroundRoutes.checkout,
+  "/playground/store-revamp",
+  "/playground/store-study-before",
+]);
+
+const sparkles = Array.from({ length: 12 }, (_, index) => ({
+  size: 2 + index % 5,
+  y: -9 + (index * 11 % 19),
+  drift: 7 + (index * 13 % 22),
+  delay: -(index * 137),
+}));
+---
+
+{!storePaths.has(path) && <christmas-charm class="christmas-charm" data-preview={path === playgroundRoutes.home ? "" : undefined} aria-hidden="true" hidden>
+  <canvas data-christmas-snow></canvas>
+  <div class="santa" data-christmas-santa>
+    <div class="santa-flight">
+      <div class="santa-trail">
+        {sparkles.map(({ size, y, drift, delay }) => (
+          <span style={`--size: ${size}px; --y: ${y}px; --drift: ${drift}px; --delay: ${delay}ms`}></span>
+        ))}
+      </div>
+      <div class="santa-player" data-santa-player></div>
+      <Image src={santaArtwork} alt="" width={560} format="webp" loading="lazy" decoding="async" draggable="false" />
+    </div>
+  </div>
+</christmas-charm>}
+
+<script>
+  import { initChristmasCharm } from "./christmas-charm";
+
+  class ChristmasCharm extends HTMLElement {
+    cleanup?: () => void;
+
+    connectedCallback() {
+      this.cleanup = initChristmasCharm(this);
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+    }
+  }
+
+  customElements.define("christmas-charm", ChristmasCharm);
+</script>
+
+<style>
+  .christmas-charm { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
+  canvas { display: block; width: 100%; height: 100%; mask-image: linear-gradient(#000 75%, #0009); }
+  .santa { position: absolute; inset-block-start: clamp(88px, 17%, 175px); inset-inline-start: 0; width: clamp(148px, 23vw, 300px); visibility: hidden; }
+  .santa[data-travelling="true"] { visibility: visible; }
+  .santa-flight { position: relative; aspect-ratio: 40 / 13; }
+  .santa-player, .santa img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .santa img { object-fit: contain; user-select: none; }
+  .santa[data-ready="true"] img { visibility: hidden; }
+  [data-travelling="true"] .santa-flight { animation: santa-float 1.8s ease-in-out infinite alternate; }
+  .santa-trail { position: absolute; left: 9%; bottom: 22%; }
+  .santa-trail span { position: absolute; top: var(--y); width: var(--size); height: var(--size); background: #ffe2b6; opacity: 0; clip-path: polygon(50% 0, 63% 38%, 100% 50%, 63% 62%, 50% 100%, 37% 62%, 0 50%, 37% 38%); }
+  .santa-trail span:nth-child(even) { border-radius: 50%; clip-path: none; background: #fff8ef; }
+  [data-travelling="true"] .santa-trail span { animation: santa-sparkle 1.8s linear var(--delay) infinite; }
+  [data-motion-paused="true"] .santa-flight, [data-motion-paused="true"] .santa-trail span { animation-play-state: paused; }
+  :global(body[data-menu-open="true"]) .christmas-charm,
+  :global(body[data-menu-open="true"]) .santa { visibility: hidden; }
+  @keyframes santa-float { to { transform: translateY(-7px); } }
+  @keyframes santa-sparkle {
+    0% { opacity: 0; transform: scale(0.8); }
+    15%, 55% { opacity: 0.8; }
+    100% { opacity: 0; transform: translate(-54px, var(--drift)) scale(0.5); }
+  }
+  @media (prefers-reduced-motion: reduce) { .christmas-charm { display: none; } }
+</style>
