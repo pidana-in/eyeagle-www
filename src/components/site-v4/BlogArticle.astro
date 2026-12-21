@@ -1,0 +1,124 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { getImage, Image } from "astro:assets";
+import { blogTopic } from "../../utils/blog-topic";
+import { getSiteRoutes } from "../playground/routes";
+import MainLayout from "../playground/homepage/layouts/MainLayout.astro";
+import ArticleBody from "../playground/blog/ArticleBody.astro";
+import ArticleShare from "../playground/blog/ArticleShare.astro";
+import styles from "../playground/blog/article-study.module.css";
+
+interface Props {
+  entry: CollectionEntry<"blogs">;
+  preview?: boolean;
+}
+
+const { entry, preview = true } = Astro.props;
+const routes = getSiteRoutes(preview);
+
+const { Content, headings } = await render(entry);
+const { title: originalTitle, desc: description, category, author, authorRole, date } = entry.data;
+const title = originalTitle.replace(/\s*\|\s*EyEagle\s*$/i, "");
+const normalizeTitle = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+const firstHeading = headings[0];
+const repeatedTitle = firstHeading?.depth === 1 &&
+  /^\s*<h1[\s>]/i.test(entry.rendered?.html ?? "") &&
+  normalizeTitle(firstHeading.text) === normalizeTitle(title) ? firstHeading : undefined;
+const sections = headings.filter((heading) => heading.depth <= 2 && heading !== repeatedTitle);
+const related = preview ? [] : (await getCollection("blogs", ({ id }) => id !== entry.id))
+  .sort((a, b) => Number(blogTopic(b.data.title) === blogTopic(title)) - Number(blogTopic(a.data.title) === blogTopic(title)) || b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+const published = new Intl.DateTimeFormat("en-IN", { dateStyle: "long", timeZone: "UTC" }).format(date);
+const canonicalPath = `/blogs/${entry.data.slug ?? entry.id}`;
+const articleUrl = new URL(canonicalPath, Astro.site ?? "https://eyeagle.ai").href;
+const socialImage = preview ? undefined : await getImage({ src: entry.data.img, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 82 });
+---
+
+<MainLayout
+  preview={preview}
+  title={`${title} | EyEagle`}
+  desc={description ?? `Read ${title} on the EyEagle blog.`}
+  canonicalPath={canonicalPath}
+  metaImage={socialImage?.src}
+  article={socialImage && { headline: title, author, datePublished: date.toISOString(), image: new URL(socialImage.src, articleUrl).href }}
+>
+  <main id="main-content" class:list={[styles.page, "study-paper-surface"]} data-paper="light">
+    <article aria-labelledby="article-title">
+      <header class={styles.opening}>
+        <div class:list={[styles.wrap, styles.masthead]}>
+          <div class={styles.heading}>
+            <div class={styles.breadcrumb}>
+              <a href={routes.blog}>Blog</a>
+              {category !== "Blog" && <><span aria-hidden="true">/</span><span>{category}</span></>}
+            </div>
+            <h1 id="article-title">
+              {repeatedTitle && repeatedTitle.slug !== "article-title" && <span id={repeatedTitle.slug} aria-hidden="true"></span>}
+              {title}
+            </h1>
+            {description && <p class={styles.standfirst}>{description}</p>}
+
+            <div class={styles.byline}>
+              <p><strong>{author}</strong>{authorRole && <span>{authorRole}</span>}</p>
+              <time datetime={date.toISOString()}>{published}</time>
+            </div>
+
+            <ArticleShare articleUrl={articleUrl} title={title} />
+          </div>
+
+          <div class={styles.cover} aria-hidden="true">
+            {!preview && <Image src={entry.data.img} alt="" width={960} priority />}
+          </div>
+        </div>
+      </header>
+
+      <div class:list={[styles.wrap, styles.reading]}>
+        {sections.length > 1 && (
+          <aside class={styles.readingAside}>
+            <details class={styles.contents} data-article-contents>
+              <summary>In this article</summary>
+              <nav aria-label="In this article">
+                <ol>
+                  {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+                </ol>
+              </nav>
+            </details>
+            <div class={styles.sidebarShare}>
+              <p>Share article</p>
+              <ArticleShare articleUrl={articleUrl} title={title} />
+            </div>
+          </aside>
+        )}
+        <div class={styles.prose}>
+          <ArticleBody omitLeadingTitle={Boolean(repeatedTitle)} preview={preview}><Content /></ArticleBody>
+          {!preview && (
+            <section class={styles.articleEnd} aria-labelledby="article-resources">
+              <h2 id="article-resources">Home safety support</h2>
+              <ul>
+                <li><a href="/protection">Get bathroom assessment</a></li>
+                <li><a href={routes.inquiry}>Book a safety audit</a></li>
+                <li><a href={routes.store}>Get your kit today</a></li>
+              </ul>
+            </section>
+          )}
+          {related.length > 0 && (
+            <section class={styles.articleEnd} aria-labelledby="related-reading-title">
+              <h2 id="related-reading-title">Related reading</h2>
+              <ul>
+                {related.map(({ id, data }) => (
+                  <li><a href={`${routes.articles}/${data.slug ?? id}`}>{data.title.replace(/\s*\|\s*EyEagle\s*$/i, "")}</a></li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <div class={styles.articleEnd}><a href={routes.blog}>← All stories</a></div>
+        </div>
+      </div>
+    </article>
+  </main>
+</MainLayout>
+
+<script>
+  const contents = document.querySelector<HTMLDetailsElement>("[data-article-contents]");
+
+  if (contents && window.matchMedia("(min-width: 901px)").matches) contents.open = true;
+</script>

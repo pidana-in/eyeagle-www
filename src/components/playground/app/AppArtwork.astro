@@ -1,0 +1,130 @@
+---
+import Icon from "./ArtworkIcon.astro";
+import art from "./app-artwork.module.css";
+
+type Artwork = "hero" | "alert" | "responders" | "team" | "location" | "oneTap" | "pin" | "nest" | "records" | "health" | "insurance" | "documents" | "download";
+
+interface Props {
+  kind: Artwork;
+  label: string;
+}
+
+const { kind, label } = Astro.props;
+const contacts = [
+  { initials: "AM", name: "Asha", status: "On the way" },
+  { initials: "RM", name: "Ravi", status: "Seen" },
+  { initials: "SK", name: "Sana", status: "Alerted" },
+];
+const records = [
+  { title: "Health", description: "Allergies and medications", icon: "pulse" },
+  { title: "Insurance", description: "Policy details", icon: "shield" },
+  { title: "Documents", description: "Identity and medical records", icon: "file" },
+] as const;
+---
+
+<figure class:list={[art.scene, art[kind]]} role="img" aria-label={label}>
+  <div class={art.composition} aria-hidden="true" data-app-artwork-layers>
+    {(kind === "hero" || kind === "alert" || kind === "records") && (
+      <div class={art.phone}>
+        <div class={art.screen}>
+          <div class={art.statusBar}><b>9:41</b><span></span><b>▮▮▮</b></div>
+          {kind === "hero" && (
+            <div class={art.phoneHome}>
+              <div class={art.appName}><i class:list={[art.icon, art.red]}><Icon name="shield" /></i> Nest</div>
+              <div class={art.heroPhoneHeader}><small>YOUR SAFETY CIRCLE</small><strong>Your Nest</strong></div>
+              <div class={art.phoneContacts}>
+                {contacts.map(({ name, initials }) => <div><span class={art.avatar}>{initials}</span><small>{name}</small></div>)}
+              </div>
+              <div class={art.phoneSOS}><i class:list={[art.icon, art.red]}><Icon name="alert" /></i><span><b>Send an SOS</b><small>Alert your Nest</small></span><Icon name="arrow" /></div>
+              <div class={art.phoneSOS}><i class:list={[art.icon, art.green]}><Icon name="file" /></i><span><b>Health & documents</b><small>Keep important information handy</small></span></div>
+            </div>
+          )}
+          {kind === "alert" && (
+            <div class={art.lockScreen}>
+              <span>Tuesday, 8 December</span>
+              <b>6:42</b>
+              <div class={art.lockLight}></div>
+              <div class={art.alertNotice}>
+                <i class:list={[art.icon, art.red]}><Icon name="alert" /></i>
+                <span><b>Home SOS triggered</b><small>EyEagle device · Home</small></span><small>now</small>
+              </div>
+            </div>
+          )}
+          {kind === "records" && (
+            <div class={art.phoneHome}>
+              <div class={art.appName}><i class:list={[art.icon, art.green]}><Icon name="file" /></i> Nest</div>
+              <div class={art.heroPhoneHeader}><small>PERSONAL INFORMATION</small><strong>Health &<br />documents</strong></div>
+              {records.map(({ title, description, icon }) => (
+                <div class={art.phoneSOS}><i class:list={[art.icon, art.green]}><Icon name={icon} /></i><span><b>{title}</b><small>{description}</small></span><Icon name="arrow" /></div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    )}
+
+    {kind === "hero" && (
+      <>
+        <div class:list={[art.notification, art.heroNotice]}><i class:list={[art.icon, art.red]}><Icon name="alert" /></i><span><b>Home SOS triggered</b><small>EyEagle device · Home</small></span><small>now</small></div>
+        <div class:list={[art.notification, art.heroResponse]}><span class={art.avatar}>AM</span><span><b>Asha is on the way</b><small>Your Nest · SOS response</small></span><i class:list={[art.icon, art.green]}><Icon name="check" /></i></div>
+      </>
+    )}
+
+    {kind === "responders" && (
+      <div class={art.roster}>
+        <div class={art.rosterHeading}><Icon name="people" /> Your Nest</div>
+        {contacts.map(({ initials, name, status }) => (
+          <div class={art.contact}><span class={art.avatar}>{initials}</span><b>{name}</b><span class={art.contactStatus}>{status}</span></div>
+        ))}
+      </div>
+    )}
+
+    {kind === "team" && (
+      <div class={art.updates}>
+        <div class={art.updatePrevious}><i class={art.icon}><Icon name="alert" /></i><span><b>SOS received</b><small>6:42 PM</small></span></div>
+        <div class={art.updateCurrent}><i class={art.icon}><Icon name="team" /></i><span><b>Coordinating help</b><small>EyEagle Response Team · 6:44 PM</small></span></div>
+      </div>
+    )}
+
+    {(kind === "location" || kind === "pin") && (
+      <div class={art.mapPosition}>
+        <div class={art.mapPin}><Icon name="pin" /></div>
+        <div class={art.locationTag}><span><b>{kind === "location" ? "Location shared" : "Current location"}</b><small>Visible to your Nest</small></span><i class={art.icon}><Icon name="check" /></i></div>
+      </div>
+    )}
+
+    {kind === "oneTap" && (
+      <div class={art.sosControl}><span class={art.sosRing}><Icon name="alert" /></span><b>Send SOS</b><small>From the Nest app</small></div>
+    )}
+
+    {kind === "nest" && (
+      <div class={art.nestAlert}>
+        <div class={art.nestAvatars}>{contacts.map(({ initials }) => <span class={art.avatar}>{initials}</span>)}</div>
+        <div class={art.notification}><i class={art.icon}><Icon name="check" /></i><span><b>Your Nest was alerted</b><small>Asha, Ravi and Sana</small></span></div>
+      </div>
+    )}
+
+    {kind === "records" && (
+      <div class:list={[art.notification, art.recordsNotice]}><i class:list={[art.icon, art.green]}><Icon name="pulse" /></i><span><b>Medical profile</b><small>Allergies · Medications</small></span></div>
+    )}
+
+    {kind === "health" && (
+      <div class={art.recordPanel}><div class={art.recordHeader}><i class={art.icon}><Icon name="pulse" /></i><b>Medical profile</b></div><div><span>Allergies</span><b>Penicillin</b></div><div><span>Medications</span><b>Medication list</b></div></div>
+    )}
+
+    {kind === "insurance" && (
+      <div class={art.policy}><div class={art.recordHeader}><i class={art.icon}><Icon name="shield" /></i><b>Health insurance</b></div><div><small>POLICY NUMBER</small><b>•••• 4831</b></div></div>
+    )}
+
+    {kind === "documents" && (
+      <div class={art.files}>
+        <div><i class={art.icon}><Icon name="file" /></i><span><b>Identity document</b><small>PDF</small></span></div>
+        <div><i class={art.icon}><Icon name="file" /></i><span><b>Medical records</b><small>PDF</small></span></div>
+      </div>
+    )}
+
+    {kind === "download" && (
+      <div class={art.appTile}><Icon name="shield" /><b>Nest</b></div>
+    )}
+  </div>
+</figure>

@@ -1,0 +1,300 @@
+.main {
+  --ink: var(--study-ink);
+  --muted: var(--study-muted);
+  --rule: var(--study-rule);
+  --dark: var(--study-dark);
+  --edge: clamp(32px, 5vw, 80px);
+  color: var(--ink);
+}
+
+.wrap {
+  width: min(100% - var(--edge) * 2, 1280px);
+  margin-inline: auto;
+}
+
+.main :is(h1, h2) {
+  font-family: var(--type-v4-display-family);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.main h2 {
+  font: var(--study-type-section);
+  letter-spacing: var(--study-display-tracking);
+}
+
+.main h3 {
+  font-size: clamp(18px, 1.65vw, 24px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+.sectionHead { display: grid; justify-items: start; gap: 10px; }
+
+.eyebrow,
+.teamLabel {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.eyebrow { color: var(--color-action); }
+
+.intro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(600px, 86svh, 850px);
+  align-items: center;
+  padding-block: 148px 94px;
+  background: var(--dark);
+  color: var(--color-text-on-dark);
+  text-align: center;
+}
+
+.introVisual {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 26%, #323334, var(--dark) 72%);
+}
+
+.introCopy { display: grid; justify-items: center; gap: 24px; }
+.intro .eyebrow { color: var(--color-text-on-dark-muted); }
+
+.intro h1 {
+  max-width: 900px;
+  font: var(--study-type-hero);
+  letter-spacing: var(--study-hero-tracking);
+}
+
+.intro h1 em {
+  display: block;
+  font: var(--study-type-hero-emphasis);
+  letter-spacing: var(--study-hero-emphasis-tracking);
+  line-height: inherit;
+}
+
+.heroDescription {
+  max-width: 37ch;
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--study-hero-support-size);
+  text-wrap: pretty;
+}
+
+.editorial {
+  --column-gap: clamp(32px, 6vw, 88px);
+  display: grid;
+  row-gap: var(--study-section-spacing);
+  width: min(100% - max(var(--edge), 22px) * 2, 1160px);
+  margin-inline: auto;
+  padding-block: var(--study-section-spacing);
+}
+
+.spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--column-gap);
+}
+
+.story {
+  grid-template-areas:
+    "origin portrait"
+    "changed changed";
+  align-items: center;
+}
+
+.origin { grid-area: origin; }
+
+.changed {
+  grid-area: changed;
+  align-items: start;
+  row-gap: 14px;
+  margin-block-start: var(--study-section-spacing);
+}
+
+.storyPhoto {
+  grid-area: portrait;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  justify-self: center;
+  border-radius: 4px;
+}
+
+.changed h2 span { display: block; }
+.changed .storyCopy { margin-block-start: 28px; }
+
+.storyCopy,
+.sectionDescription {
+  max-width: 54ch;
+  color: var(--muted);
+  font-size: var(--study-section-lead-size);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.storyCopy {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.storyCopy .emphasis,
+.changed .storyCopy p:last-child { color: var(--ink); font-weight: 500; }
+
+.changed,
+.beliefs,
+.closing { position: relative; }
+
+.changed::before,
+.beliefs::before,
+.closing::before {
+  position: absolute;
+  inset-block-start: calc(var(--study-section-spacing) / -2);
+  inset-inline: 0;
+  border-block-start: 1px solid var(--rule);
+  content: "";
+}
+
+.beliefsHeading { align-items: end; row-gap: 12px; }
+.beliefsHeading h2 { max-width: 22ch; }
+
+.beliefsList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block-start: var(--study-section-gap);
+  padding-block: 20px;
+  border-block: 1px solid var(--rule);
+}
+
+.belief { padding-inline: clamp(14px, 2.6vw, 36px); }
+.belief:first-child { padding-inline-start: 0; }
+.belief:last-child { padding-inline-end: 0; }
+.belief + .belief { border-inline-start: 1px solid var(--rule); }
+.belief p { margin-block-start: 8px; }
+
+.belief p,
+.teamMember p:not(.teamLabel) {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.teamList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px clamp(24px, 4vw, 52px);
+  margin-block-start: var(--study-section-gap);
+}
+
+.teamMember {
+  display: grid;
+  grid-template-columns: clamp(112px, 12vw, 176px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 2vw, 26px);
+  padding-block: 22px 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.teamPortrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.teamBio { display: grid; gap: 16px; }
+.teamDetail { max-width: 37ch; }
+
+.teamIdentity h3 {
+  font-family: var(--type-v4-display-family);
+  font-size: var(--type-v4-feature-title-size);
+  font-weight: 400;
+  line-height: 1.16;
+}
+
+.teamIdentity h3 + p { margin-block-start: 5px; }
+.teamLabel { margin-block-end: 5px; color: var(--muted); }
+
+.closing {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.closing h2 { max-width: 24ch; }
+.closing .sectionDescription { max-width: 42ch; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.actions :is(.primaryAction, .secondaryAction) {
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.actions .secondaryAction[data-variant="inverse"] {
+  border: 1px solid rgb(22 25 27 / 22%);
+  background: transparent;
+  color: var(--ink);
+}
+
+.secondaryAction img { filter: brightness(0); }
+
+@media (hover: hover) and (pointer: fine) {
+  .actions .secondaryAction[data-variant="inverse"]:hover { background: rgb(22 25 27 / 7%); }
+}
+
+.introCopy {
+  transition: opacity 520ms var(--motion-ease-enter), transform 520ms var(--motion-ease-enter);
+}
+
+.introCopy:global([data-reveal-pending]) { opacity: 0; transform: translateY(12px); }
+
+@media (max-width: 900px) {
+  .teamList { grid-template-columns: minmax(0, 1fr); }
+  .teamMember { grid-template-columns: 144px minmax(0, 1fr); }
+  .teamDetail { max-width: 53ch; }
+}
+
+@media (max-width: 760px) {
+  .main { --edge: 18px; }
+
+  .intro { min-height: min(620px, 82svh); padding-block: 120px 75px; }
+  .introCopy { gap: 18px; }
+  .intro h1 em { display: inline; }
+  .heroDescription { max-width: 32ch; }
+
+  .spread { grid-template-columns: minmax(0, 1fr); }
+  .story { grid-template-areas: "origin" "portrait" "changed"; }
+  .storyPhoto { max-width: 330px; margin-block-start: var(--study-section-gap); }
+  .changed .storyCopy { margin-block-start: 0; }
+  .closing { row-gap: 22px; }
+}
+
+@media (max-width: 520px) {
+  .beliefsList { grid-template-columns: minmax(0, 1fr); padding-block: 0; }
+  .belief { padding: 14px 0; }
+  .belief p { margin-block-start: 5px; }
+  .belief + .belief { border-top: 1px solid var(--rule); border-inline-start: 0; }
+  .teamMember { grid-template-columns: minmax(82px, 104px) minmax(0, 1fr); gap: 12px 16px; }
+  .teamBio { display: contents; }
+  .teamIdentity { align-self: center; }
+  .teamDetail { grid-column: 1 / -1; }
+}
+
+@media (max-width: 360px) {
+  .main { --edge: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introCopy:global([data-reveal-pending]) { opacity: 1; transform: none; }
+}

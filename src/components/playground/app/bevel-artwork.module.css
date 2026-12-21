@@ -1,0 +1,154 @@
+.figure {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.canvas { position: absolute; inset: 0; }
+.phone {
+  --bezel: clamp(3px, 1cqw, 6px);
+  --phone-radius: clamp(16px, 6cqw, 42px);
+  position: absolute;
+  width: clamp(158px, 64cqw, 276px);
+  aspect-ratio: 1 / 2.25;
+  padding: var(--bezel);
+  border: 1px solid #62616a;
+  border-radius: var(--phone-radius);
+  background: linear-gradient(142deg, #f5f1ed 0%, #aaa6ae 12%, #32313a 30%, #41404a 76%, #adaab2 100%);
+  box-shadow: 0 22px 46px -16px #28212b66, 0 1px 1px #fff inset;
+}
+.screen {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #232229;
+  border-radius: calc(var(--phone-radius) - var(--bezel) - 1px);
+  background: var(--screen-surface);
+}
+.screen img,
+.detail img {
+  display: block;
+  max-width: none;
+  height: auto;
+  border-radius: 0;
+}
+.screen img { width: 100%; }
+
+.hero { height: auto; overflow: visible; }
+.hero .canvas {
+  --hero-phone: clamp(148px, 49cqw, 310px);
+  position: relative;
+  display: grid;
+  width: min(100%, var(--hero-phone) * 2.64);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  justify-items: center;
+  margin-inline: auto;
+  padding: 4px 0 24px;
+}
+.hero .phone {
+  --bezel: clamp(3px, .7cqw, 7px);
+  --phone-radius: clamp(19px, 5cqw, 44px);
+  position: relative;
+  width: calc(var(--hero-phone) * .91);
+  grid-row: 1;
+}
+.hero .left { grid-column: 1; justify-self: start; margin-top: clamp(16px, 4.8cqw, 46px); }
+.hero .center { z-index: 1; width: var(--hero-phone); grid-column: 2; }
+.hero .right { grid-column: 3; justify-self: end; margin-top: clamp(23px, 6.2cqw, 58px); }
+
+.alert .solo {
+  inset: var(--alert-phone-top, 4%) auto auto 50%;
+  width: var(--alert-phone-width, clamp(158px, 64cqw, 276px));
+  transform: translateX(-50%) rotate(var(--alert-phone-rotation, 0deg));
+}
+.alert .screen img { margin-top: var(--alert-screen-offset, -11%); }
+
+.location .phone,
+.records .phone {
+  --phone-radius: clamp(21px, 5cqw, 40px);
+  width: clamp(128px, 37cqw, 268px);
+}
+.location .before { top: 5%; left: 11%; transform: rotate(-8deg); }
+.location .after { z-index: 1; top: 13%; right: 11%; transform: rotate(8deg); }
+.records .profile { top: 7%; left: 11%; transform: rotate(-7deg); }
+.records .profile img { margin-top: -12%; }
+.records .document { z-index: 1; top: 18%; right: 12%; transform: rotate(8deg); }
+
+.detail {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 87%;
+  overflow: hidden;
+  border-radius: clamp(10px, 3.7cqw, 21px);
+  box-shadow: 0 16px 30px -11px #4c344e65;
+  transform: translate(-50%, -50%);
+}
+.detail img { position: absolute; top: var(--shot-top); left: var(--shot-left); width: var(--shot-width); }
+.responders .detail { width: 94%; box-shadow: none; filter: drop-shadow(0 12px 12px #4f285042); }
+.team .detail { width: 87%; background: #f9e5e4; transform: translate(-50%, -50%) rotate(-3deg); }
+.oneTap .canvas { background: radial-gradient(ellipse at 50% 90%, #ecd3d6, transparent 65%), #f1e6e7; }
+.oneTap .detail {
+  width: min(68%, 222px);
+  background: #f6f4f2;
+  transform: translate(-50%, -50%) rotate(-5deg);
+}
+.pin .canvas { background: radial-gradient(ellipse at 56% 73%, #edbbc1, transparent 66%), #ebd9dd; }
+.pin .solo {
+  top: 6%;
+  left: 46%;
+  width: clamp(160px, 61cqw, 258px);
+  transform: translateX(-50%) rotate(-6deg);
+}
+.pin .screen img { margin-top: -80%; }
+.pin .detail {
+  inset: 73% auto auto 50%;
+  width: 88%;
+  background: #ff3645;
+  outline: 5px solid #ff3645;
+  transform: translate(-50%, -50%) rotate(3deg);
+}
+.nest .canvas { background: radial-gradient(ellipse at 63% 76%, #f3b7b9, transparent 66%), #eeccd2; }
+.nest .detail { background: #ffe8ea; transform: translate(-50%, -50%) rotate(-3deg); }
+.health .canvas { background: radial-gradient(ellipse at bottom, #bcd8c9, transparent 75%), #e2eee6; }
+.health .detail { background: #f6f4f2; outline: 8px solid #f6f4f2; transform: translate(-50%, -50%) rotate(-4deg); }
+.insurance .canvas { background: radial-gradient(ellipse at 60% 90%, #a9cab9, transparent 70%), #d9e8e2; }
+.insurance .detail { width: min(52%, 194px); background: #198458; transform: translate(-50%, -50%) rotate(7deg); }
+.documents .canvas { background: radial-gradient(ellipse at 45% 88%, #bbd0ee, transparent 70%), #e0e9f3; }
+.documents .detail {
+  width: min(72%, 267px);
+  background: #fff;
+  outline: 6px solid #fff;
+  transform: translate(-50%, -50%) rotate(-5deg);
+}
+
+.download .canvas {
+  background: url("/playground/app-assets/bevel-study/entryway.webp") 54% 50% / cover #eae4dc;
+}
+.download .solo {
+  top: 7%;
+  left: 52%;
+  width: clamp(154px, 47cqw, 220px);
+  transform: translateX(-50%) rotate(13deg);
+}
+
+:global([data-app-art="option-3"]) :is(.oneTap, .pin, .nest, .health, .insurance, .documents) .canvas {
+  background:
+    radial-gradient(ellipse at 23% 11%, #fbf7ef, transparent 70%),
+    linear-gradient(144deg, #ece7e1 7%, var(--mockup-shade));
+}
+:global([data-app-art="option-3"]) .detail { outline: none; }
+.oneTap { --mockup-shade: #d8c4ba; }
+.pin { --mockup-shade: #c8ceda; }
+.nest { --mockup-shade: #ddc6c4; }
+.health { --mockup-shade: #c6d3c9; }
+.insurance { --mockup-shade: #d3d3bd; }
+.documents { --mockup-shade: #c4cddf; }
+:global([data-app-art="option-3"]) .download .canvas { background: none; }
+
+@container (width < 380px) {
+  .location .before, .records .profile { left: 10%; }
+  .location .after, .records .document { right: 10%; }
+}

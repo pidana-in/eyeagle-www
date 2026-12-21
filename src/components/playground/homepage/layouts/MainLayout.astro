@@ -1,0 +1,94 @@
+---
+import ProductionLayout from "../../../../layouts/MainLayout.astro";
+import ProductionHeader from "../../../HomeV3/SiteHeader.astro";
+import ProductionFooter from "../../../HomeV3/SiteFooter.astro";
+import "../../study-theme.css";
+
+interface Props {
+  title?: string;
+  desc?: string;
+  bodyClass?: string;
+  heroOverlay?: boolean;
+  preview?: boolean;
+  metaImage?: string;
+  canonicalPath?: string;
+  socialCard?: string;
+  schemaType?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  article?: { headline: string; author: string; datePublished: string; image: string };
+  showHeaderAction?: boolean;
+}
+
+const {
+  title = "Homepage canvas | EyEagle",
+  desc = "",
+  bodyClass = "",
+  heroOverlay = false,
+  preview = true,
+  metaImage,
+  canonicalPath,
+  socialCard,
+  schemaType,
+  article,
+  showHeaderAction = true,
+} = Astro.props;
+const pageClass = ["eyeagle-home-v4", "eyeagle-study-theme", bodyClass].join(" ");
+---
+<ProductionLayout
+  title={preview ? `${title} · Canvas` : title}
+  noindex={preview}
+  desc={desc}
+  bodyClass={pageClass}
+  showChrome={false}
+  socialCard={socialCard}
+  canonicalPath={canonicalPath}
+  schemaType={schemaType}
+  metaImage={metaImage}
+  metaImageAlt={article?.headline}
+  metaImageWidth={metaImage ? 1200 : undefined}
+  metaImageHeight={metaImage ? 630 : undefined}
+  article={article}
+>
+  <ProductionHeader slot="header" solidAtTop={!heroOverlay} variant="figmaHome" showAction={showHeaderAction} />
+  <slot />
+  <ProductionFooter slot="footer" variant="figmaHome" />
+</ProductionLayout>
+<style>
+
+  :global(*), :global(*::before), :global(*::after) { box-sizing: border-box; }
+  :global(main a) { text-decoration: none; }
+
+  :global(html),
+  :global(body) {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100%;
+    background: #14171b;
+  }
+
+  :global(a) { color: inherit; text-decoration: none; }
+  :global(button) { margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  :global(img), :global(svg) { display: block; vertical-align: middle; }
+  :global(img) { max-width: 100%; height: auto; }
+  :global(h1), :global(h2), :global(h3), :global(p), :global(figure) { margin: 0; }
+  :global(ol), :global(ul) { margin: 0; padding: 0; list-style: none; }
+  :global(table) { border-collapse: collapse; }
+  :global(html) { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+  :global([hidden]) { display: none !important; }
+  :global(.sr-only) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+</style>
+<style is:global>
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--site-header-height) + 16px); }
+  body { min-height: 100%; overflow-x: hidden; background: var(--color-surface); color: var(--color-text); font-family: var(--type-font-family); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  [hidden] { display: none !important; }
+  summary::-webkit-details-marker { display: none; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  ::selection { background: var(--color-action); color: var(--color-on-action); }
+  article img { border-radius: 16px; }
+  .prose ul ul { list-style-type: circle; }
+  .prose blockquote { margin: 2rem 0; border: 0; border-radius: 16px; background: #fbebeb; padding: 1.5rem; color: #262626; font-style: normal; }
+  .prose blockquote p { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.75; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+</style>

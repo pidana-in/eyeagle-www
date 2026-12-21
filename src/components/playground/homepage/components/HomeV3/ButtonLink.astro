@@ -1,0 +1,33 @@
+---
+import styles from "../../styles/HomeV3/button-link.module.css";
+
+interface Props {
+  href: string;
+  size?: "large" | "small";
+  variant?: "solid" | "inverse" | "glass";
+  class?: string;
+  tabindex?: number;
+  target?: "_blank" | "_self" | "_parent" | "_top";
+  rel?: string;
+  analyticsEvent?: string;
+  analyticsSection?: string;
+  "aria-current"?: "page" | "location";
+}
+
+const {
+  href,
+  size = "large",
+  variant = "solid",
+  class: className,
+  tabindex,
+  target,
+  rel,
+  analyticsEvent,
+  analyticsSection,
+  "aria-current": ariaCurrent,
+} = Astro.props;
+---
+
+<a class:list={[styles.button, styles[size], className]} data-variant={variant} data-analytics-event={analyticsEvent} data-analytics-section={analyticsSection} href={href} tabindex={tabindex} target={target} rel={rel} aria-current={ariaCurrent}>
+  <slot />
+</a>
