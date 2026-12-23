@@ -91,6 +91,11 @@
       "kind": "blog"
     },
     {
+      "route": "/blogs/gift-for-parents-living-alone-in-india",
+      "source": "src/content/blogs/christmas.md",
+      "kind": "blog"
+    },
+    {
       "route": "/blogs/hidden-fall-risk-osteoporosis-in-indian-women",
       "source": "src/content/blogs/osteoporosis.md",
       "kind": "blog"
@@ -471,10 +476,8 @@
       "category": "product imagery",
       "classificationConfidence": "medium",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/app.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/AppFigma/arrow-up-right.svg",
@@ -487,7 +490,11 @@
       "needsVisualReview": false,
       "referenced": true,
       "references": [
-        "src/pages/app.astro"
+        "src/components/site-v4/AppPage.astro",
+        "src/components/site-v4/BlogIndex.astro",
+        "src/components/site-v4/Homepage.astro",
+        "src/components/site-v4/MembershipPage.astro",
+        "src/components/site-v4/OurStory.astro"
       ]
     },
     {
@@ -499,10 +506,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/app.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/AppFigma/hero-phones.png",
@@ -513,10 +518,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/app.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/AppFigma/medical-support.png",
@@ -539,10 +542,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/app.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/AppFigma/response-team.png",
@@ -553,10 +554,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/app.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/AppFigma/sos-anywhere.png",
@@ -567,10 +566,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/app.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/Blog/Abhinav.png",
@@ -2055,6 +2052,77 @@
       ]
     },
     {
+      "file": "src/assets/Blog/BlogImage47.png",
+      "format": "png",
+      "width": 1100,
+      "height": 734,
+      "bytes": 1216881,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/constants/home.ts",
+        "src/content/blogs/christmas.md"
+      ]
+    },
+    {
+      "file": "src/assets/Blog/BlogImage47Info-1.png",
+      "format": "png",
+      "width": 1100,
+      "height": 734,
+      "bytes": 1011361,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/content/blogs/christmas.md"
+      ]
+    },
+    {
+      "file": "src/assets/Blog/BlogImage47Info-2.png",
+      "format": "png",
+      "width": 1100,
+      "height": 1100,
+      "bytes": 784405,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/content/blogs/christmas.md"
+      ]
+    },
+    {
+      "file": "src/assets/Blog/BlogImage47Info-3.png",
+      "format": "png",
+      "width": 1100,
+      "height": 733,
+      "bytes": 1250689,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/content/blogs/christmas.md"
+      ]
+    },
+    {
+      "file": "src/assets/Blog/BlogImage47Info-4.png",
+      "format": "png",
+      "width": 1100,
+      "height": 733,
+      "bytes": 1447378,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/content/blogs/christmas.md"
+      ]
+    },
+    {
       "file": "src/assets/Blog/BlogImage5.jpg",
       "format": "jpeg",
       "width": 2124,
@@ -2262,11 +2330,7 @@
       "referenced": true,
       "references": [
         "src/components/Assessment/InquiryFormUI.astro",
-        "src/components/HomeV3/SiteHeader.astro",
-        "src/pages/404.astro",
-        "src/pages/about-us.astro",
-        "src/pages/index.astro",
-        "src/pages/membership.astro"
+        "src/pages/404.astro"
       ]
     },
     {
@@ -2422,7 +2486,8 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/constants/contactus.ts"
+        "src/components/constants/contactus.ts",
+        "src/components/playground/contact/contact-content.ts"
       ]
     },
     {
@@ -2436,7 +2501,8 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/constants/contactus.ts"
+        "src/components/constants/contactus.ts",
+        "src/components/playground/contact/contact-content.ts"
       ]
     },
     {
@@ -2450,7 +2516,8 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/constants/contactus.ts"
+        "src/components/constants/contactus.ts",
+        "src/components/playground/contact/contact-content.ts"
       ]
     },
     {
@@ -3781,10 +3848,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/app-live.png",
@@ -3795,10 +3860,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/app-sos.png",
@@ -3809,10 +3872,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/hero.png",
@@ -3823,10 +3884,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/protection-assessment-v2.png",
@@ -3849,10 +3908,8 @@
       "category": "product imagery",
       "classificationConfidence": "medium",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/protection-assessment.png",
@@ -3887,10 +3944,8 @@
       "category": "product imagery",
       "classificationConfidence": "medium",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/protection-care.png",
@@ -3925,10 +3980,8 @@
       "category": "product imagery",
       "classificationConfidence": "medium",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/protection-installation.png",
@@ -3951,10 +4004,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/response-home-visit-v1.png",
@@ -3965,10 +4016,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/response-hospital.png",
@@ -3979,10 +4028,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/response-medical-v2.png",
@@ -4017,10 +4064,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/response-pidana.png",
@@ -4043,10 +4088,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/response-professional.png",
@@ -4069,10 +4112,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/system-alarm-canonical-v3.png",
@@ -4155,10 +4196,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/system-alarm-wired-v2.png",
@@ -4193,10 +4232,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/system-sos-wired-v2.png",
@@ -4231,10 +4268,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/membership.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/MembershipFigma/system-sos.png",
@@ -5851,8 +5886,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/constants/newHome.ts",
-        "src/pages/app.astro"
+        "src/components/constants/newHome.ts"
       ]
     },
     {
@@ -5867,7 +5901,7 @@
       "referenced": true,
       "references": [
         "src/components/constants/newHome.ts",
-        "src/pages/store.astro"
+        "src/components/site-v4/Store.astro"
       ]
     },
     {
@@ -5963,10 +5997,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/about-us.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/OurStory/about-card-privacy-v1.png",
@@ -5977,10 +6009,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/about-us.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/OurStory/about-card-response-v1.png",
@@ -5991,10 +6021,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/about-us.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/OurStory/about-hero-independence-v1-4k.png",
@@ -6005,10 +6033,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/about-us.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/OurStory/about-hero-v1.png",
@@ -6031,10 +6057,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/about-us.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/OurStory/about-response-alarm-at-home-v1.png",
@@ -6083,8 +6107,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6098,8 +6121,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6113,8 +6135,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6128,8 +6149,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6143,8 +6163,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6158,8 +6177,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6173,8 +6191,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6188,8 +6205,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6203,8 +6219,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6218,8 +6233,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6233,8 +6247,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6248,8 +6261,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6263,8 +6275,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6278,8 +6289,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/components/OurStory/FoundersTeam.astro",
-        "src/pages/about-us.astro"
+        "src/components/OurStory/FoundersTeam.astro"
       ]
     },
     {
@@ -6841,7 +6851,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/pages/store.astro"
+        "src/components/site-v4/Store.astro"
       ]
     },
     {
@@ -6891,7 +6901,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/pages/store.astro"
+        "src/components/site-v4/Store.astro"
       ]
     },
     {
@@ -6903,10 +6913,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/store.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "src/assets/Store/sos-button-v1.png",
@@ -6943,7 +6951,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/pages/store.astro"
+        "src/components/site-v4/Store.astro"
       ]
     },
     {
@@ -7051,6 +7059,224 @@
       "references": []
     },
     {
+      "file": "src/components/playground/app/assets/arrow-up-right.svg",
+      "format": "svg",
+      "width": 24,
+      "height": 24,
+      "bytes": 1025,
+      "category": "icon",
+      "classificationConfidence": "high",
+      "needsVisualReview": false,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/AppPage.astro",
+        "src/components/site-v4/BlogIndex.astro",
+        "src/components/site-v4/Homepage.astro",
+        "src/components/site-v4/MembershipPage.astro",
+        "src/components/site-v4/OurStory.astro"
+      ]
+    },
+    {
+      "file": "src/components/playground/contact/assets/contact1-restored.png",
+      "format": "png",
+      "width": 1465,
+      "height": 1073,
+      "bytes": 2250184,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/contact/contact-content.ts"
+      ]
+    },
+    {
+      "file": "src/components/playground/contact/assets/contact2.png",
+      "format": "png",
+      "width": 550,
+      "height": 367,
+      "bytes": 344715,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/constants/contactus.ts",
+        "src/components/playground/contact/contact-content.ts"
+      ]
+    },
+    {
+      "file": "src/components/playground/contact/assets/contact3.png",
+      "format": "png",
+      "width": 550,
+      "height": 367,
+      "bytes": 362341,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/constants/contactus.ts",
+        "src/components/playground/contact/contact-content.ts"
+      ]
+    },
+    {
+      "file": "src/components/playground/contact/assets/contact4.png",
+      "format": "png",
+      "width": 550,
+      "height": 367,
+      "bytes": 371266,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/constants/contactus.ts",
+        "src/components/playground/contact/contact-content.ts"
+      ]
+    },
+    {
+      "file": "src/components/playground/our-story/assets/abhinav.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 480,
+      "bytes": 26200,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/OurStory.astro"
+      ]
+    },
+    {
+      "file": "src/components/playground/our-story/assets/ajay.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 480,
+      "bytes": 22792,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/OurStory.astro"
+      ]
+    },
+    {
+      "file": "src/components/playground/our-story/assets/gaurav.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 480,
+      "bytes": 25676,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/OurStory.astro"
+      ]
+    },
+    {
+      "file": "src/components/playground/our-story/assets/naniji.webp",
+      "format": "webp",
+      "width": 1100,
+      "height": 1375,
+      "bytes": 132646,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/OurStory.astro"
+      ]
+    },
+    {
+      "file": "src/components/playground/our-story/assets/vaibhav.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 480,
+      "bytes": 24468,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/OurStory.astro"
+      ]
+    },
+    {
+      "file": "src/components/playground/store/assets/ecu-living-room-v1.png",
+      "format": "png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1927573,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/Store.astro"
+      ]
+    },
+    {
+      "file": "src/components/playground/store/assets/guardian-kit-v2.png",
+      "format": "png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2502261,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/Store.astro"
+      ]
+    },
+    {
+      "file": "src/components/playground/store/assets/kit.png",
+      "format": "png",
+      "width": 1143,
+      "height": 639,
+      "bytes": 517434,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/constants/newHome.ts",
+        "src/components/site-v4/Store.astro"
+      ]
+    },
+    {
+      "file": "src/components/playground/store/assets/membership-app-hospital-v1-opaque.webp",
+      "format": "webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1246032,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/Store.astro"
+      ]
+    },
+    {
+      "file": "src/components/playground/store/assets/sos-installed-v2.png",
+      "format": "png",
+      "width": 1537,
+      "height": 1023,
+      "bytes": 2445680,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/Store.astro"
+      ]
+    },
+    {
       "file": "public/FavIcon.png",
       "format": "png",
       "width": 1024,
@@ -7138,11 +7364,7 @@
       "referenced": true,
       "references": [
         "src/components/Assessment/InquiryFormUI.astro",
-        "src/components/HomeV3/SiteHeader.astro",
-        "src/pages/404.astro",
-        "src/pages/about-us.astro",
-        "src/pages/index.astro",
-        "src/pages/membership.astro"
+        "src/pages/404.astro"
       ]
     },
     {
@@ -7154,10 +7376,8 @@
       "category": "product imagery",
       "classificationConfidence": "medium",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/index.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "public/figma-home/door-timer-scene-opt.webp",
@@ -7170,7 +7390,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/pages/index.astro"
+        "src/components/playground/homepage/pages/homepage-content.ts"
       ]
     },
     {
@@ -7182,10 +7402,8 @@
       "category": "icon",
       "classificationConfidence": "high",
       "needsVisualReview": false,
-      "referenced": true,
-      "references": [
-        "src/pages/index.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "public/figma-home/hero-home-opt.webp",
@@ -7196,10 +7414,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/index.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "public/figma-home/independence-parent-opt.webp",
@@ -7210,10 +7426,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/index.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "public/figma-home/independence-texture-opt.webp",
@@ -7224,10 +7438,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/index.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "public/figma-home/ownership-assess-dispatch-v2-opt.webp",
@@ -7240,7 +7452,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/pages/index.astro"
+        "src/components/playground/homepage/pages/homepage-content.ts"
       ]
     },
     {
@@ -7254,7 +7466,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/pages/index.astro"
+        "src/components/playground/homepage/pages/homepage-content.ts"
       ]
     },
     {
@@ -7268,7 +7480,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/pages/index.astro"
+        "src/components/playground/homepage/pages/homepage-content.ts"
       ]
     },
     {
@@ -7282,7 +7494,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/pages/index.astro"
+        "src/components/playground/homepage/pages/homepage-content.ts"
       ]
     },
     {
@@ -7296,7 +7508,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/pages/index.astro"
+        "src/components/playground/homepage/pages/homepage-content.ts"
       ]
     },
     {
@@ -7310,7 +7522,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/pages/index.astro"
+        "src/components/playground/homepage/pages/homepage-content.ts"
       ]
     },
     {
@@ -7324,7 +7536,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/pages/index.astro"
+        "src/components/playground/homepage/pages/homepage-content.ts"
       ]
     },
     {
@@ -7338,7 +7550,7 @@
       "needsVisualReview": true,
       "referenced": true,
       "references": [
-        "src/pages/index.astro"
+        "src/components/playground/homepage/pages/homepage-content.ts"
       ]
     },
     {
@@ -7350,10 +7562,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/index.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "public/figma-home/system-call-help-wired-v3-opt.webp",
@@ -7364,10 +7574,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/index.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "public/figma-home/system-response-team-polo-v2-opt.webp",
@@ -7378,10 +7586,8 @@
       "category": "illustration or photograph",
       "classificationConfidence": "low",
       "needsVisualReview": true,
-      "referenced": true,
-      "references": [
-        "src/pages/index.astro"
-      ]
+      "referenced": false,
+      "references": []
     },
     {
       "file": "public/og/app.jpg",
@@ -7434,6 +7640,18 @@
       ]
     },
     {
+      "file": "public/og/eyeagle-home.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 124326,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
       "file": "public/og/membership.jpg",
       "format": "jpeg",
       "width": 1200,
@@ -7482,6 +7700,1518 @@
       "references": []
     },
     {
+      "file": "public/playground/app-assets/bevel-study/entryway.webp",
+      "format": "webp",
+      "width": 1100,
+      "height": 733,
+      "bytes": 144540,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/app/bevel-artwork.module.css",
+        "src/components/playground/homepage/styles/HomeV3/homepage-study.module.css"
+      ]
+    },
+    {
+      "file": "public/playground/app-assets/flighty-study/hero-interior.webp",
+      "format": "webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 126340,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/app/app-artwork.module.css"
+      ]
+    },
+    {
+      "file": "public/playground/app-assets/flighty-study/location-neighborhood.webp",
+      "format": "webp",
+      "width": 1280,
+      "height": 853,
+      "bytes": 133638,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/app/app-artwork.module.css"
+      ]
+    },
+    {
+      "file": "public/playground/app-assets/nest-screens/after-sos.webp",
+      "format": "webp",
+      "width": 824,
+      "height": 1824,
+      "bytes": 155274,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/app-assets/nest-screens/before-sos.webp",
+      "format": "webp",
+      "width": 824,
+      "height": 1824,
+      "bytes": 115654,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/app-assets/nest-screens/device-sos.webp",
+      "format": "webp",
+      "width": 824,
+      "height": 1824,
+      "bytes": 116180,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/MembershipPage.astro"
+      ]
+    },
+    {
+      "file": "public/playground/app-assets/nest-screens/document-detail.webp",
+      "format": "webp",
+      "width": 412,
+      "height": 912,
+      "bytes": 25348,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/app-assets/nest-screens/member-profile.webp",
+      "format": "webp",
+      "width": 412,
+      "height": 1498,
+      "bytes": 63954,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/app-assets/nest-screens/nest-home.webp",
+      "format": "webp",
+      "width": 412,
+      "height": 946,
+      "bytes": 48918,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/app-assets/nest-screens/responder-status.webp",
+      "format": "webp",
+      "width": 904,
+      "height": 272,
+      "bytes": 77004,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/membership/MembershipAppProof.astro"
+      ]
+    },
+    {
+      "file": "public/playground/app-assets/nest-screens/response-support.webp",
+      "format": "webp",
+      "width": 824,
+      "height": 1824,
+      "bytes": 134136,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-hero/hero-christmas-desktop.webp",
+      "format": "webp",
+      "width": 1662,
+      "height": 946,
+      "bytes": 236604,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/Homepage.astro"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-hero/hero-christmas-mobile.webp",
+      "format": "webp",
+      "width": 910,
+      "height": 1727,
+      "bytes": 144648,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/Homepage.astro"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-hero/hero-desktop-original-device.webp",
+      "format": "webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 116274,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/Homepage.astro"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-hero/hero-desktop.webp",
+      "format": "webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 127000,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-hero/hero-mobile-original-device.webp",
+      "format": "webp",
+      "width": 911,
+      "height": 1727,
+      "bytes": 129986,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/Homepage.astro"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-hero/hero-mobile.webp",
+      "format": "webp",
+      "width": 911,
+      "height": 1727,
+      "bytes": 131966,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-independence/morning-crossword.webp",
+      "format": "webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 213878,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/Homepage.astro"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-response/team-coordinate-call.webp",
+      "format": "webp",
+      "width": 1050,
+      "height": 1400,
+      "bytes": 136226,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-response/team-coordinate.webp",
+      "format": "webp",
+      "width": 1050,
+      "height": 1400,
+      "bytes": 146220,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-response/team-dispatch.webp",
+      "format": "webp",
+      "width": 1050,
+      "height": 1400,
+      "bytes": 62726,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-response/team-family.webp",
+      "format": "webp",
+      "width": 1050,
+      "height": 1400,
+      "bytes": 89794,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-response/team-handover.webp",
+      "format": "webp",
+      "width": 1050,
+      "height": 1400,
+      "bytes": 113716,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-system/system-app.webp",
+      "format": "webp",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 76294,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-system/system-device-original.webp",
+      "format": "webp",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 165872,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-system/system-device.webp",
+      "format": "webp",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 171112,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-system/system-team-on-call.webp",
+      "format": "webp",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 162800,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-system/system-team.webp",
+      "format": "webp",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 117008,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-triggers/door-lock-sensor-golden-light.webp",
+      "format": "webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 227876,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/Homepage.astro"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-walkthrough/alert-home-canonical-hub.webp",
+      "format": "webp",
+      "width": 1619,
+      "height": 972,
+      "bytes": 230986,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-walkthrough/alert-home-original-device.webp",
+      "format": "webp",
+      "width": 1600,
+      "height": 960,
+      "bytes": 140052,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-walkthrough/alert-home.webp",
+      "format": "webp",
+      "width": 1600,
+      "height": 960,
+      "bytes": 151010,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-walkthrough/alert-nest.webp",
+      "format": "webp",
+      "width": 1600,
+      "height": 960,
+      "bytes": 100142,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/cinematic-walkthrough/alert-team.webp",
+      "format": "webp",
+      "width": 1600,
+      "height": 960,
+      "bytes": 122256,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/alert-home.webp",
+      "format": "webp",
+      "width": 1400,
+      "height": 933,
+      "bytes": 124086,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/alert-nest.webp",
+      "format": "webp",
+      "width": 1400,
+      "height": 933,
+      "bytes": 117248,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/alert-team.webp",
+      "format": "webp",
+      "width": 1400,
+      "height": 933,
+      "bytes": 133182,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/bathroom.webp",
+      "format": "webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 253174,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/hero-desktop.webp",
+      "format": "webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 117342,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/hero-mobile.webp",
+      "format": "webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 152416,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/system-app.webp",
+      "format": "webp",
+      "width": 1400,
+      "height": 933,
+      "bytes": 160146,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/system-device.webp",
+      "format": "webp",
+      "width": 1400,
+      "height": 933,
+      "bytes": 222636,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/system-team.webp",
+      "format": "webp",
+      "width": 1400,
+      "height": 933,
+      "bytes": 117134,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/team-coordinate.webp",
+      "format": "webp",
+      "width": 950,
+      "height": 1267,
+      "bytes": 252572,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/team-dispatch.webp",
+      "format": "webp",
+      "width": 950,
+      "height": 1267,
+      "bytes": 122128,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/team-family.webp",
+      "format": "webp",
+      "width": 950,
+      "height": 1267,
+      "bytes": 137602,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/team-handover.webp",
+      "format": "webp",
+      "width": 950,
+      "height": 1267,
+      "bytes": 106424,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/trigger-sensor.webp",
+      "format": "webp",
+      "width": 1400,
+      "height": 700,
+      "bytes": 72912,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/editorial-daylight/trigger-sos.webp",
+      "format": "webp",
+      "width": 1400,
+      "height": 700,
+      "bytes": 169116,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/alternatives/app-alert-closeup.webp",
+      "format": "webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 118038,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/homepage/pages/homepage-content.ts"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/alternatives/app-reaction.webp",
+      "format": "webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 219328,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/alternatives/device-detail.webp",
+      "format": "webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 189106,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/homepage/pages/homepage-content.ts"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/alternatives/device-in-context.webp",
+      "format": "webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 214280,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/alternatives/response-coordination.webp",
+      "format": "webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 131222,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/alternatives/response-mid-call.webp",
+      "format": "webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 151772,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/homepage/pages/homepage-content.ts"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/arrow-outward.svg",
+      "format": "svg",
+      "width": 24,
+      "height": 24,
+      "bytes": 1027,
+      "category": "icon",
+      "classificationConfidence": "high",
+      "needsVisualReview": false,
+      "referenced": true,
+      "references": [
+        "src/components/Assessment/InquiryFormUI.astro",
+        "src/pages/404.astro"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/bathroom-safety-opt.webp",
+      "format": "webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 58104,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/door-timer-scene-opt.webp",
+      "format": "webp",
+      "width": 840,
+      "height": 780,
+      "bytes": 22534,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/homepage/pages/homepage-content.ts"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/flight-takeoff.svg",
+      "format": "svg",
+      "width": 48,
+      "height": 48,
+      "bytes": 1701,
+      "category": "icon",
+      "classificationConfidence": "high",
+      "needsVisualReview": false,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/hero-home-opt.webp",
+      "format": "webp",
+      "width": 1920,
+      "height": 1094,
+      "bytes": 153120,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/independence-parent-opt.webp",
+      "format": "webp",
+      "width": 900,
+      "height": 652,
+      "bytes": 21288,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/independence-texture-opt.webp",
+      "format": "webp",
+      "width": 800,
+      "height": 534,
+      "bytes": 6400,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/ownership-assess-dispatch-v2-opt.webp",
+      "format": "webp",
+      "width": 520,
+      "height": 520,
+      "bytes": 24800,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/homepage/pages/homepage-content.ts"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/ownership-coordinate-opt.webp",
+      "format": "webp",
+      "width": 520,
+      "height": 520,
+      "bytes": 45120,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/homepage/pages/homepage-content.ts"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/ownership-handover-opt.webp",
+      "format": "webp",
+      "width": 520,
+      "height": 520,
+      "bytes": 31408,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/homepage/pages/homepage-content.ts"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/ownership-inform-opt.webp",
+      "format": "webp",
+      "width": 520,
+      "height": 520,
+      "bytes": 22030,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/homepage/pages/homepage-content.ts"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/response-attention-home-wired-v3-opt.webp",
+      "format": "webp",
+      "width": 800,
+      "height": 501,
+      "bytes": 44288,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/homepage/pages/homepage-content.ts"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/response-awareness-distance-opt.webp",
+      "format": "webp",
+      "width": 800,
+      "height": 501,
+      "bytes": 41504,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/homepage/pages/homepage-content.ts"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/response-eyeagle-alerted-opt.webp",
+      "format": "webp",
+      "width": 800,
+      "height": 480,
+      "bytes": 39508,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/homepage/pages/homepage-content.ts"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/sos-button-scene-opt.webp",
+      "format": "webp",
+      "width": 840,
+      "height": 777,
+      "bytes": 24536,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/homepage/pages/homepage-content.ts"
+      ]
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/system-app-alert-hires.png",
+      "format": "png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2122629,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/system-app-alert-opt.webp",
+      "format": "webp",
+      "width": 640,
+      "height": 640,
+      "bytes": 48006,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/system-call-help-wired-v3-hires.png",
+      "format": "png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1957577,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/system-call-help-wired-v3-opt.webp",
+      "format": "webp",
+      "width": 640,
+      "height": 640,
+      "bytes": 39356,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/system-response-team-polo-v2-hires.png",
+      "format": "png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1913165,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/figma-home/system-response-team-polo-v2-opt.webp",
+      "format": "webp",
+      "width": 640,
+      "height": 640,
+      "bytes": 41530,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/homepage-assets/paper-grain.png",
+      "format": "png",
+      "width": 192,
+      "height": 192,
+      "bytes": 19255,
+      "category": "icon",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/study-theme.css"
+      ]
+    },
+    {
+      "file": "public/playground/membership-assets/cinematic/hero-v1.webp",
+      "format": "webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 189126,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/cinematic/response-team-v1.webp",
+      "format": "webp",
+      "width": 1586,
+      "height": 992,
+      "bytes": 163162,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/composed/alert-still-life.webp",
+      "format": "webp",
+      "width": 760,
+      "height": 570,
+      "bytes": 66022,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/composed/bathroom-assessment.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 157204,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/composed/connected-nest.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 116150,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/membership/membership-study.module.css"
+      ]
+    },
+    {
+      "file": "public/playground/membership-assets/composed/critical-alert.webp",
+      "format": "webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 195112,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/composed/dispatch-handoff.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 95760,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/composed/live-coordination.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 83974,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/composed/responders-still-life.webp",
+      "format": "webp",
+      "width": 760,
+      "height": 570,
+      "bytes": 104018,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/composed/response-coordinator.webp",
+      "format": "webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 81308,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/composed/response-plan-detail.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 100560,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/composed/response-team.webp",
+      "format": "webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 129078,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/composed/sos-anywhere-screen.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 660,
+      "bytes": 48630,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/composed/sos-bench.webp",
+      "format": "webp",
+      "width": 760,
+      "height": 570,
+      "bytes": 113000,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/alert-unit.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 110996,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/Homepage.astro"
+      ]
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/alerts-break-through.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 71544,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/connected-alert.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 82216,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/door-lock-detail.webp",
+      "format": "webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 65248,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/emergency-transport.webp",
+      "format": "webp",
+      "width": 1080,
+      "height": 720,
+      "bytes": 131294,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/home-hub.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 45868,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/home-visit.webp",
+      "format": "webp",
+      "width": 1120,
+      "height": 560,
+      "bytes": 100462,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/hospital-readiness.webp",
+      "format": "webp",
+      "width": 1120,
+      "height": 560,
+      "bytes": 107212,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/live-response.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 75970,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/ongoing-care.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 88666,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/professional-installation.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 118774,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/safety-assessment.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 138164,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/full-study/sos-anywhere.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 156562,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/alert-unit.webp",
+      "format": "webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 152884,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/site-v4/Homepage.astro"
+      ]
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/bathroom-assessment.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 138146,
+      "category": "product imagery",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/connected-nest.webp",
+      "format": "webp",
+      "width": 1120,
+      "height": 1120,
+      "bytes": 182660,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": true,
+      "references": [
+        "src/components/playground/membership/membership-study.module.css"
+      ]
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/critical-alert.webp",
+      "format": "webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 183404,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/dispatch-handoff.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 103284,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/door-lock-detail.webp",
+      "format": "webp",
+      "width": 688,
+      "height": 516,
+      "bytes": 22822,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/emergency-transport.webp",
+      "format": "webp",
+      "width": 1080,
+      "height": 720,
+      "bytes": 142460,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/hero-v1.webp",
+      "format": "webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 241162,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/home-hub.webp",
+      "format": "webp",
+      "width": 1120,
+      "height": 840,
+      "bytes": 159034,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/home-visit.webp",
+      "format": "webp",
+      "width": 1120,
+      "height": 560,
+      "bytes": 106318,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/live-coordination.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 88406,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/ongoing-care.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 102780,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/professional-installation.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 120506,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/response-coordinator.webp",
+      "format": "webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 102508,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/response-plan-detail.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 110264,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/response-team.webp",
+      "format": "webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 121548,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/playground/membership-assets/golden-light/sos-anywhere.webp",
+      "format": "webp",
+      "width": 880,
+      "height": 880,
+      "bytes": 171086,
+      "category": "illustration or photograph",
+      "classificationConfidence": "low",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
       "file": "public/svg/Logo-new.svg",
       "format": "svg",
       "width": 242,
@@ -7502,6 +9232,42 @@
       "height": 36,
       "bytes": 13632,
       "category": "logo",
+      "classificationConfidence": "high",
+      "needsVisualReview": false,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/svg/share-facebook.svg",
+      "format": "svg",
+      "width": 24,
+      "height": 24,
+      "bytes": 638,
+      "category": "icon",
+      "classificationConfidence": "high",
+      "needsVisualReview": false,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/svg/share-linkedin.svg",
+      "format": "svg",
+      "width": 24,
+      "height": 24,
+      "bytes": 742,
+      "category": "icon",
+      "classificationConfidence": "high",
+      "needsVisualReview": false,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/svg/share-x.svg",
+      "format": "svg",
+      "width": 24,
+      "height": 24,
+      "bytes": 515,
+      "category": "icon",
       "classificationConfidence": "high",
       "needsVisualReview": false,
       "referenced": false,
@@ -7540,6 +9306,78 @@
       "category": "icon",
       "classificationConfidence": "high",
       "needsVisualReview": false,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/testimonials/anil-jain.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 854,
+      "bytes": 34420,
+      "category": "photograph",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/testimonials/ashok-kumar.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 854,
+      "bytes": 25500,
+      "category": "photograph",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/testimonials/dr-piyush.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 854,
+      "bytes": 29966,
+      "category": "photograph",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/testimonials/lokash.webp",
+      "format": "webp",
+      "width": 360,
+      "height": 640,
+      "bytes": 30670,
+      "category": "photograph",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/testimonials/ritika-sharma.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 854,
+      "bytes": 82236,
+      "category": "photograph",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
+      "referenced": false,
+      "references": []
+    },
+    {
+      "file": "public/testimonials/using-the-sos-device.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 854,
+      "bytes": 58728,
+      "category": "photograph",
+      "classificationConfidence": "medium",
+      "needsVisualReview": true,
       "referenced": false,
       "references": []
     }
@@ -7682,6 +9520,11 @@
     },
     {
       "source": "src/components/HomeV3/SiteFooter.astro",
+      "href": "/contact",
+      "external": false
+    },
+    {
+      "source": "src/components/HomeV3/SiteFooter.astro",
       "href": "/",
       "external": false
     },
@@ -7809,6 +9652,71 @@
       "source": "src/components/constants/contactus.ts",
       "href": "https://wa.me/918527522911",
       "external": true
+    },
+    {
+      "source": "src/components/playground/blog/ArticleShare.astro",
+      "href": "https://twitter.com/intent/tweet?url=${url}&text=${encodeURIComponent(title",
+      "external": true
+    },
+    {
+      "source": "src/components/playground/blog/ArticleShare.astro",
+      "href": "https://www.facebook.com/sharer/sharer.php?u=${url}",
+      "external": true
+    },
+    {
+      "source": "src/components/playground/blog/ArticleShare.astro",
+      "href": "https://www.linkedin.com/sharing/share-offsite/?url=${url}",
+      "external": true
+    },
+    {
+      "source": "src/components/playground/contact/ContactIcon.astro",
+      "href": "https://github.com/google/material-design-icons/tree/master/symbols/web",
+      "external": true
+    },
+    {
+      "source": "src/components/playground/contact/contact-content.ts",
+      "href": "tel:+919429694911",
+      "external": false
+    },
+    {
+      "source": "src/components/playground/contact/contact-content.ts",
+      "href": "mailto:${SUPPORT_EMAIL}",
+      "external": false
+    },
+    {
+      "source": "src/components/playground/contact/contact-content.ts",
+      "href": "https://wa.me/918527522911",
+      "external": true
+    },
+    {
+      "source": "src/components/site-v4/AppPage.astro",
+      "href": "https://eyeagle.onelink.me/Ovi8/ssb7irxz",
+      "external": true
+    },
+    {
+      "source": "src/components/site-v4/BlogArticle.astro",
+      "href": "/protection",
+      "external": false
+    },
+    {
+      "source": "src/components/site-v4/BlogArticle.astro",
+      "href": "https://eyeagle.ai",
+      "external": true
+    },
+    {
+      "source": "src/components/site-v4/Homepage.astro",
+      "href": "#system-title",
+      "external": false
+    },
+    {
+      "source": "src/components/site-v4/Homepage.astro",
+      "href": "/protection",
+      "external": false
+    },
+    {
+      "source": "src/components/site-v4/Store.astro",
+      "href": "#availability",
+      "external": false
     },
     {
       "source": "src/content/blogs/Kuch-nhi-hoga.md",
@@ -8064,6 +9972,46 @@
       "source": "src/content/blogs/checkup.md",
       "href": "/",
       "external": false
+    },
+    {
+      "source": "src/content/blogs/christmas.md",
+      "href": "https://eyeagle.ai/",
+      "external": true
+    },
+    {
+      "source": "src/content/blogs/christmas.md",
+      "href": "https://eyeagle.ai/app",
+      "external": true
+    },
+    {
+      "source": "src/content/blogs/christmas.md",
+      "href": "https://eyeagle.onelink.me/Ovi8/ssb7irxz",
+      "external": true
+    },
+    {
+      "source": "src/content/blogs/christmas.md",
+      "href": "https://eyeagle.ai/",
+      "external": true
+    },
+    {
+      "source": "src/content/blogs/christmas.md",
+      "href": "https://eyeagle.ai/",
+      "external": true
+    },
+    {
+      "source": "src/content/blogs/christmas.md",
+      "href": "https://eyeagle.ai/app",
+      "external": true
+    },
+    {
+      "source": "src/content/blogs/christmas.md",
+      "href": "https://eyeagle.onelink.me/Ovi8/ssb7irxz",
+      "external": true
+    },
+    {
+      "source": "src/content/blogs/christmas.md",
+      "href": "https://eyeagle.ai/",
+      "external": true
     },
     {
       "source": "src/content/blogs/cost-of-fall.md",
@@ -9221,78 +11169,13 @@
       "external": true
     },
     {
-      "source": "src/layouts/MainLayout.astro",
-      "href": "https://www.googletagmanager.com/gtag/js?id=${siteMeta.gtmId}",
-      "external": true
-    },
-    {
       "source": "src/pages/404.astro",
       "href": "/",
       "external": false
     },
     {
-      "source": "src/pages/about-us.astro",
-      "href": "/store",
-      "external": false
-    },
-    {
-      "source": "src/pages/about-us.astro",
-      "href": "/app",
-      "external": false
-    },
-    {
       "source": "src/pages/api/store-discount.ts",
       "href": "https://${EYEAGLE_SHOPIFY_CONFIG.storeDomain}",
-      "external": true
-    },
-    {
-      "source": "src/pages/app.astro",
-      "href": "#download",
-      "external": false
-    },
-    {
-      "source": "src/pages/app.astro",
-      "href": "/store",
-      "external": false
-    },
-    {
-      "source": "src/pages/app.astro",
-      "href": "https://apps.apple.com/in/app/eyeagle/id6740724011",
-      "external": true
-    },
-    {
-      "source": "src/pages/blog.astro",
-      "href": "/store",
-      "external": false
-    },
-    {
-      "source": "src/pages/blogs/[slug].astro",
-      "href": "/blog",
-      "external": false
-    },
-    {
-      "source": "src/pages/blogs/[slug].astro",
-      "href": "/blog",
-      "external": false
-    },
-    {
-      "source": "src/pages/blogs/[slug].astro",
-      "href": "https://eyeagle.ai",
-      "external": true
-    },
-    {
-      "source": "src/pages/blogs/[slug].astro",
-      "href": "https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(blogUrl",
-      "external": true
-    },
-    {
-      "source": "src/pages/blogs/[slug].astro",
-      "href": "https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(blogUrl",
-      "external": true
-    },
-    {
-      "source": "src/pages/blogs/[slug].astro",
-      "href": "https://twitter.com/intent/tweet?url=${encodeURIComponent(blogUrl",
       "external": true
     },
     {
@@ -9304,81 +11187,6 @@
       "source": "src/pages/blogsList.json.ts",
       "href": "https://eyeagle.ai/blogs/${blog.data.slug",
       "external": true
-    },
-    {
-      "source": "src/pages/contact.astro",
-      "href": "/inquiry",
-      "external": false
-    },
-    {
-      "source": "src/pages/contact.astro",
-      "href": "/inquiry",
-      "external": false
-    },
-    {
-      "source": "src/pages/index.astro",
-      "href": "/store",
-      "external": false
-    },
-    {
-      "source": "src/pages/index.astro",
-      "href": "/membership",
-      "external": false
-    },
-    {
-      "source": "src/pages/index.astro",
-      "href": "/protection",
-      "external": false
-    },
-    {
-      "source": "src/pages/index.astro",
-      "href": "/store",
-      "external": false
-    },
-    {
-      "source": "src/pages/index.astro",
-      "href": "/contact",
-      "external": false
-    },
-    {
-      "source": "src/pages/inquiry.astro",
-      "href": "https://flagcdn.com/w40/${selectedCountryCode.toLowerCase(",
-      "external": true
-    },
-    {
-      "source": "src/pages/inquiry.astro",
-      "href": "https://flagcdn.com/w40/${defaultCountryCode.toLowerCase(",
-      "external": true
-    },
-    {
-      "source": "src/pages/membership.astro",
-      "href": "/store",
-      "external": false
-    },
-    {
-      "source": "src/pages/membership.astro",
-      "href": "/contact",
-      "external": false
-    },
-    {
-      "source": "src/pages/store.astro",
-      "href": "#availability",
-      "external": false
-    },
-    {
-      "source": "src/pages/store.astro",
-      "href": "/contact",
-      "external": false
-    },
-    {
-      "source": "src/pages/store.astro",
-      "href": "/contact",
-      "external": false
-    },
-    {
-      "source": "src/pages/store.astro",
-      "href": "/contact",
-      "external": false
     },
     {
       "source": "src/server/shopify.ts",

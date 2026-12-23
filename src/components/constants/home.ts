@@ -79,6 +79,7 @@ import blogImage43 from "../../assets/Blog/BlogImage43.png";
 import blogImage44 from "../../assets/Blog/BlogImage44.png";
 import blogImage45 from "../../assets/Blog/BlogImage45.png";
 import blogImage46 from "../../assets/Blog/BlogImage46.png";
+import blogImage47 from "../../assets/Blog/BlogImage47.png";
 
 export const bathroomData = [
   {
@@ -452,6 +453,12 @@ export const blogsData = [
     title: "Bathroom Locks & Aging Parents: An Emergency Risk | EyEagle",
     desc: "A locked bathroom door can delay help for a parent living alone. See how EyEagle's Door Lock Sensor and 24x7 response team step in.",
     img: blogImage46,
+  },
+  {
+    slug: "gift-for-parents-living-alone-in-india",
+    title: "Christmas Gift for Parents Living Alone in India | EyEagle",
+    desc: "This Christmas or New Year, give your parents living alone in India a gift you can't wrap: EyEagle's 24x7 emergency response. Here are the details.",
+    img: blogImage47,
   },
 ];
 
