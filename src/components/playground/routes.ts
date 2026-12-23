@@ -26,7 +26,7 @@ const publicRoutes = {
   home: "/",
   app: "/app",
   membership: "/membership",
-  nri: "/for-nris",
+  nri: "/nri",
   blog: "/blog",
   articles: "/blogs",
   story: "/about-us",

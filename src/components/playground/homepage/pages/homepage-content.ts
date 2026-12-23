@@ -1,5 +1,17 @@
 export const assetRoot = "/playground/homepage-assets/figma-home";
 
+export const devenderFamilyStory = {
+  author: "Devender Kumar, Delhi",
+  quote: "As someone living in a different city from my parents, this has been a game changer. The instant alerts give me peace of mind and keep me informed when it matters most during emergencies.",
+  context: "Staying informed from another city",
+};
+
+export const familyVideo = (file: string, author?: string, label = "Video testimonial") => ({
+  label: author ? `${label} by ${author}` : label,
+  video: `/testimonials/${file}.mp4`,
+  poster: `/testimonials/${file}.webp`,
+});
+
 export const systemParts = [
   { label: "Device", title: "Call for help", description: "The EyEagle Device sounds an immediate alarm at home.", image: "alternatives/device-detail.webp", alt: "Close-up of the wall-mounted EyEagle alarm beside a bathroom doorway" },
   { label: "App", title: "Always stay alert", description: "The EyEagle App alerts your Nest and keeps everyone informed.", image: "alternatives/app-alert-closeup.webp", alt: "A phone showing a mockup of an EyEagle bathroom SOS alert" },

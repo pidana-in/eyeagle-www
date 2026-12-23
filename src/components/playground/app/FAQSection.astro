@@ -8,11 +8,12 @@ type FAQItem = {
 
 interface Props {
   items: readonly FAQItem[];
-  eyebrow: string;
+  eyebrow?: string;
   title?: string;
   description?: string;
   id?: string;
   class?: string;
+  openFirst?: boolean;
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   description = "Clear answers about the system, installation and connected response.",
   id = "faqs",
   class: className,
+  openFirst = true,
 } = Astro.props;
 
 const titleId = `${id}-title`;
@@ -29,13 +31,13 @@ const titleId = `${id}-title`;
 
 <section class:list={[styles.faq, className]} id={id} aria-labelledby={titleId}>
   <header class={styles.heading}>
-    <p class={styles.eyebrow}>{eyebrow}</p>
+    {eyebrow && <p class={styles.eyebrow}>{eyebrow}</p>}
     <h2 id={titleId}>{title}</h2>
-    <p>{description}</p>
+    {description && <p>{description}</p>}
   </header>
   <div class={styles.list}>
     {items.map((item, index) => (
-      <details class={styles.item} open={index === 0}>
+      <details class={styles.item} open={openFirst && index === 0}>
         <summary>
           <span>{item.question}</span>
           <i aria-hidden="true"></i>
