@@ -5,15 +5,16 @@ type Story =
 
 interface Props {
   stories: Story[];
+  showHeading?: boolean;
 }
 
-const { stories } = Astro.props;
+const { stories, showHeading = true } = Astro.props;
 ---
 
 <div class="testimonial-rail" data-testimonial-rail>
-  <header class="rail-header">
+  {showHeading && <header class="rail-header">
     <h2 id="testimonial-title">What families say</h2>
-  </header>
+  </header>}
   <ul class="rail-track" id="testimonial-track" role="list" aria-label="Family testimonials" tabindex="0">
     {stories.map((story) => (
       <li class:list={["story", { "story-with-video": "video" in story }]}>

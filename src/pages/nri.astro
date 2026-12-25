@@ -1,0 +1,289 @@
+---
+import { Image } from "astro:assets";
+import heroPhoto from "../assets/Nri/connected-to-home.webp";
+import delhiPhoto from "../assets/Nri/delhi-at-night.webp";
+import papaPhoto from "../assets/Nri/papa-at-home.webp";
+import MaterialIcon from "../components/common/MaterialIcon.astro";
+import ResponsiveHeroImage from "../components/common/ResponsiveHeroImage.astro";
+import MainLayout from "../components/playground/homepage/layouts/MainLayout.astro";
+import ButtonLink from "../components/playground/homepage/components/HomeV3/ButtonLink.astro";
+import FAQSection from "../components/playground/app/FAQSection.astro";
+import TestimonialRail from "../components/playground/homepage/components/HomeV3/TestimonialRail.astro";
+import { devenderFamilyStory, familyVideo } from "../components/playground/homepage/pages/homepage-content";
+import { getSiteRoutes } from "../components/playground/routes";
+import sosPhoto from "../components/playground/store/assets/sos-installed-v2.png";
+import hubPhoto from "../components/playground/store/assets/ecu-living-room-v1.png";
+import { EYEAGLE_SHOPIFY_CONFIG, estimateGstInr, formatInr, getEyEagleDevicePurchase } from "../data/shopify-configurator";
+import homeStyles from "../components/playground/homepage/styles/HomeV3/homepage-study.module.css";
+import membershipStyles from "../components/playground/membership/membership-study.module.css";
+import "../components/playground/nri/nri.css";
+
+const { inquiry, store } = getSiteRoutes(false);
+const { totalInr: firstYearSubtotal } = getEyEagleDevicePurchase();
+const { membershipMonthlyInr } = EYEAGLE_SHOPIFY_CONFIG;
+const firstYearTotal = firstYearSubtotal + estimateGstInr(firstYearSubtotal);
+const firstYearPrice = formatInr(firstYearTotal);
+const renewalPrice = formatInr(membershipMonthlyInr + estimateGstInr(membershipMonthlyInr));
+const firstYearUsd = Math.round(firstYearTotal / 92.43 / 10) * 10;
+
+const response = [
+  {
+    title: "Papa presses the SOS button.",
+    detail: "The Home Hub sounds an alarm at home.",
+  },
+  {
+    title: "You get the alert.",
+    detail: "The Nest app also alerts the people Papa chose.",
+  },
+  {
+    title: "EyEagle can step in.",
+    detail: "If nobody in his Nest can respond, our 24/7 team can coordinate local help through handover on eligible memberships.",
+  },
+] as const;
+
+const equipment = [
+  {
+    name: "SOS Button",
+    detail: "Installed within reach so they can call for help with one press.",
+    photo: sosPhoto,
+    alt: "A hand pressing the EyEagle SOS button on a bathroom wall",
+  },
+  {
+    name: "Door Lock Sensor",
+    detail: "If the bathroom door stays locked unusually long, the sensor can raise an alert without anyone pressing SOS.",
+    photo: "/playground/homepage-assets/cinematic-triggers/door-lock-sensor-golden-light.webp",
+    alt: "The EyEagle Door Lock Sensor fitted next to a sliding door bolt",
+  },
+  {
+    name: "Home Hub",
+    detail: "Sounds the alarm outside the bathroom so people nearby can hear it.",
+    photo: hubPhoto,
+    alt: "The shield-shaped EyEagle Home Hub mounted on a living room wall",
+  },
+] as const;
+
+const everydayUse = [
+  "Nothing to wear or charge",
+  "No cameras or microphones in the bathroom",
+  "No smartphone needed to raise SOS",
+  "No home Wi-Fi needed. The system uses built-in 4G.",
+] as const;
+
+const setup = [
+  {
+    title: "Order online from abroad.",
+    detail: "Order the system for your parents’ home in India. Checkout is in INR.",
+  },
+  {
+    title: "We install it and run a test SOS.",
+    detail: "Join the test from abroad and see who gets the alert.",
+  },
+  {
+    title: "Agree on the response plan together.",
+    detail: "Your parents choose who’s alerted, who can get into the home and which hospital they’d prefer.",
+  },
+] as const;
+
+const nriStories = [
+  familyVideo("ritika-sharma", "Dr. Ritika Sharma"),
+  familyVideo("anil-jain", "Anil Jain"),
+  familyVideo("ashok-kumar", "Ashok Kumar"),
+];
+
+const questions = [
+  { question: "What if they can’t reach the SOS button?", answer: "The Door Lock Sensor can raise a separate alert without anyone pressing the button." },
+  { question: "Will an alert reach me if my phone is on silent?", answer: "Critical alerts can sound through Silent or Do Not Disturb on supported phones with the required permissions." },
+  { question: "What if nobody in India can respond?", answer: "With an eligible membership, our 24/7 team can review the alert, follow your family’s plan and coordinate available local help." },
+  { question: "Can my parents add their caregiver or building guard?", answer: "Yes. They can invite a caregiver, guard or trusted neighbour to their Nest so that person can receive and respond to SOS alerts." },
+  { question: "What happens if the power goes out?", answer: "The system has backup power and uses built-in 4G. Our team checks connectivity during installation." },
+  { question: "What does membership cover?", answer: "Membership includes the Nest app, system readiness checks and EyEagle’s 24/7 emergency response coordination on eligible plans." },
+] as const;
+---
+
+<MainLayout
+  title="EyEagle for Families Abroad | Help for Parents in India"
+  desc="An installed SOS system for parents in India. One press alerts family abroad and trusted people nearby, with local response coordination on eligible memberships."
+  metaImage="/og/eyeagle-nri-connected.jpg"
+  preview={false}
+>
+  <main id="main-content" class:list={[homeStyles.page, membershipStyles.main, "nri-page"]}>
+    <section class="nri-hero" aria-labelledby="nri-title">
+      <div class="page-width nri-hero-layout">
+        <div class:list={[membershipStyles.heroCopy, "nri-hero-copy"]}>
+          <p class={membershipStyles.eyebrow}>For families abroad. For parents in India.</p>
+          <h1 id="nri-title">
+            <span>Be there for your parents. <em>Even from abroad.</em></span>
+          </h1>
+          <p class:list={[membershipStyles.heroDescription, "nri-hero-description"]}>EyEagle is a home SOS system that gives your parents a way to call for help, alerting you and the people they trust nearby.</p>
+          <div class:list={[membershipStyles.actions, "nri-hero-actions"]}>
+            <ButtonLink href={inquiry} class="action-with-icon">Talk to us <MaterialIcon name="arrow_forward" /></ButtonLink>
+            <a href="#distance" class="nri-story-link">See how it works <MaterialIcon name="arrow_forward" /></a>
+          </div>
+        </div>
+      </div>
+      <ResponsiveHeroImage
+        class="nri-cover"
+        desktop={heroPhoto}
+        mobile={heroPhoto}
+        alt="A daughter smiling during a video call with her parents back home in India"
+      />
+    </section>
+
+    <section class="nri-night-story" aria-label="An example of how EyEagle SOS works">
+      <div class="nri-night-scene" id="distance" aria-labelledby="distance-title">
+        <Image
+          class="nri-night-photo"
+          src={delhiPhoto}
+          alt="A phone left beside the bed, with the bathroom light on down the hall"
+          widths={[480, 720, 960, 1440, 1920]}
+          sizes="(max-width: 680px) 1000px, 100vw"
+          format="webp"
+          loading="lazy"
+        />
+        <div class="page-width nri-night-copy">
+          <h2 id="distance-title">Usually, Papa calls back.</h2>
+          <p class="nri-night-description">Imagine one night he can’t. It’s 2:10 AM in Delhi. He’s slipped in the bathroom, and his phone is by the bed.</p>
+        </div>
+      </div>
+
+      <div class="page-width nri-response" id="sos-response" aria-labelledby="response-title">
+        <header class="nri-response-heading">
+          <h2 id="response-title">The same night, with EyEagle.</h2>
+        </header>
+        <ol class="nri-response-flow" id="how-it-works" role="list">
+          {response.map((moment) => (
+            <li>
+              <h3>{moment.title}</h3>
+              <p>{moment.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="page-width nri-section nri-hardware" id="equipment" aria-labelledby="equipment-title">
+      <header class={homeStyles.sectionHead}>
+        <p class="nri-kicker">The EyEagle system</p>
+        <h2 id="equipment-title">What goes in their home</h2>
+      </header>
+      <ul class="nri-equipment" role="list">
+        {equipment.map(({ name, detail, photo, alt }) => (
+          <li>
+            {typeof photo === "string" ? (
+              <img src={photo} alt={alt} width="1774" height="887" loading="lazy" decoding="async" />
+            ) : (
+              <Image
+                src={photo}
+                alt={alt}
+                widths={[320, 480, 640, 800]}
+                sizes="(max-width: 680px) 92vw, (max-width: 900px) 44vw, 640px"
+                format="webp"
+                loading="lazy"
+              />
+            )}
+            <div>
+              <h3>{name}</h3>
+              <p>{detail}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="page-width nri-section nri-adoption" id="everyday-use" aria-labelledby="everyday-use-title">
+      <div class="nri-adoption-copy">
+        <header class={homeStyles.sectionHead}>
+          <p class="nri-kicker">Still their home. Still their routine.</p>
+          <h2 id="everyday-use-title">“But will they agree to it?”</h2>
+          <p>Your parents choose who gets their alerts. They can keep their daily routine.</p>
+        </header>
+        <ul class="nri-checklist" role="list">
+          {everydayUse.map((item) => <li><MaterialIcon name="check" />{item}</li>)}
+        </ul>
+      </div>
+      <Image
+        class="nri-story-photo"
+        src={papaPhoto}
+        alt="An older man reading the morning paper over chai in his Delhi home"
+        widths={[480, 720, 960, 1280]}
+        sizes="(max-width: 760px) 100vw, (max-width: 1400px) 50vw, 680px"
+        format="webp"
+        loading="lazy"
+      />
+    </section>
+
+    <section class="page-width nri-section nri-setup" id="setup" aria-labelledby="setup-title">
+      <header class={homeStyles.sectionHead}>
+        <p class="nri-kicker">From your home to theirs</p>
+        <h2 id="setup-title">Set up from abroad</h2>
+      </header>
+      <ol class="nri-steps nri-setup-steps" role="list">
+        {setup.map(({ title, detail }, index) => (
+          <li>
+            <span class="nri-step-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="page-width nri-section nri-proof" id="testimonial" aria-labelledby="testimonial-title">
+      <div class="nri-proof-copy">
+        <header class={homeStyles.sectionHead}>
+          <p class="nri-kicker">In their words</p>
+          <h2 id="testimonial-title">What families say</h2>
+        </header>
+        <figure class="nri-quote">
+          <blockquote><p>“{devenderFamilyStory.quote}”</p></blockquote>
+          <figcaption>{devenderFamilyStory.author}</figcaption>
+        </figure>
+      </div>
+      <TestimonialRail stories={nriStories} showHeading={false} />
+    </section>
+
+    <section class="page-width nri-section nri-pricing" id="pricing" aria-labelledby="pricing-title">
+      <header class={homeStyles.sectionHead}>
+        <p class="nri-kicker">A plan for back home</p>
+        <h2 id="pricing-title">What it costs to plan ahead</h2>
+      </header>
+      <dl class="nri-price-compare">
+        <div>
+          <dt>EyEagle · first year</dt>
+          <dd class="nri-price-amount"><strong>{firstYearPrice}</strong> <span>≈ US${firstYearUsd}</span></dd>
+          <dd>Includes GST, the device, professional installation and one year of membership.</dd>
+          <dd><a class="nri-price-link action-with-icon" href={store}>Get EyEagle <MaterialIcon name="arrow_forward" /></a></dd>
+        </div>
+        <div>
+          <dt>Last-minute San Francisco–Delhi flight</dt>
+          <dd class="nri-price-amount"><strong>US$1,228</strong></dd>
+          <dd>One round-trip economy fare for a 30 Dec 2026 departure. <a href="https://www.kayak.com/flight-routes/San-Francisco-SFO/New-Delhi-Indira-Gandhi-Intl-DEL?msockid=08652770263c647f00e3318327006561">Fare example on KAYAK</a>.</dd>
+        </div>
+      </dl>
+      <p class="nri-renewal"><strong>After the first year</strong> {formatInr(membershipMonthlyInr)}/month + GST ({renewalPrice}/month total), until cancelled.</p>
+      <p class="nri-pricing-note">Airfares vary by date and availability. The EyEagle USD estimate uses the 11 Dec 2026 exchange rate.</p>
+    </section>
+
+    <FAQSection
+      class={`${membershipStyles.faq} nri-faq`}
+      eyebrow="Before you decide"
+      title="Questions from families abroad"
+      description=""
+      openFirst={false}
+      items={questions}
+    />
+
+    <section class="nri-section nri-closing" aria-labelledby="nri-closing-title">
+      <div class="page-width">
+        <header class={homeStyles.sectionHead}>
+          <p class="nri-kicker">For the people who mean home</p>
+          <h2 id="nri-closing-title">Make a plan for your parents’ home</h2>
+        </header>
+        <div class={membershipStyles.actions}>
+          <ButtonLink href={inquiry} class="action-with-icon">Talk to us <MaterialIcon name="arrow_forward" /></ButtonLink>
+          <ButtonLink href={store} variant="inverse" class="action-with-icon nri-store-action">Get EyEagle <MaterialIcon name="arrow_forward" /></ButtonLink>
+        </div>
+      </div>
+    </section>
+  </main>
+</MainLayout>
