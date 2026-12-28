@@ -251,18 +251,6 @@ const faqItems = [
               ))}
             </div>
           </fieldset>
-
-          <fieldset class={styles.bundleQuantity} data-kit-options hidden disabled>
-            <legend>Protection kits</legend>
-            <div class={styles.bundleQuantityOptions}>
-              {bundleQuantities.map((count) => (
-                <label class={styles.variantPill}>
-                  <input name="protectionKits" type="radio" value={count} checked={count === 1} />
-                  <span>{plural(count, "protection kit")}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
         </div>}
         <ul class={styles.introLinks}>
           <li><span class={styles.dot} aria-hidden="true"></span>Professional installation in India</li>
@@ -459,6 +447,14 @@ const faqItems = [
                   <span class={styles.bundleDescription} id={`${id}-description`}>{description}</span>
                 </label>;
               })}
+              <fieldset class={styles.bundleQuantity} data-kit-options hidden disabled>
+                <legend>Protection kit quantity</legend>
+                <div class={styles.quantityStepper}>
+                  <button type="button" data-kit-decrease aria-label="Decrease protection kit quantity" disabled>−</button>
+                  <output data-kit-count aria-label="Protection kit count">1</output>
+                  <button type="button" data-kit-increase aria-label="Increase protection kit quantity">+</button>
+                </div>
+              </fieldset>
             </div>
           </details>
           {orderingOpen && <p class={styles.bundleStatus} data-bundle-unavailable role="status" hidden>{bundleCheckoutUnavailable}</p>}
@@ -556,7 +552,10 @@ const faqItems = [
   const alertUnitOptions = form?.querySelector<HTMLFieldSetElement>("[data-alert-unit-options]");
   const bundleOptions = form?.querySelector<HTMLElement>("[data-bundle-options]");
   const protectionInput = bundleOptions?.querySelector<HTMLInputElement>('input[name="protection"][value="1"]');
-  const kitOptions = form?.querySelector<HTMLFieldSetElement>("[data-kit-options]");
+  const kitOptions = bundleOptions?.querySelector<HTMLFieldSetElement>("[data-kit-options]");
+  const kitQuantity = kitOptions?.querySelector<HTMLOutputElement>("[data-kit-count]");
+  const kitDecrease = kitOptions?.querySelector<HTMLButtonElement>("[data-kit-decrease]");
+  const kitIncrease = kitOptions?.querySelector<HTMLButtonElement>("[data-kit-increase]");
   const bundleStatus = bundleOptions?.querySelector<HTMLElement>("[data-bundle-unavailable]");
   const bundleChoiceSummary = bundleOptions?.querySelector<HTMLElement>("[data-bundle-choice-summary]");
   const withKitPrices = Array.from(document.querySelectorAll<HTMLElement>('[data-bundle-price="with-kit"]'));
@@ -569,6 +568,7 @@ const faqItems = [
   const captions = panels.map((panel) => panel.dataset.caption ?? "");
   const root = document.documentElement;
   const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
+  let kitCount: 1 | 2 = 1;
 
   // Show an amount (INR) in each price element, or the fallback when there is none.
   const showAmount = (elements: HTMLElement[], amountInr: number | null, fallback: string) => elements.forEach((element) => {
@@ -749,7 +749,6 @@ const faqItems = [
     const { deviceOnly, protectionSelected, bathrooms, additionalSos, membershipMonths } = readSelection();
     const includeProtection = deviceOnly && protectionSelected;
     const alertUnits = alertUnitOptions?.querySelector<HTMLInputElement>("input:checked")?.value === "2" ? 2 : 1;
-    const kitCount = kitOptions?.querySelector<HTMLInputElement>("input:checked")?.value === "2" ? 2 : 1;
     const deviceBundle = deviceOnly ? getEyEagleDevicePurchase(alertUnits, includeProtection ? kitCount : 0) : null;
     const purchase = deviceBundle ?? getEyEagleConfiguredPurchase(bathrooms, additionalSos, membershipMonths);
     const product: DiscountProduct = includeProtection ? "protection" : deviceOnly ? "device" : "system";
@@ -760,6 +759,9 @@ const faqItems = [
       kitOptions.hidden = !includeProtection;
       kitOptions.disabled = !includeProtection;
     }
+    if (kitQuantity && kitQuantity.value !== String(kitCount)) kitQuantity.value = String(kitCount);
+    if (kitDecrease) kitDecrease.disabled = kitCount === 1;
+    if (kitIncrease) kitIncrease.disabled = kitCount === 2;
     if (bundleStatus) bundleStatus.hidden = !deviceOnly || checkoutAvailable;
     if (bundleChoiceSummary) {
       bundleChoiceSummary.textContent = includeProtection ? `With ${plural(kitCount, "protection kit")}` : "Without protection kit";
@@ -866,13 +868,19 @@ const faqItems = [
     protectionInput.disabled = false;
     if (sharedKitCount === "1" || sharedKitCount === "2") protectionInput.checked = true;
   }
-  if (sharedKitCount === "2") {
-    const twoKits = kitOptions?.querySelector<HTMLInputElement>('input[value="2"]');
-    if (twoKits) twoKits.checked = true;
-  }
+  if (sharedKitCount === "2") kitCount = 2;
   if (readSelection().deviceOnly) {
     completeSystemPlan = form?.querySelector<HTMLInputElement>(`input[name="membership"][value="${EYEAGLE_DEFAULT_MEMBERSHIP_MONTHS}"]`) ?? null;
   }
+
+  kitDecrease?.addEventListener("click", () => {
+    kitCount = 1;
+    updateConfiguration();
+  });
+  kitIncrease?.addEventListener("click", () => {
+    kitCount = 2;
+    updateConfiguration();
+  });
 
   form?.addEventListener("change", (event) => {
     updateConfiguration();
