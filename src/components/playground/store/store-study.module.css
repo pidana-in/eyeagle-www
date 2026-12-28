@@ -99,6 +99,83 @@
 .tileText { color:var(--store-muted); font-size:var(--study-meta-size); line-height:var(--study-meta-line); }
 .tilePrice { color:var(--store-muted); font-size:var(--study-meta-size); line-height:var(--study-meta-line); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
 
+/* Optional bathroom protection */
+.addon {
+  --addon-padding: clamp(14px, 2vw, 20px);
+  border: 1px solid var(--store-line);
+  border-radius: 16px;
+  background: #fff;
+}
+.addon:has(input:checked) { border-color: var(--store-red); }
+.addonHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 12px;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  min-height: 76px;
+  padding: var(--addon-padding);
+  border-radius: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+.addonHeader::-webkit-details-marker { display: none; }
+.addonHeader:hover { background: var(--store-soft); }
+.addonHeader:focus-visible { outline-offset: -2px; }
+.addonHeading, .addonPrice { display: grid; gap: 3px; }
+.addonTitle, .addonPrice strong {
+  font-size: var(--study-card-title-size);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.addonSubtitle, .addonPrice > span, .addonBody p {
+  color: var(--store-muted);
+  font-size: var(--study-body-sm-size);
+  line-height: var(--study-body-sm-line);
+}
+.addonPrice { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.addonPrice .inrAlt { display: block; font-size: var(--study-micro-size); }
+.addonChevron {
+  width: 8px;
+  height: 8px;
+  justify-self: end;
+  margin-right: 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.addon[open] .addonChevron { transform: rotate(225deg); }
+.addonBody {
+  display: grid;
+  gap: 14px;
+  padding: var(--addon-padding);
+  border-top: 1px solid var(--store-line);
+}
+.addonImage {
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.addonChoice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--store-line);
+  border-radius: 10px;
+  color: var(--store-ink);
+  cursor: pointer;
+  font-size: var(--study-body-sm-size);
+  line-height: var(--study-body-sm-line);
+}
+.addonChoice:has(input:checked) { border-color: var(--store-red); background: #fff5f5; }
+.addonChoice input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--store-red); }
+.addonChoice input:focus-visible { outline: 2px solid var(--store-red); outline-offset: 3px; }
+.addonBody .addonStatus { color: #8c2630; }
+
 /* The INR price beside a local-currency one, for visitors abroad (src/scripts/local-price.ts). */
 .inrAlt { font-size:inherit; font-weight:400; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .tilePrice .inrAlt, .tilePrice .tileGst { display:block; font-size:var(--study-micro-size); line-height:var(--study-micro-line); text-align:right; }
@@ -164,6 +241,7 @@ a.help:hover .helpMuted { color:var(--store-red); }
 .barPrice .wasPrice { color:rgba(255,255,255,.56); }
 .discountAmount { color:#1f7a3f; }
 .discountForm { display:grid; gap:8px; }
+.discountForm[hidden] { display:none; }
 .discountForm label { color:var(--store-muted); font-size:var(--study-fine-size); line-height:var(--study-fine-line); }
 .discountForm input { text-transform:uppercase; }
 .discountForm input:read-only { color:#1f7a3f; font-weight:600; }
