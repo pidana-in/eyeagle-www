@@ -135,6 +135,22 @@ const membershipMonthlyWithGstInr = membershipMonthlyInr + estimateGstInr(member
 
 // Home System I is the default offer whenever its base checkout variant is available.
 const devicePurchase = getEyEagleDevicePurchase();
+const bundleOptions = [
+  {
+    withKit: false,
+    title: "Without protection kit",
+    description: "Alert Unit, Home Hub with Alarm, and one year of EyEagle Membership.",
+    photo: "system",
+    totalInr: devicePurchase.totalInr,
+  },
+  {
+    withKit: true,
+    title: "With protection kit",
+    description: "The same system and membership, plus grab bars, anti-slip mats, and high-visibility tape, fitted for one bathroom.",
+    photo: "kit",
+    totalInr: getEyEagleDevicePurchase(true).totalInr,
+  },
+];
 const deviceOnlyAvailable = Boolean(devicePurchase.variantId);
 if (!completeSystemOpen && !deviceOnlyAvailable) throw new Error("The Complete Home System is hidden, but the EyEagle Device has no Shopify variant.");
 const defaultIsDevice = deviceOnlyAvailable;
@@ -388,31 +404,36 @@ const faqItems = [
           </div>
         </fieldset>
 
-        {deviceOnlyAvailable && <section class={styles.group} data-device-only data-gallery-target={panelIndex("kit")} hidden={!defaultIsDevice} aria-labelledby="protection-addon-title">
-          <h2 class={styles.groupTitle} id="protection-addon-title"><strong>Optional add-on</strong></h2>
-          <details class={styles.addon} data-protection-details>
-            <summary class={styles.addonHeader}>
-              <span class={styles.addonHeading}>
-                <span class={styles.addonTitle}>{EYEAGLE_PROTECTION_KIT.title}</span>
-                <span class={styles.addonSubtitle}>Fitted for one bathroom</span>
-              </span>
-              <span class={styles.addonPrice}>
-                <strong>+<span data-inr={EYEAGLE_PROTECTION_KIT.priceInr}>{formatInr(EYEAGLE_PROTECTION_KIT.priceInr)}</span></strong>
-                <span>+ GST <small class={styles.inrAlt} data-inr-alt={EYEAGLE_PROTECTION_KIT.priceInr} data-suffix=" + GST" hidden></small></span>
-              </span>
-              <span class={styles.addonChevron} aria-hidden="true"></span>
-            </summary>
-            <div class={styles.addonBody}>
-              <p>Grab bars, anti-slip mats, and high-visibility anti-slip tape, chosen after a bathroom assessment and fitted by our team.</p>
-              <label class={styles.addonChoice}>
-                <input name="protection" type="checkbox" value="1" autocomplete="off" disabled />
-                <span>Add the bathroom protection kit</span>
-              </label>
-              {orderingOpen && <p class={styles.addonStatus} data-protection-unavailable role="status" hidden>{protectionCheckoutUnavailable}</p>}
-              <noscript><p class={styles.addonStatus}>Enable JavaScript to add the kit to your order.</p></noscript>
-            </div>
-          </details>
-        </section>}
+        {deviceOnlyAvailable && <fieldset class={styles.group} data-device-only hidden={!defaultIsDevice}>
+          <legend class={styles.groupTitle}><strong>Choose your bundle</strong></legend>
+          <div class={styles.bundleChoices}>
+            {bundleOptions.map(({ withKit, title, description, photo, totalInr }) => {
+              const id = withKit ? "bundle-with-kit" : "bundle-without-kit";
+              return <label class={styles.bundleOption}>
+                <input
+                  class={styles.bundleRadio}
+                  name="protection"
+                  type="radio"
+                  value={withKit ? "1" : "0"}
+                  checked={!withKit}
+                  disabled={withKit}
+                  autocomplete="off"
+                  data-bundle-photo={panelIndex(photo)}
+                  aria-labelledby={`${id}-title`}
+                  aria-describedby={`${id}-description ${id}-price`}
+                />
+                <span class={styles.bundleTitle} id={`${id}-title`}>{title}</span>
+                <span class={styles.bundlePrice} id={`${id}-price`}>
+                  <strong data-inr={totalInr}>{formatInr(totalInr)}</strong>
+                  <span>+ GST <small class={styles.inrAlt} data-inr-alt={totalInr} data-suffix=" + GST" hidden></small></span>
+                </span>
+                <span class={styles.bundleDescription} id={`${id}-description`}>{description}</span>
+              </label>;
+            })}
+          </div>
+          {orderingOpen && <p class={styles.bundleStatus} data-protection-unavailable role="status" hidden>{protectionCheckoutUnavailable}</p>}
+          <noscript><p class={styles.bundleStatus}>Enable JavaScript to select the bundle with the protection kit.</p></noscript>
+        </fieldset>}
       </form>
     </div>
 
@@ -502,8 +523,7 @@ const faqItems = [
   const originalTotals = Array.from(document.querySelectorAll<HTMLElement>("[data-total-original]"));
   const completeOnlyGroups = Array.from(document.querySelectorAll<HTMLElement>("[data-complete-only]"));
   const protectionSection = document.querySelector<HTMLElement>("[data-device-only]");
-  const protectionDetails = protectionSection?.querySelector<HTMLDetailsElement>("[data-protection-details]");
-  const protectionInput = protectionSection?.querySelector<HTMLInputElement>('input[name="protection"]');
+  const protectionInput = protectionSection?.querySelector<HTMLInputElement>('input[name="protection"][value="1"]');
   const protectionStatus = protectionSection?.querySelector<HTMLElement>("[data-protection-unavailable]");
   const baseDeviceTotal = getEyEagleDevicePurchase().totalInr;
   const barName = document.querySelector<HTMLElement>("[data-bar-name]");
@@ -796,8 +816,7 @@ const faqItems = [
   // Starting on the EyEagle Device, switching to the Complete Home System picks its usual plan.
   if (protectionInput) {
     protectionInput.disabled = false;
-    protectionInput.checked = params.get("protection") === "1";
-    if (protectionDetails && protectionInput.checked) protectionDetails.open = true;
+    if (params.get("protection") === "1") protectionInput.checked = true;
   }
   if (readSelection().deviceOnly) {
     completeSystemPlan = form?.querySelector<HTMLInputElement>(`input[name="membership"][value="${EYEAGLE_DEFAULT_MEMBERSHIP_MONTHS}"]`) ?? null;
@@ -805,8 +824,9 @@ const faqItems = [
 
   form?.addEventListener("change", (event) => {
     updateConfiguration();
-    const group = (event.target as HTMLElement).closest<HTMLElement>("[data-gallery-target]");
-    if (group) showPanel(Number(group.dataset.galleryTarget));
+    const target = event.target as HTMLElement;
+    const galleryTarget = target.dataset.bundlePhoto ?? target.closest<HTMLElement>("[data-gallery-target]")?.dataset.galleryTarget;
+    if (galleryTarget !== undefined) showPanel(Number(galleryTarget));
   });
   form?.addEventListener("submit", (event) => event.preventDefault());
   checkoutLinks.forEach((link) => link.addEventListener("click", (event) => {
