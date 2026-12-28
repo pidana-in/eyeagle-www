@@ -68,6 +68,13 @@ Use an HTTPS cart permalink for one device, in the form `https://<shop-domain>/c
 
 The store lists EyEagle Home System I at ₹24,999 and the optional Bathroom protection kit at ₹14,999 before GST. Production checkout uses variant `50815924895937` without the kit and `51060780925121` with the kit (Shopify product `11187241844929`, ₹39,998 subtotal). Shopify cart permalinks take variant IDs.
 
+Set both checkout URLs in the production build environment for this release and rebuild the site.
+
+```dotenv
+PUBLIC_SHOPIFY_DEVICE_CHECKOUT_URL=https://shop.eyeagle.ai/cart/50815924895937:1
+PUBLIC_SHOPIFY_PROTECTION_BUNDLE_CHECKOUT_URL=https://shop.eyeagle.ai/cart/51060780925121:1
+```
+
 On a test store, set `PUBLIC_SHOPIFY_PROTECTION_BUNDLE_CHECKOUT_URL` to the test bundle's cart permalink on the same domain as `PUBLIC_SHOPIFY_DEVICE_CHECKOUT_URL`. With only the base test checkout configured, the page can preview the add-on and its pricing while checkout with the kit is unavailable.
 
 ## Runtime configuration

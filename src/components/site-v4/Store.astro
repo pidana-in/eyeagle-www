@@ -48,7 +48,7 @@ const photos = {
     key: "system",
     image: deviceImage,
     alt: "EyEagle Home Hub with Alarm, SOS button and Door Lock Sensor",
-    caption: completeSystemOpen ? "Complete home safety system" : "EyEagle Home System I",
+    caption: completeSystemOpen ? "Complete home safety system" : "The EyEagle Device",
   },
   sos: {
     key: "sos",
@@ -86,7 +86,7 @@ const panels = [
   photos.system,
   photos.sos,
   photos.hub,
-  photos.kit,
+  ...(completeSystemOpen ? [photos.kit] : []),
   photos.membership,
 ];
 const panelIndex = (key: string) => panels.findIndex((panel) => panel.key === key);
@@ -140,14 +140,12 @@ const bundleOptions = [
     withKit: false,
     title: "Without protection kit",
     description: "Alert Unit, Home Hub with Alarm, and one year of EyEagle Membership.",
-    photo: "system",
     totalInr: devicePurchase.totalInr,
   },
   {
     withKit: true,
     title: "With protection kit",
     description: "The same system and membership, plus grab bars, anti-slip mats, and high-visibility tape, fitted for one bathroom.",
-    photo: "kit",
     totalInr: getEyEagleDevicePurchase(true).totalInr,
   },
 ];
@@ -165,8 +163,8 @@ const defaultTotalInr = defaultPurchase.totalInr;
 const defaultGstInr = estimateGstInr(defaultTotalInr);
 const defaultWithGstInr = defaultTotalInr + defaultGstInr;
 const defaultTotal = formatInr(defaultTotalInr);
-const defaultProductName = defaultIsDevice ? EYEAGLE_DEVICE_ONLY.title : "Complete Home System";
-const defaultBasePriceInr = defaultIsDevice ? devicePurchase.totalInr : basePriceInr;
+const defaultBaseLabel = defaultIsDevice ? `${EYEAGLE_DEVICE_ONLY.title} · Home Hub and Alert Unit` : "Complete Home System";
+const defaultBasePriceInr = defaultIsDevice ? EYEAGLE_DEVICE_ONLY.devicePriceInr : basePriceInr;
 const pageTitle = completeSystemOpen ? "Buy EyEagle" : EYEAGLE_DEVICE_ONLY.title;
 const protectionCheckoutUnavailable = "Checkout with the bathroom protection kit is currently unavailable.";
 const defaultGst = formatInr(defaultGstInr);
@@ -175,7 +173,7 @@ const defaultWithGst = formatInr(defaultWithGstInr);
 const faqItems = [
   {
     question: "Do prices include GST?",
-    answer: `No. Prices are before GST, and GST (${gstPercent}) is added at checkout. For ${defaultIsDevice ? `the ${EYEAGLE_DEVICE_ONLY.title} with one year of membership` : "the standard system with three years of membership"} that is ${defaultTotal} + ${defaultGst} GST, or ${defaultWithGst} in total. Your GST invoice is issued with the order.`,
+    answer: `No. Prices are before GST, and GST (${gstPercent}) is added at checkout. For ${defaultIsDevice ? `the ${EYEAGLE_DEVICE_ONLY.title} with a year of membership` : "the standard system with three years of membership"} that is ${defaultTotal} + ${defaultGst} GST, or ${defaultWithGst} in total. Your GST invoice is issued with the order.`,
   },
   orderingOpen
     ? {
@@ -194,7 +192,7 @@ const faqItems = [
     question: "How does membership work?",
     answer: completeSystemOpen
       ? `Membership covers the Nest, readiness checks and EyEagle Response. It is ${formatInr(membershipMonthlyInr)}/month + ${gstPercent} GST (${formatInr(membershipMonthlyWithGstInr)}/month in total), or pay ahead when you order: ${formatInr(EYEAGLE_MEMBERSHIP_PLANS[12].priceInr)} for one year or ${formatInr(EYEAGLE_MEMBERSHIP_PLANS[36].priceInr)} for three years. After a paid-ahead period it continues monthly until cancelled.`
-      : `Membership covers the Nest, readiness checks and EyEagle Response. The ${EYEAGLE_DEVICE_ONLY.title} includes the first year paid ahead. After that it continues at ${formatInr(membershipMonthlyInr)}/month + ${gstPercent} GST (${formatInr(membershipMonthlyWithGstInr)}/month in total) until cancelled.`,
+      : `Membership covers the Nest, readiness checks and EyEagle Response. The ${EYEAGLE_DEVICE_ONLY.title} comes with the first year paid ahead (${formatInr(EYEAGLE_MEMBERSHIP_PLANS[12].priceInr)} + GST). After that it continues at ${formatInr(membershipMonthlyInr)}/month + ${gstPercent} GST (${formatInr(membershipMonthlyWithGstInr)}/month in total) until cancelled.`,
   },
   {
     question: "Does EyEagle need home Wi-Fi?",
@@ -208,16 +206,16 @@ const faqItems = [
     question: "What if the home needs a larger setup?",
     answer: completeSystemOpen
       ? "Online orders cover up to three bathrooms and four extra Alert Units. For larger homes, talk to us and we’ll plan the installation with you."
-      : "Online orders cover one Home Hub with Alarm, one Alert Unit, and an optional protection kit for one bathroom. Talk to us about larger homes or additional Alert Units.",
+      : `Online orders cover one ${EYEAGLE_DEVICE_ONLY.title}: the Home Hub and one Alert Unit. For more Alert Units or bathroom protection, talk to us and we’ll plan the installation with you.`,
   },
 ] as const;
 ---
 
-<MainLayout preview={preview} socialCard="store" showHeaderAction={false} title={`${pageTitle} | EyEagle`} desc="Order the Home Hub with Alarm, Alert Unit and one year of EyEagle Membership. Add an optional bathroom protection kit.">
+<MainLayout preview={preview} socialCard="store" showHeaderAction={false} title="Buy EyEagle | Home safety system with response" desc="Configure an EyEagle home safety system with professional installation, the Nest app and EyEagle Response membership.">
   <main class:list={[styles.main, styles.paper, "study-paper-surface"]} id="main-content">
     <div class={styles.bar} data-store-bar data-visible="true">
       <div class={styles.barInner}>
-        <p class={styles.barName} data-bar-name>{defaultProductName}</p>
+        <p class={styles.barName} data-bar-name>{defaultIsDevice ? EYEAGLE_DEVICE_ONLY.title : "EyEagle Home System"}</p>
         <p class={styles.barPrice}><s class={styles.wasPrice} data-total-original data-inr={defaultTotalInr} hidden>{defaultTotal}</s> <strong data-total-price data-inr={defaultTotalInr}>{defaultTotal}</strong> <span>+ GST <small class={styles.inrAlt} data-total-price data-inr-alt={defaultTotalInr} data-suffix=" + GST" hidden></small></span></p>
         {orderingOpen ? (
           <a class={styles.barAction} data-checkout data-analytics-event="continue_to_checkout_click" data-analytics-section="sticky_bar" href={defaultPurchase.checkoutUrl}><span class={styles.barActionLong}>Continue to checkout</span><span class={styles.barActionShort}>Checkout</span></a>
@@ -236,7 +234,7 @@ const faqItems = [
             ? <p class={styles.introPrice}>From <span data-inr={EYEAGLE_DEVICE_ONLY.devicePriceInr}>{formatInr(EYEAGLE_DEVICE_ONLY.devicePriceInr)}</span> <span>+ GST <small class={styles.inrAlt} data-inr-alt={EYEAGLE_DEVICE_ONLY.devicePriceInr} data-suffix=" + GST" hidden></small> · installation included, plus membership</span></p>
             : completeSystemOpen
             ? <p class={styles.introPrice}>From <span data-inr={basePriceInr}>{basePrice}</span> <span>+ GST <small class={styles.inrAlt} data-inr-alt={basePriceInr} data-suffix=" + GST" hidden></small> · installation included, membership from <span data-inr={membershipMonthlyInr}>{formatInr(membershipMonthlyInr)}</span>/month + GST</span></p>
-            : <p class={styles.introPrice}><span data-total-price data-inr={defaultTotalInr}>{defaultTotal}</span> <span>+ GST <small class={styles.inrAlt} data-total-price data-inr-alt={defaultTotalInr} data-suffix=" + GST" hidden></small> · one year of membership and professional installation included</span></p>}
+            : <p class={styles.introPrice}><span data-inr={EYEAGLE_DEVICE_ONLY.devicePriceInr}>{formatInr(EYEAGLE_DEVICE_ONLY.devicePriceInr)}</span> <span>+ GST <small class={styles.inrAlt} data-inr-alt={EYEAGLE_DEVICE_ONLY.devicePriceInr} data-suffix=" + GST" hidden></small> · installation included, with a year of membership for <span data-inr={EYEAGLE_MEMBERSHIP_PLANS[12].priceInr}>{formatInr(EYEAGLE_MEMBERSHIP_PLANS[12].priceInr)}</span> + GST</span></p>}
         </div>
         <ul class={styles.introLinks}>
           <li><span class={styles.dot} aria-hidden="true"></span>Professional installation in India</li>
@@ -283,15 +281,15 @@ const faqItems = [
                 <label class={styles.systemCard}>
                   <input checked={defaultIsDevice} name="system" type="radio" value="device" />
                   <span class={styles.systemHead}>
-                    <span class={styles.systemName}>{completeSystemOpen ? EYEAGLE_DEVICE_ONLY.title : "Home Hub with Alarm + Alert Unit"}</span>
-                    {completeSystemOpen && <span class={styles.systemPrice}><strong data-inr={devicePurchase.totalInr}>{formatInr(devicePurchase.totalInr)}</strong><span>+ GST <small class={styles.inrAlt} data-inr-alt={devicePurchase.totalInr} data-suffix=" + GST" hidden></small></span></span>}
+                    <span class={styles.systemName}>{EYEAGLE_DEVICE_ONLY.title}</span>
+                    <span class={styles.systemPrice}><strong data-inr={EYEAGLE_DEVICE_ONLY.devicePriceInr}>{formatInr(EYEAGLE_DEVICE_ONLY.devicePriceInr)}</strong><span>+ GST <small class={styles.inrAlt} data-inr-alt={EYEAGLE_DEVICE_ONLY.devicePriceInr} data-suffix=" + GST" hidden></small></span></span>
                   </span>
                   <ul>
                     <li>Alert Unit with SOS button and Door Lock Sensor</li>
                     <li>Home Hub with Alarm</li>
                     <li>Professional installation and testing</li>
                     <li>Nest app for family and trusted contacts</li>
-                    <li>One year of EyEagle Membership, paid ahead</li>
+                    {completeSystemOpen && <li>No bathroom protection kit</li>}
                   </ul>
                 </label>
               )}
@@ -364,7 +362,7 @@ const faqItems = [
         </fieldset>
 
         <fieldset class={styles.group} data-gallery-target={panelIndex("membership")}>
-          <legend class={styles.groupTitle}><strong>EyEagle Membership.</strong> {completeSystemOpen ? "Pay ahead and save." : "One year included."}</legend>
+          <legend class={styles.groupTitle}><strong>Membership.</strong> {completeSystemOpen ? "Pay ahead and save." : "The first year, paid ahead."}</legend>
           <div class={styles.groupMedia}>
             <Image
               src={photos.membership.image}
@@ -383,15 +381,11 @@ const faqItems = [
                   <input checked={option.value === defaultMembershipMonths} name="membership" type="radio" value={option.value} />
                   <span class={styles.tileBody}>
                     <span class={styles.tileTitle}>{option.title}</span>
-                    {!completeSystemOpen
-                      ? <span class={styles.tileText}>Nest, readiness checks and EyEagle Response for one year.</span>
-                      : option.value === 0
+                    {option.value === 0
                       ? <span class={styles.tileText}>Nest, readiness checks and EyEagle Response, billed monthly from installation: <span data-inr={membershipMonthlyWithGstInr}>{formatInr(membershipMonthlyWithGstInr)}</span>/month with {gstPercent} GST.</span>
                       : <span class={styles.tileText}>Nest, readiness checks and EyEagle Response for {option.period}. Saves <span data-inr={option.savingInr}>{formatInr(option.savingInr)}</span> on paying monthly.</span>}
                   </span>
-                  <span class={styles.tilePrice}>{!completeSystemOpen
-                    ? "Included"
-                    : option.value === 0
+                  <span class={styles.tilePrice}>{option.value === 0
                     ? <><span data-inr={membershipMonthlyInr}>{formatInr(membershipMonthlyInr)}</span>/month<small class={styles.inrAlt} data-inr-alt={membershipMonthlyInr} data-suffix="/month" hidden></small><small class={styles.tileGst}>+ GST</small></>
                     : <>+ <span data-inr={option.priceInr}>{formatInr(option.priceInr)}</span><small class={styles.inrAlt} data-inr-alt={option.priceInr} hidden></small></>}</span>
                 </label>
@@ -407,7 +401,7 @@ const faqItems = [
         {deviceOnlyAvailable && <fieldset class={styles.group} data-device-only hidden={!defaultIsDevice}>
           <legend class={styles.groupTitle}><strong>Choose your bundle</strong></legend>
           <div class={styles.bundleChoices}>
-            {bundleOptions.map(({ withKit, title, description, photo, totalInr }) => {
+            {bundleOptions.map(({ withKit, title, description, totalInr }) => {
               const id = withKit ? "bundle-with-kit" : "bundle-without-kit";
               return <label class={styles.bundleOption}>
                 <input
@@ -418,7 +412,6 @@ const faqItems = [
                   checked={!withKit}
                   disabled={withKit}
                   autocomplete="off"
-                  data-bundle-photo={panelIndex(photo)}
                   aria-labelledby={`${id}-title`}
                   aria-describedby={`${id}-description ${id}-price`}
                 />
@@ -444,11 +437,11 @@ const faqItems = [
             ? <h2 id="summary-title">Your EyEagle system is ready. <span>Make it theirs.</span></h2>
             : <h2 id="summary-title">Your EyEagle setup. <span>We’ll tell you when ordering opens.</span></h2>}
           <dl class={styles.summaryList}>
-            <div><dt data-summary-base-label>{defaultProductName}</dt><dd><span data-summary-base-price data-inr={defaultBasePriceInr}>{formatInr(defaultBasePriceInr)}</span><small class={styles.inrAlt} data-summary-base-price data-inr-alt={defaultBasePriceInr} hidden></small></dd></div>
-            <div data-summary-protection hidden><dt data-summary-protection-label>{EYEAGLE_PROTECTION_KIT.title}</dt><dd><span data-summary-protection-price data-inr={EYEAGLE_PROTECTION_KIT.priceInr}>{formatInr(EYEAGLE_PROTECTION_KIT.priceInr)}</span><small class={styles.inrAlt} data-summary-protection-price data-inr-alt={EYEAGLE_PROTECTION_KIT.priceInr} hidden></small></dd></div>
+            <div><dt data-summary-base-label>{defaultBaseLabel}</dt><dd><span data-summary-base-price data-inr={defaultBasePriceInr}>{formatInr(defaultBasePriceInr)}</span><small class={styles.inrAlt} data-summary-base-price data-inr-alt={defaultBasePriceInr} hidden></small></dd></div>
             <div data-summary-bathrooms hidden><dt data-summary-bathrooms-label></dt><dd><span data-summary-bathrooms-price data-inr="0"></span><small class={styles.inrAlt} data-summary-bathrooms-price data-inr-alt="0" hidden></small></dd></div>
             <div data-summary-sos hidden><dt data-summary-sos-label></dt><dd><span data-summary-sos-price data-inr="0"></span><small class={styles.inrAlt} data-summary-sos-price data-inr-alt="0" hidden></small></dd></div>
-            <div data-summary-membership hidden={defaultIsDevice}><dt data-summary-membership-label>Membership · {EYEAGLE_MEMBERSHIP_PLANS[defaultMembershipMonths].title}</dt><dd><span data-summary-membership-price data-inr={defaultMembershipInr}>{formatInr(defaultMembershipInr)}</span><span data-summary-membership-monthly hidden>/month + GST</span><small class={styles.inrAlt} data-summary-membership-price data-inr-alt={defaultMembershipInr} hidden></small></dd></div>
+            <div><dt data-summary-membership-label>Membership · {EYEAGLE_MEMBERSHIP_PLANS[defaultMembershipMonths].title}</dt><dd><span data-summary-membership-price data-inr={defaultMembershipInr}>{formatInr(defaultMembershipInr)}</span><span data-summary-membership-monthly hidden>/month + GST</span><small class={styles.inrAlt} data-summary-membership-price data-inr-alt={defaultMembershipInr} hidden></small></dd></div>
+            <div data-summary-protection hidden><dt data-summary-protection-label>{EYEAGLE_PROTECTION_KIT.title}</dt><dd><span data-summary-protection-price data-inr={EYEAGLE_PROTECTION_KIT.priceInr}>{formatInr(EYEAGLE_PROTECTION_KIT.priceInr)}</span><small class={styles.inrAlt} data-summary-protection-price data-inr-alt={EYEAGLE_PROTECTION_KIT.priceInr} hidden></small></dd></div>
             <div data-summary-discount hidden><dt data-summary-discount-label>Discount</dt><dd><span class={styles.discountAmount}>− <span data-summary-discount-price data-inr="0"></span></span><small class={styles.inrAlt} data-summary-discount-price data-inr-alt="0" hidden></small></dd></div>
             <div class={styles.summarySubtotal}><dt>Subtotal</dt><dd><span data-total-price data-inr={defaultTotalInr}>{defaultTotal}</span><small class={styles.inrAlt} data-total-price data-inr-alt={defaultTotalInr} hidden></small></dd></div>
             <div><dt>Estimated GST ({gstPercent})</dt><dd><span data-total-gst data-inr={defaultGstInr}>{defaultGst}</span><small class={styles.inrAlt} data-total-gst data-inr-alt={defaultGstInr} hidden></small></dd></div>
@@ -501,7 +494,7 @@ const faqItems = [
     EYEAGLE_DEFAULT_MEMBERSHIP_MONTHS,
     EYEAGLE_DEVICE_ONLY,
     EYEAGLE_MEMBERSHIP_PLANS,
-  EYEAGLE_PROTECTION_KIT,
+    EYEAGLE_PROTECTION_KIT,
     EYEAGLE_SHOPIFY_CONFIG,
     estimateGstInr,
     formatInr,
@@ -525,7 +518,6 @@ const faqItems = [
   const protectionSection = document.querySelector<HTMLElement>("[data-device-only]");
   const protectionInput = protectionSection?.querySelector<HTMLInputElement>('input[name="protection"][value="1"]');
   const protectionStatus = protectionSection?.querySelector<HTMLElement>("[data-protection-unavailable]");
-  const baseDeviceTotal = getEyEagleDevicePurchase().totalInr;
   const barName = document.querySelector<HTMLElement>("[data-bar-name]");
   const configurationError = document.querySelector<HTMLElement>("[data-config-error]");
   const defaultConfigurationError = configurationError?.textContent ?? "";
@@ -631,9 +623,9 @@ const faqItems = [
       none: "",
       checking: `Checking ${discountCode}…`,
       applied: `${discountCode} applied${discountRule?.valueType === "percentage" ? ` · ${discountLabel()}` : ""}. You save ${formatInr(amountInr)} before GST.`,
-      invalid: product === "system"
-        ? `${discountCode} can’t be applied to this setup. Check the code; it may have expired.`
-        : `${discountCode} can’t be applied to the ${product === "protection" ? EYEAGLE_PROTECTION_KIT.bundleTitle : EYEAGLE_DEVICE_ONLY.title}.`,
+      invalid: product === "device"
+        ? `${discountCode} can’t be applied to the ${EYEAGLE_DEVICE_ONLY.title}.`
+        : `${discountCode} can’t be applied to this setup. Check the code; it may have expired.`,
       error: `We couldn’t check ${discountCode} right now. It will still be tried at checkout.`,
     }[state];
   };
@@ -759,10 +751,9 @@ const faqItems = [
     showAmount(Array.from(document.querySelectorAll<HTMLElement>("[data-summary-discount-price]")), discount.amountInr, "");
 
     const baseLabel = document.querySelector<HTMLElement>("[data-summary-base-label]");
-    if (baseLabel) baseLabel.textContent = deviceOnly ? EYEAGLE_DEVICE_ONLY.title : "Complete Home System";
-    showAmount(Array.from(document.querySelectorAll<HTMLElement>("[data-summary-base-price]")), deviceOnly ? baseDeviceTotal : EYEAGLE_SHOPIFY_CONFIG.basePriceInr, "");
+    if (baseLabel) baseLabel.textContent = deviceOnly ? `${EYEAGLE_DEVICE_ONLY.title} · Home Hub and Alert Unit` : "Complete Home System";
+    showAmount(Array.from(document.querySelectorAll<HTMLElement>("[data-summary-base-price]")), deviceOnly ? EYEAGLE_DEVICE_ONLY.devicePriceInr : EYEAGLE_SHOPIFY_CONFIG.basePriceInr, "");
     setSummaryRow("protection", includeProtection ? 1 : 0, EYEAGLE_PROTECTION_KIT.title, EYEAGLE_PROTECTION_KIT.priceInr);
-    document.querySelector<HTMLElement>("[data-summary-membership]")?.toggleAttribute("hidden", deviceOnly);
     const extraBathrooms = deviceOnly ? 0 : bathrooms - EYEAGLE_SHOPIFY_CONFIG.bathroomMin;
     const extraSos = deviceOnly ? 0 : additionalSos;
     setSummaryRow("bathrooms", extraBathrooms, plural(extraBathrooms, "additional bathroom"), extraBathrooms * EYEAGLE_SHOPIFY_CONFIG.additionalBathroomPriceInr);
@@ -824,9 +815,8 @@ const faqItems = [
 
   form?.addEventListener("change", (event) => {
     updateConfiguration();
-    const target = event.target as HTMLElement;
-    const galleryTarget = target.dataset.bundlePhoto ?? target.closest<HTMLElement>("[data-gallery-target]")?.dataset.galleryTarget;
-    if (galleryTarget !== undefined) showPanel(Number(galleryTarget));
+    const group = (event.target as HTMLElement).closest<HTMLElement>("[data-gallery-target]");
+    if (group) showPanel(Number(group.dataset.galleryTarget));
   });
   form?.addEventListener("submit", (event) => event.preventDefault());
   checkoutLinks.forEach((link) => link.addEventListener("click", (event) => {
