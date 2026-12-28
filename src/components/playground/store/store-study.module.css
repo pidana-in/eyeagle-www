@@ -150,14 +150,6 @@
   padding: var(--addon-padding);
   border-top: 1px solid var(--store-line);
 }
-.addonImage {
-  width: 100%;
-  height: auto;
-  max-height: 180px;
-  aspect-ratio: 16 / 9;
-  border-radius: 10px;
-  object-fit: cover;
-}
 .addonChoice {
   display: flex;
   align-items: center;
