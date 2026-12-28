@@ -4,7 +4,7 @@ The public EyEagle website is an Astro application rendered with the Netlify ada
 
 ## Requirements
 
-- Node.js 24.12 or newer in the 24.x line (`.node-version` pins the tested release)
+- Node.js 24.12 or newer in the 24.x line (`.node-version` is set to `24`, so builds use the latest 24.x release)
 - pnpm 11.15 or newer in the 11.x line
 
 ## Local development
