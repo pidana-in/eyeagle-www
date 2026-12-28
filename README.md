@@ -56,6 +56,16 @@ Mark a `ButtonLink` with `analyticsEvent` and `analyticsSection`, or a plain lin
 
 In the GA4 property linked to this Firebase project, register `page`, `section`, `coupon_code` and `blog_name` as **event-scoped custom dimensions** to use them in reports ([Google setup guide](https://developers.google.com/analytics/devguides/collection/ga4/event-parameters)). Check the event names and parameters with Firebase/GA4 DebugView before release.
 
+## Shopify checkout
+
+Set `PUBLIC_SHOPIFY_DEVICE_CHECKOUT_URL` in the build environment to point the device checkout at another Shopify store. On the SSH server, put it in `/srv/eyeagle/current/.env.production.local` and rebuild.
+
+```dotenv
+PUBLIC_SHOPIFY_DEVICE_CHECKOUT_URL=https://eyeagle-dev.myshopify.com/cart/46494059823311:1
+```
+
+Use an HTTPS cart permalink for one device, in the form `https://<shop-domain>/cart/<variant-id>:1`. The website derives the store domain and device variant from that URL for both checkout and discount lookups. A different store uses device-only checkout because the Complete Home System variant IDs belong to the production store. If the variable is unset, the app uses the existing production device checkout.
+
 ## Runtime configuration
 
 The join flow and optional Shopify integration use deployment environment variables. Never commit their values.
