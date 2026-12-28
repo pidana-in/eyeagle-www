@@ -64,18 +64,20 @@ Set `PUBLIC_SHOPIFY_DEVICE_CHECKOUT_URL` in the build environment to point the d
 PUBLIC_SHOPIFY_DEVICE_CHECKOUT_URL=https://eyeagle-dev.myshopify.com/cart/46494059823311:1
 ```
 
-Use an HTTPS cart permalink for one device, in the form `https://<shop-domain>/cart/<variant-id>:1`. The website derives the store domain and device variant from that URL for both checkout and discount lookups. A different store uses device-only checkout because the Complete Home System variant IDs belong to the production store. If the variable is unset, the app uses the existing production device checkout.
+Use an HTTPS cart permalink for one bundle, in the form `https://<shop-domain>/cart/<variant-id>:1`. The base URL sets the Shopify domain for checkout and discount lookups. Configure the remaining variants on that same domain. A test store can check out the combinations it has configured. The site displays the prices and marks checkout unavailable for combinations without a configured variant.
 
-The store lists EyEagle Home System I at ₹24,999 and the optional Bathroom protection kit at ₹14,999 before GST. Production checkout uses variant `50815924895937` without the kit and `51060780925121` with the kit (Shopify product `11187241844929`, ₹39,998 subtotal). Shopify cart permalinks take variant IDs.
-
-Set both checkout URLs in the production build environment for this release and rebuild the site.
+The production bundles include one Alert Unit per selected bathroom and up to two optional protection kits. These are the production checkout URLs and the defaults used when the production build leaves them unset.
 
 ```dotenv
 PUBLIC_SHOPIFY_DEVICE_CHECKOUT_URL=https://shop.eyeagle.ai/cart/50815924895937:1
-PUBLIC_SHOPIFY_PROTECTION_BUNDLE_CHECKOUT_URL=https://shop.eyeagle.ai/cart/51060780925121:1
+PUBLIC_SHOPIFY_DEVICE_2_AU_CHECKOUT_URL=https://shop.eyeagle.ai/cart/51660900139201:1
+PUBLIC_SHOPIFY_PROTECTION_BUNDLE_CHECKOUT_URL=https://shop.eyeagle.ai/cart/51660901712065:1
+PUBLIC_SHOPIFY_PROTECTION_1_AU_2_KITS_CHECKOUT_URL=https://shop.eyeagle.ai/cart/51660901744833:1
+PUBLIC_SHOPIFY_PROTECTION_2_AU_1_KIT_CHECKOUT_URL=https://shop.eyeagle.ai/cart/51660901777601:1
+PUBLIC_SHOPIFY_PROTECTION_2_AU_2_KITS_CHECKOUT_URL=https://shop.eyeagle.ai/cart/51660901810369:1
 ```
 
-On a test store, set `PUBLIC_SHOPIFY_PROTECTION_BUNDLE_CHECKOUT_URL` to the test bundle's cart permalink on the same domain as `PUBLIC_SHOPIFY_DEVICE_CHECKOUT_URL`. With only the base test checkout configured, the page can preview the add-on and its pricing while checkout with the kit is unavailable.
+Update `PUBLIC_SHOPIFY_PROTECTION_BUNDLE_CHECKOUT_URL` to the new one-Alert-Unit, one-kit variant for the production release. The app also maps the previous production kit variant `51060780925121` to its replacement. Rebuild after changing these public variables.
 
 ## Runtime configuration
 
