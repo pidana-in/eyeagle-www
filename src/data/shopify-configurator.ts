@@ -13,12 +13,40 @@ if (!deviceCheckout) {
 const [, checkoutHost, deviceVariantId] = deviceCheckout;
 const storeDomain = checkoutHost.toLowerCase();
 const isProductionStore = storeDomain === productionStoreDomain;
-const defaultProtectionCheckoutUrl = isProductionStore ? `https://${productionStoreDomain}/cart/51060780925121:1` : undefined;
-const protectionCheckoutUrl = import.meta.env?.PUBLIC_SHOPIFY_PROTECTION_BUNDLE_CHECKOUT_URL?.trim() ?? defaultProtectionCheckoutUrl;
-const protectionCheckout = protectionCheckoutUrl ? cartPermalink.exec(protectionCheckoutUrl) : null;
 
-if (protectionCheckoutUrl && (protectionCheckout?.[1]?.toLowerCase() !== storeDomain || protectionCheckout?.[2] === deviceVariantId)) {
-  throw new Error("PUBLIC_SHOPIFY_PROTECTION_BUNDLE_CHECKOUT_URL must be an HTTPS cart permalink for a different variant on the device checkout shop.");
+const bundleVariant = (configuredUrl: string | undefined, productionVariantId: string, variable: string) => {
+  const url = configuredUrl?.trim();
+  if (url === undefined) return isProductionStore ? productionVariantId : null;
+  if (!url) return null;
+  const checkout = cartPermalink.exec(url);
+  if (!checkout || checkout[1].toLowerCase() !== storeDomain) {
+    throw new Error(`${variable} must be an HTTPS cart permalink on the device checkout shop.`);
+  }
+  // Shopify replaced the original kit bundle variant when the quantity options were added.
+  if (isProductionStore && checkout[2] === "51060780925121" && productionVariantId === "51660901712065") {
+    return productionVariantId;
+  }
+  return checkout[2];
+};
+
+export type EyEagleAlertUnits = 1 | 2;
+export type EyEagleProtectionKits = 0 | 1 | 2;
+export const EYEAGLE_DEVICE_BUNDLE_VARIANTS = {
+  1: [
+    deviceVariantId,
+    bundleVariant(import.meta.env?.PUBLIC_SHOPIFY_PROTECTION_BUNDLE_CHECKOUT_URL, "51660901712065", "PUBLIC_SHOPIFY_PROTECTION_BUNDLE_CHECKOUT_URL"),
+    bundleVariant(import.meta.env?.PUBLIC_SHOPIFY_PROTECTION_1_AU_2_KITS_CHECKOUT_URL, "51660901744833", "PUBLIC_SHOPIFY_PROTECTION_1_AU_2_KITS_CHECKOUT_URL"),
+  ],
+  2: [
+    bundleVariant(import.meta.env?.PUBLIC_SHOPIFY_DEVICE_2_AU_CHECKOUT_URL, "51660900139201", "PUBLIC_SHOPIFY_DEVICE_2_AU_CHECKOUT_URL"),
+    bundleVariant(import.meta.env?.PUBLIC_SHOPIFY_PROTECTION_2_AU_1_KIT_CHECKOUT_URL, "51660901777601", "PUBLIC_SHOPIFY_PROTECTION_2_AU_1_KIT_CHECKOUT_URL"),
+    bundleVariant(import.meta.env?.PUBLIC_SHOPIFY_PROTECTION_2_AU_2_KITS_CHECKOUT_URL, "51660901810369", "PUBLIC_SHOPIFY_PROTECTION_2_AU_2_KITS_CHECKOUT_URL"),
+  ],
+} as const;
+
+const configuredBundleVariants = Object.values(EYEAGLE_DEVICE_BUNDLE_VARIANTS).flat().filter((variant) => variant !== null);
+if (new Set(configuredBundleVariants).size !== configuredBundleVariants.length) {
+  throw new Error("Each device bundle configuration must use a distinct Shopify variant.");
 }
 
 export const EYEAGLE_SHOPIFY_CONFIG = Object.freeze({
@@ -185,32 +213,30 @@ export const getEyEagleConfiguredPurchase = (
   };
 };
 
-// The EyEagle Device: the Home Hub with Alarm and one Alert Unit, installed, with one year of membership paid ahead, and
-// no bathroom protection kit. In Shopify it's its own Shopify Bundles product
-// (shop.eyeagle.ai/products/eyeagle-device-with-1-yr-subscription: Home Hub + Alert Unit + the membership's
-// "1 year paid ahead" variant), priced as the sum of its parts. /store offers it only while a variant ID is set.
+// Home Hub, Alert Unit and the first year of membership. Each additional Alert Unit or kit is priced separately.
 export const EYEAGLE_DEVICE_ONLY = Object.freeze({
   title: "EyEagle Home System I",
   // Home Hub with Alarm (₹10,000) and Alert Unit (₹8,999), installed.
   devicePriceInr: 18_999,
   membershipMonths: 12 as const,
-  variantId: deviceVariantId as string | null,
 });
 
 export const EYEAGLE_PROTECTION_KIT = Object.freeze({
   title: "Bathroom protection kit",
   bundleTitle: `${EYEAGLE_DEVICE_ONLY.title} with Protection Kit`,
   priceInr: 14_999,
-  variantId: protectionCheckout?.[2] ?? null,
 });
 
-export const getEyEagleDevicePurchase = (includeProtectionKit = false) => {
+export const getEyEagleDevicePurchase = (alertUnits: EyEagleAlertUnits = 1, protectionKits: EyEagleProtectionKits = 0) => {
   const { devicePriceInr, membershipMonths } = EYEAGLE_DEVICE_ONLY;
-  const protectionPriceInr = includeProtectionKit ? EYEAGLE_PROTECTION_KIT.priceInr : 0;
-  const variantId = includeProtectionKit ? EYEAGLE_PROTECTION_KIT.variantId : EYEAGLE_DEVICE_ONLY.variantId;
+  const additionalAlertUnitsPriceInr = (alertUnits - 1) * EYEAGLE_SHOPIFY_CONFIG.additionalSosPriceInr;
+  const protectionPriceInr = protectionKits * EYEAGLE_PROTECTION_KIT.priceInr;
+  const variantId = EYEAGLE_DEVICE_BUNDLE_VARIANTS[alertUnits][protectionKits];
   return {
     membershipMonths,
-    totalInr: devicePriceInr + EYEAGLE_MEMBERSHIP_PLANS[membershipMonths].priceInr + protectionPriceInr,
+    additionalAlertUnitsPriceInr,
+    protectionPriceInr,
+    totalInr: devicePriceInr + additionalAlertUnitsPriceInr + EYEAGLE_MEMBERSHIP_PLANS[membershipMonths].priceInr + protectionPriceInr,
     variantId,
     quantity: 1 as const,
     checkoutUrl: variantId ? `https://${EYEAGLE_SHOPIFY_CONFIG.storeDomain}/cart/${variantId}:1` : null,

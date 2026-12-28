@@ -73,11 +73,22 @@ assert.equal(getEyEagleDevicePurchase().totalInr, 24_999);
 assert.equal(getEyEagleDevicePurchase().membershipMonths, 12);
 assert.equal(getEyEagleDevicePurchase().checkoutUrl, "https://shop.eyeagle.ai/cart/50815924895937:1");
 
-// The kit is optional. Each selection uses its own Shopify bundle.
-assert.equal(getEyEagleDevicePurchase(true).totalInr, 39_998);
-assert.equal(getEyEagleDevicePurchase(true).membershipMonths, 12);
-assert.equal(getEyEagleDevicePurchase(true).variantId, "51060780925121");
-assert.equal(getEyEagleDevicePurchase(true).checkoutUrl, "https://shop.eyeagle.ai/cart/51060780925121:1");
+// Production product listings give the pre-GST price and Shopify variant for each combination.
+const bundles = [
+  [1, 0, "50815924895937", 24_999],
+  [2, 0, "51660900139201", 33_998],
+  [1, 1, "51660901712065", 39_998],
+  [1, 2, "51660901744833", 54_997],
+  [2, 1, "51660901777601", 48_997],
+  [2, 2, "51660901810369", 63_996],
+];
+for (const [alertUnits, kits, variantId, totalInr] of bundles) {
+  const purchase = getEyEagleDevicePurchase(alertUnits, kits);
+  assert.equal(purchase.membershipMonths, 12);
+  assert.equal(purchase.totalInr, totalInr);
+  assert.equal(purchase.variantId, variantId);
+  assert.equal(purchase.checkoutUrl, `https://shop.eyeagle.ai/cart/${variantId}:1`);
+}
 
 // Event discount codes from /store?code=… are carried to checkout.
 assert.equal(normalizeDiscountCode(" diwali-2026 "), "DIWALI-2026");
@@ -87,4 +98,4 @@ for (const invalid of [null, undefined, "", "   ", "SAVE 10", "A,B", "10%OFF", "
 assert.equal(withDiscountCode("https://shop.eyeagle.ai/cart/1:1", "DIWALI"), "https://shop.eyeagle.ai/cart/1:1?discount=DIWALI");
 assert.equal(withDiscountCode("https://shop.eyeagle.ai/cart/1:1", null), "https://shop.eyeagle.ai/cart/1:1");
 
-console.log(`Validated ${cases.length} EyEagle Shopify configurations.`);
+console.log(`Validated ${cases.length} Complete Home System configurations and ${bundles.length} EyEagle device bundles.`);

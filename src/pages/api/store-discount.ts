@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { EYEAGLE_DEVICE_ONLY, EYEAGLE_PROTECTION_KIT, EYEAGLE_SHOPIFY_CONFIG, EYEAGLE_VARIANT_IDS, normalizeDiscountCode } from "../../data/shopify-configurator";
+import { EYEAGLE_DEVICE_BUNDLE_VARIANTS, EYEAGLE_SHOPIFY_CONFIG, EYEAGLE_VARIANT_IDS, normalizeDiscountCode } from "../../data/shopify-configurator";
 
 export const prerender = false;
 
@@ -8,13 +8,15 @@ const storeUrl = `https://${EYEAGLE_SHOPIFY_CONFIG.storeDomain}`;
 // (one bathroom and three years paid ahead) as the reference variant.
 const referenceVariantIds: Record<string, string | null> = {
   system: EYEAGLE_VARIANT_IDS["1:0:36"],
-  device: EYEAGLE_DEVICE_ONLY.variantId,
-  protection: EYEAGLE_PROTECTION_KIT.variantId,
+  device: EYEAGLE_DEVICE_BUNDLE_VARIANTS[1][0],
+  protection: EYEAGLE_DEVICE_BUNDLE_VARIANTS[1][1],
 };
+const deviceBundleVariants = new Set(Object.values(EYEAGLE_DEVICE_BUNDLE_VARIANTS).flat());
+const deviceProducts = new Set(["device", "protection"]);
 const CACHE_SECONDS = 300;
 
 type DiscountRule = { ok: true; code: string; applicable: boolean; valueType: string | null; value: number | null };
-// Per function instance, keyed "product:CODE", on top of the CDN cache below, so Shopify sees one lookup per code
+// Per function instance, keyed "variant:CODE", on top of the CDN cache below, so Shopify sees one lookup per code
 // every few minutes.
 const ruleCache = new Map<string, { rule: DiscountRule; expires: number }>();
 
@@ -50,10 +52,12 @@ const postToCart = (path: string, body: unknown, cookie?: string) =>
 export const GET: APIRoute = async ({ url }) => {
   const code = normalizeDiscountCode(url.searchParams.get("code"));
   const product = url.searchParams.get("product") ?? "system";
-  const referenceVariantId = Object.hasOwn(referenceVariantIds, product) ? referenceVariantIds[product] : null;
+  const variant = url.searchParams.get("variant");
+  let referenceVariantId = Object.hasOwn(referenceVariantIds, product) ? referenceVariantIds[product] : null;
+  if (variant) referenceVariantId = deviceProducts.has(product) && deviceBundleVariants.has(variant) ? variant : null;
   if (!code || !referenceVariantId) return jsonResponse({ ok: false, message: "Enter a valid discount code." }, 400);
 
-  const cacheKey = `${product}:${code}`;
+  const cacheKey = `${referenceVariantId}:${code}`;
   const cached = ruleCache.get(cacheKey);
   if (cached && cached.expires > Date.now()) return jsonResponse(cached.rule, 200, CACHE_SECONDS);
 
