@@ -48,7 +48,7 @@ const photos = {
     key: "system",
     image: deviceImage,
     alt: "EyEagle Home Hub with Alarm, SOS button and Door Lock Sensor",
-    caption: completeSystemOpen ? "Complete home safety system" : "The EyEagle Device",
+    caption: completeSystemOpen ? "Complete home safety system" : EYEAGLE_DEVICE_ONLY.title,
   },
   sos: {
     key: "sos",
@@ -86,7 +86,7 @@ const panels = [
   photos.system,
   photos.sos,
   photos.hub,
-  ...(completeSystemOpen ? [photos.kit] : []),
+  photos.kit,
   photos.membership,
 ];
 const panelIndex = (key: string) => panels.findIndex((panel) => panel.key === key);
@@ -135,21 +135,11 @@ const membershipMonthlyWithGstInr = membershipMonthlyInr + estimateGstInr(member
 
 // Home System I is the default offer whenever its base checkout variant is available.
 const devicePurchase = getEyEagleDevicePurchase();
-const bundleQuantities = [1, 2] as const;
-const bundleOptions = [
-  {
-    withKit: false,
-    title: "Without protection kit",
-    description: "Home Hub with Alarm and one year of EyEagle Membership, with your selected Alert Units.",
-    totalInr: devicePurchase.totalInr,
-  },
-  {
-    withKit: true,
-    title: "With protection kit",
-    description: "The same system and membership, plus fitted grab bars, anti-slip mats, and high-visibility tape.",
-    totalInr: getEyEagleDevicePurchase(1, 1).totalInr,
-  },
-];
+// Optional extras for Home System I, each chosen on its own: a second Alert Unit for any room, and a protection kit
+// for one or two bathrooms.
+const secondAlertUnitPriceInr = getEyEagleDevicePurchase(2).additionalAlertUnitsPriceInr;
+const alertUnitLine = "Alert Unit with SOS button and Door Lock Sensor";
+const installationSteps = `An EyEagle team member reviews the home, positions each Alert Unit (SOS button and Door Lock Sensor) and the Home Hub, ${completeSystemOpen ? "fits any bathroom protection kits" : "fits the bathroom protection kits if you’ve added them"}, connects the Nest and tests the complete alert path before handover.`;
 const deviceOnlyAvailable = Boolean(devicePurchase.variantId);
 if (!completeSystemOpen && !deviceOnlyAvailable) throw new Error("The Complete Home System is hidden, but the EyEagle Device has no Shopify variant.");
 const defaultIsDevice = deviceOnlyAvailable;
@@ -187,7 +177,7 @@ const faqItems = [
     },
   {
     question: "How is the system installed?",
-    answer: "An EyEagle team member reviews the home, positions the Alert Unit (SOS button and Door Lock Sensor) and the Home Hub, connects the Nest and tests the complete alert path before handover.",
+    answer: installationSteps,
   },
   {
     question: "How does membership work?",
@@ -207,7 +197,7 @@ const faqItems = [
     question: "What if the home needs a larger setup?",
     answer: completeSystemOpen
       ? "Online orders cover up to three bathrooms and four extra Alert Units. For larger homes, talk to us and we’ll plan the installation with you."
-      : "Online orders cover a Home Hub with one or two Alert Units and up to two optional bathroom protection kits. For larger setups, talk to us and we’ll plan the installation with you.",
+      : "Online orders cover a Home Hub, one or two Alert Units and protection kits for up to two bathrooms. For larger homes, talk to us and we’ll plan the installation with you.",
   },
 ] as const;
 ---
@@ -235,24 +225,10 @@ const faqItems = [
             ? <p class={styles.introPrice}>From <span data-inr={EYEAGLE_DEVICE_ONLY.devicePriceInr}>{formatInr(EYEAGLE_DEVICE_ONLY.devicePriceInr)}</span> <span>+ GST <small class={styles.inrAlt} data-inr-alt={EYEAGLE_DEVICE_ONLY.devicePriceInr} data-suffix=" + GST" hidden></small> · installation included, plus membership</span></p>
             : completeSystemOpen
             ? <p class={styles.introPrice}>From <span data-inr={basePriceInr}>{basePrice}</span> <span>+ GST <small class={styles.inrAlt} data-inr-alt={basePriceInr} data-suffix=" + GST" hidden></small> · installation included, membership from <span data-inr={membershipMonthlyInr}>{formatInr(membershipMonthlyInr)}</span>/month + GST</span></p>
-            : <p class={styles.introPrice}><span data-inr={EYEAGLE_DEVICE_ONLY.devicePriceInr}>{formatInr(EYEAGLE_DEVICE_ONLY.devicePriceInr)}</span> <span>+ GST <small class={styles.inrAlt} data-inr-alt={EYEAGLE_DEVICE_ONLY.devicePriceInr} data-suffix=" + GST" hidden></small> · installation included, with a year of membership for <span data-inr={EYEAGLE_MEMBERSHIP_PLANS[12].priceInr}>{formatInr(EYEAGLE_MEMBERSHIP_PLANS[12].priceInr)}</span> + GST</span></p>}
+            : <p class={styles.introPrice}><span data-device-price data-inr={EYEAGLE_DEVICE_ONLY.devicePriceInr}>{formatInr(EYEAGLE_DEVICE_ONLY.devicePriceInr)}</span> <span>+ GST <small class={styles.inrAlt} data-device-price data-inr-alt={EYEAGLE_DEVICE_ONLY.devicePriceInr} data-suffix=" + GST" hidden></small> · installation included, with a year of membership for <span data-inr={EYEAGLE_MEMBERSHIP_PLANS[12].priceInr}>{formatInr(EYEAGLE_MEMBERSHIP_PLANS[12].priceInr)}</span> + GST</span></p>}
         </div>
-        {deviceOnlyAvailable && <div class={styles.introVariants} id="bundle-options">
-          <fieldset class={styles.bundleQuantity} data-device-only data-alert-unit-options hidden={!defaultIsDevice} disabled>
-            <legend>Bathrooms</legend>
-            <div class={styles.bundleQuantityOptions}>
-              {bundleQuantities.map((count) => (
-                <label class={styles.variantPill}>
-                  <input name="alertUnits" type="radio" value={count} checked={count === 1}
-                    aria-labelledby={`bundle-bathrooms-${count}`} aria-describedby={`bundle-alert-units-${count}`} />
-                  <span id={`bundle-bathrooms-${count}`}>{plural(count, "bathroom")}</span>
-                  <span class={styles.srOnly} id={`bundle-alert-units-${count}`}>{plural(count, "Alert Unit")}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        </div>}
         <ul class={styles.introLinks}>
+          {deviceOnlyAvailable && <li data-device-only hidden={!defaultIsDevice}><a href="#optional-extras" data-open-extras><span data-alert-unit-count>With 1 Alert Unit</span> · <span class={styles.introChange}>Change</span></a></li>}
           <li><span class={styles.dot} aria-hidden="true"></span>Professional installation in India</li>
           <li><a href={routes.contact}>Talk to a specialist <StoreArrow name="arrow_outward" /></a></li>
         </ul>
@@ -298,10 +274,10 @@ const faqItems = [
                   <input checked={defaultIsDevice} name="system" type="radio" value="device" />
                   <span class={styles.systemHead}>
                     <span class={styles.systemName}>{EYEAGLE_DEVICE_ONLY.title}</span>
-                    <span class={styles.systemPrice}><strong data-inr={EYEAGLE_DEVICE_ONLY.devicePriceInr}>{formatInr(EYEAGLE_DEVICE_ONLY.devicePriceInr)}</strong><span>+ GST <small class={styles.inrAlt} data-inr-alt={EYEAGLE_DEVICE_ONLY.devicePriceInr} data-suffix=" + GST" hidden></small></span></span>
+                    <span class={styles.systemPrice}><strong data-device-price data-inr={EYEAGLE_DEVICE_ONLY.devicePriceInr}>{formatInr(EYEAGLE_DEVICE_ONLY.devicePriceInr)}</strong><span>+ GST <small class={styles.inrAlt} data-device-price data-inr-alt={EYEAGLE_DEVICE_ONLY.devicePriceInr} data-suffix=" + GST" hidden></small></span></span>
                   </span>
                   <ul>
-                    <li>Alert Unit with SOS button and Door Lock Sensor</li>
+                    <li data-alert-unit-line>{alertUnitLine}</li>
                     <li>Home Hub with Alarm</li>
                     <li>Professional installation and testing</li>
                     <li>Nest app for family and trusted contacts</li>
@@ -326,7 +302,7 @@ const faqItems = [
             </div>
             <details class={styles.help}>
               <summary>What happens during installation?</summary>
-              <p>An EyEagle team member reviews the home, positions the Alert Unit (SOS button and Door Lock Sensor) and the Home Hub, connects the Nest and tests the complete alert path before handover.</p>
+              <p>{installationSteps}</p>
             </details>
           </div>
         </fieldset>
@@ -414,51 +390,49 @@ const faqItems = [
           </div>
         </fieldset>
 
-        {deviceOnlyAvailable && <fieldset class={styles.group} data-device-only data-bundle-options hidden={!defaultIsDevice}>
-          <legend class={styles.srOnly}>Choose your bundle</legend>
-          <details class={styles.bundleAccordion}>
-            <summary class={styles.bundleAccordionHeader}>
+        {deviceOnlyAvailable && <fieldset class:list={[styles.group, styles.extrasGroup]} id="optional-extras" data-device-only data-extras data-gallery-target={panelIndex("kit")} hidden={!defaultIsDevice}>
+          <legend class={styles.srOnly}>Optional extras</legend>
+          <details class={styles.extras} data-extras-details>
+            <summary>
               <span>
-                <strong>Choose your bundle</strong>
-                <span data-bundle-choice-summary>Without protection kit</span>
+                <strong>Optional extras</strong>
+                <span data-extras-hint>Second Alert Unit + <span data-inr={secondAlertUnitPriceInr}>{formatInr(secondAlertUnitPriceInr)}</span> · Protection kit + <span data-inr={EYEAGLE_PROTECTION_KIT.priceInr}>{formatInr(EYEAGLE_PROTECTION_KIT.priceInr)}</span></span>
+                <span data-extras-chosen hidden></span>
               </span>
-              <span class={styles.bundleChevron} aria-hidden="true"></span>
+              <span class={styles.extrasChevron} aria-hidden="true"></span>
             </summary>
-            <div class={styles.bundleAccordionBody}>
-              {bundleOptions.map(({ withKit, title, description, totalInr }) => {
-                const id = withKit ? "bundle-with-kit" : "bundle-without-kit";
-                return <label class={styles.bundleOption}>
-                  <input
-                    class={styles.bundleRadio}
-                    name="protection"
-                    type="radio"
-                    value={withKit ? "1" : "0"}
-                    checked={!withKit}
-                    disabled={withKit}
-                    autocomplete="off"
-                    aria-labelledby={`${id}-title`}
-                    aria-describedby={`${id}-description ${id}-price`}
-                  />
-                  <span class={styles.bundleTitle} id={`${id}-title`}>{title}</span>
-                  <span class={styles.bundlePrice} id={`${id}-price`}>
-                    <strong data-bundle-price={withKit ? "with-kit" : "without-kit"} data-inr={totalInr}>{formatInr(totalInr)}</strong>
-                    <span>+ GST <small class={styles.inrAlt} data-bundle-price={withKit ? "with-kit" : "without-kit"} data-inr-alt={totalInr} data-suffix=" + GST" hidden></small></span>
-                  </span>
-                  <span class={styles.bundleDescription} id={`${id}-description`}>{description}</span>
-                </label>;
-              })}
-              <fieldset class={styles.bundleQuantity} data-kit-options hidden disabled>
-                <legend>Protection kit quantity</legend>
-                <div class={styles.quantityStepper}>
-                  <button type="button" data-kit-decrease aria-label="Decrease protection kit quantity" disabled>−</button>
-                  <output data-kit-count aria-label="Protection kit count">1</output>
-                  <button type="button" data-kit-increase aria-label="Increase protection kit quantity">+</button>
-                </div>
-              </fieldset>
+            <div class={styles.extrasBody}>
+              <div class={styles.extra} data-extra-photo={panelIndex("sos")}>
+                <label class={styles.extraMain}>
+                  <input name="alertUnits" type="checkbox" value="2" autocomplete="off" disabled />
+                  <span class={styles.extraTitle}>Second Alert Unit</span>
+                  <span class={styles.extraPrice}>+ <span data-inr={secondAlertUnitPriceInr}>{formatInr(secondAlertUnitPriceInr)}</span><small class={styles.inrAlt} data-inr-alt={secondAlertUnitPriceInr} hidden></small></span>
+                  <span class={styles.extraText}>For the bedroom, the stairs or another bathroom. Has its own SOS button and Door Lock Sensor.</span>
+                </label>
+              </div>
+              <div class={styles.extra}>
+                <label class={styles.extraMain}>
+                  <input name="protection" type="checkbox" value="1" autocomplete="off" disabled />
+                  <span class={styles.extraTitle}>Bathroom protection kit</span>
+                  <span class={styles.extraPrice}>+ <span data-kit-price data-inr={EYEAGLE_PROTECTION_KIT.priceInr}>{formatInr(EYEAGLE_PROTECTION_KIT.priceInr)}</span><small class={styles.inrAlt} data-kit-price data-inr-alt={EYEAGLE_PROTECTION_KIT.priceInr} hidden></small></span>
+                  <span class={styles.extraText}>Chosen to suit the bathroom from grab bars, a toilet support rail, anti-slip mats and transparent anti-slip tape, and fitted by our team.</span>
+                </label>
+                <fieldset class={styles.kitCount} data-kit-count hidden disabled>
+                  <legend>How many bathrooms need a kit?</legend>
+                  <div>
+                    {([1, 2] as const).map((count) => (
+                      <label><input name="kits" type="radio" value={count} checked={count === 1} autocomplete="off" />{plural(count, "bathroom")}</label>
+                    ))}
+                  </div>
+                </fieldset>
+              </div>
+              <div class={styles.groupMedia}>
+                <Image src={photos.kit.image} alt={photos.kit.alt} class={styles.groupMediaImage} layout="full-width" sizes="(max-width: 700px) 94vw, 640px" />
+              </div>
+              <noscript><p class={styles.bundleStatus}>Enable JavaScript to add extras.</p></noscript>
             </div>
           </details>
           {orderingOpen && <p class={styles.bundleStatus} data-bundle-unavailable role="status" hidden>{bundleCheckoutUnavailable}</p>}
-          <noscript><p class={styles.bundleStatus}>Enable JavaScript to choose your bathroom count and protection kits.</p></noscript>
         </fieldset>}
       </div>
     </form>
@@ -549,17 +523,19 @@ const faqItems = [
   const originalTotals = Array.from(document.querySelectorAll<HTMLElement>("[data-total-original]"));
   const completeOnlyGroups = Array.from(document.querySelectorAll<HTMLElement>("[data-complete-only]"));
   const deviceOnlyGroups = Array.from(document.querySelectorAll<HTMLElement>("[data-device-only]"));
-  const alertUnitOptions = form?.querySelector<HTMLFieldSetElement>("[data-alert-unit-options]");
-  const bundleOptions = form?.querySelector<HTMLElement>("[data-bundle-options]");
-  const protectionInput = bundleOptions?.querySelector<HTMLInputElement>('input[name="protection"][value="1"]');
-  const kitOptions = bundleOptions?.querySelector<HTMLFieldSetElement>("[data-kit-options]");
-  const kitQuantity = kitOptions?.querySelector<HTMLOutputElement>("[data-kit-count]");
-  const kitDecrease = kitOptions?.querySelector<HTMLButtonElement>("[data-kit-decrease]");
-  const kitIncrease = kitOptions?.querySelector<HTMLButtonElement>("[data-kit-increase]");
-  const bundleStatus = bundleOptions?.querySelector<HTMLElement>("[data-bundle-unavailable]");
-  const bundleChoiceSummary = bundleOptions?.querySelector<HTMLElement>("[data-bundle-choice-summary]");
-  const withKitPrices = Array.from(document.querySelectorAll<HTMLElement>('[data-bundle-price="with-kit"]'));
-  const withoutKitPrices = Array.from(document.querySelectorAll<HTMLElement>('[data-bundle-price="without-kit"]'));
+  const extras = form?.querySelector<HTMLElement>("[data-extras]");
+  const extrasDetails = extras?.querySelector<HTMLDetailsElement>("[data-extras-details]");
+  const extrasHint = extras?.querySelector<HTMLElement>("[data-extras-hint]");
+  const extrasChosen = extras?.querySelector<HTMLElement>("[data-extras-chosen]");
+  const secondAlertUnitInput = extras?.querySelector<HTMLInputElement>('input[name="alertUnits"]');
+  const kitInput = extras?.querySelector<HTMLInputElement>('input[name="protection"]');
+  const kitCountOptions = extras?.querySelector<HTMLFieldSetElement>("[data-kit-count]");
+  const alertUnitCount = document.querySelector<HTMLElement>("[data-alert-unit-count]");
+  const kitPrices = Array.from(document.querySelectorAll<HTMLElement>("[data-kit-price]"));
+  const bundleStatus = extras?.querySelector<HTMLElement>("[data-bundle-unavailable]");
+  const devicePrices = Array.from(document.querySelectorAll<HTMLElement>("[data-device-price]"));
+  const alertUnitLine = document.querySelector<HTMLElement>("[data-alert-unit-line]");
+  const singleAlertUnitLine = alertUnitLine?.textContent ?? "";
   const barName = document.querySelector<HTMLElement>("[data-bar-name]");
   const configurationError = document.querySelector<HTMLElement>("[data-config-error]");
   const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-gallery-panel]"));
@@ -568,7 +544,6 @@ const faqItems = [
   const captions = panels.map((panel) => panel.dataset.caption ?? "");
   const root = document.documentElement;
   const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
-  let kitCount: 1 | 2 = 1;
 
   // Show an amount (INR) in each price element, or the fallback when there is none.
   const showAmount = (elements: HTMLElement[], amountInr: number | null, fallback: string) => elements.forEach((element) => {
@@ -748,27 +723,34 @@ const faqItems = [
     syncDevicePlan(readSelection().deviceOnly);
     const { deviceOnly, protectionSelected, bathrooms, additionalSos, membershipMonths } = readSelection();
     const includeProtection = deviceOnly && protectionSelected;
-    const alertUnits = alertUnitOptions?.querySelector<HTMLInputElement>("input:checked")?.value === "2" ? 2 : 1;
-    const deviceBundle = deviceOnly ? getEyEagleDevicePurchase(alertUnits, includeProtection ? kitCount : 0) : null;
+    const alertUnits = secondAlertUnitInput?.checked ? 2 : 1;
+    // Kits don't depend on Alert Units: a second unit may be for the bedroom or stairs. Adding the kit starts at one.
+    if (kitCountOptions) {
+      kitCountOptions.hidden = !includeProtection;
+      kitCountOptions.disabled = !includeProtection;
+      const oneKit = kitCountOptions.querySelector<HTMLInputElement>('input[value="1"]');
+      if (!includeProtection && oneKit) oneKit.checked = true;
+    }
+    const twoKits = kitCountOptions?.querySelector<HTMLInputElement>('input[value="2"]')?.checked;
+    const kitCount = includeProtection ? (twoKits ? 2 : 1) : 0;
+    const deviceBundle = deviceOnly ? getEyEagleDevicePurchase(alertUnits, kitCount) : null;
     const purchase = deviceBundle ?? getEyEagleConfiguredPurchase(bathrooms, additionalSos, membershipMonths);
     const product: DiscountProduct = includeProtection ? "protection" : deviceOnly ? "device" : "system";
     const checkoutAvailable = Boolean(purchase?.checkoutUrl);
     completeOnlyGroups.forEach((group) => { group.hidden = deviceOnly; });
     deviceOnlyGroups.forEach((group) => { group.hidden = !deviceOnly; });
-    if (kitOptions) {
-      kitOptions.hidden = !includeProtection;
-      kitOptions.disabled = !includeProtection;
-    }
-    if (kitQuantity && kitQuantity.value !== String(kitCount)) kitQuantity.value = String(kitCount);
-    if (kitDecrease) kitDecrease.disabled = kitCount === 1;
-    if (kitIncrease) kitIncrease.disabled = kitCount === 2;
     if (bundleStatus) bundleStatus.hidden = !deviceOnly || checkoutAvailable;
-    if (bundleChoiceSummary) {
-      bundleChoiceSummary.textContent = includeProtection ? `With ${plural(kitCount, "protection kit")}` : "Without protection kit";
-    }
     if (deviceBundle) {
-      showAmount(withKitPrices, getEyEagleDevicePurchase(alertUnits, kitCount).totalInr, "");
-      showAmount(withoutKitPrices, getEyEagleDevicePurchase(alertUnits, 0).totalInr, "");
+      showAmount(devicePrices, EYEAGLE_DEVICE_ONLY.devicePriceInr + deviceBundle.additionalAlertUnitsPriceInr, "");
+      showAmount(kitPrices, Math.max(kitCount, 1) * EYEAGLE_PROTECTION_KIT.priceInr, "");
+      if (alertUnitLine) alertUnitLine.textContent = alertUnits === 2 ? "2 Alert Units, each with SOS button and Door Lock Sensor" : singleAlertUnitLine;
+      if (alertUnitCount) alertUnitCount.textContent = `With ${plural(alertUnits, "Alert Unit")}`;
+      const chosen = [alertUnits === 2 && "second Alert Unit", kitCount > 0 && plural(kitCount, "protection kit")].filter(Boolean);
+      if (extrasHint) extrasHint.hidden = chosen.length > 0;
+      if (extrasChosen) {
+        extrasChosen.hidden = chosen.length === 0;
+        extrasChosen.textContent = `Added: ${chosen.join(" · ")}`;
+      }
     }
     if (barName) barName.textContent = includeProtection ? EYEAGLE_PROTECTION_KIT.bundleTitle : deviceOnly ? EYEAGLE_DEVICE_ONLY.title : "EyEagle Home System";
     if (configurationError) configurationError.hidden = checkoutAvailable;
@@ -807,8 +789,8 @@ const faqItems = [
     const baseLabel = document.querySelector<HTMLElement>("[data-summary-base-label]");
     if (baseLabel) baseLabel.textContent = deviceOnly ? `${EYEAGLE_DEVICE_ONLY.title} · Home Hub and Alert Unit` : "Complete Home System";
     showAmount(Array.from(document.querySelectorAll<HTMLElement>("[data-summary-base-price]")), deviceOnly ? EYEAGLE_DEVICE_ONLY.devicePriceInr : EYEAGLE_SHOPIFY_CONFIG.basePriceInr, "");
-    const kitLabel = kitCount === 1 ? EYEAGLE_PROTECTION_KIT.title : plural(kitCount, "bathroom protection kit");
-    setSummaryRow("protection", includeProtection ? kitCount : 0, kitLabel, deviceBundle?.protectionPriceInr ?? 0);
+    const kitLabel = kitCount === 2 ? plural(kitCount, "bathroom protection kit") : EYEAGLE_PROTECTION_KIT.title;
+    setSummaryRow("protection", kitCount, kitLabel, deviceBundle?.protectionPriceInr ?? 0);
     const extraBathrooms = deviceOnly ? 0 : bathrooms - EYEAGLE_SHOPIFY_CONFIG.bathroomMin;
     const extraSos = deviceOnly ? alertUnits - 1 : additionalSos;
     setSummaryRow("bathrooms", extraBathrooms, plural(extraBathrooms, "additional bathroom"), extraBathrooms * EYEAGLE_SHOPIFY_CONFIG.additionalBathroomPriceInr);
@@ -861,31 +843,36 @@ const faqItems = [
   if (!params.has("system") && ["bathrooms", "sos", "membership"].some((name) => params.has(name)) && completeSystemInput) {
     completeSystemInput.checked = true;
   }
-  // Starting on the EyEagle Device, switching to the Complete Home System picks its usual plan.
-  if (alertUnitOptions) alertUnitOptions.disabled = false;
-  const sharedKitCount = params.get("protection");
-  if (protectionInput) {
-    protectionInput.disabled = false;
-    if (sharedKitCount === "1" || sharedKitCount === "2") protectionInput.checked = true;
+  // Extras work once the script runs. In links, "protection" is the number of kits.
+  if (secondAlertUnitInput) secondAlertUnitInput.disabled = false;
+  if (kitInput) {
+    kitInput.disabled = false;
+    const sharedKits = kitCountOptions?.querySelector<HTMLInputElement>(`input[value="${CSS.escape(params.get("protection") ?? "")}"]`);
+    if (sharedKits) {
+      kitInput.checked = true;
+      sharedKits.checked = true;
+    }
   }
-  if (sharedKitCount === "2") kitCount = 2;
+  // A shared setup with extras opens with them in view.
+  if (extrasDetails && (secondAlertUnitInput?.checked || kitInput?.checked)) extrasDetails.open = true;
+  document.querySelector<HTMLAnchorElement>("[data-open-extras]")?.addEventListener("click", (event) => {
+    if (!extras || !extrasDetails) return;
+    event.preventDefault();
+    extrasDetails.open = true;
+    extras.scrollIntoView();
+    extrasDetails.querySelector("summary")?.focus({ preventScroll: true });
+  });
+  // Starting on Home System I, switching to the Complete Home System picks its usual plan.
   if (readSelection().deviceOnly) {
     completeSystemPlan = form?.querySelector<HTMLInputElement>(`input[name="membership"][value="${EYEAGLE_DEFAULT_MEMBERSHIP_MONTHS}"]`) ?? null;
   }
 
-  kitDecrease?.addEventListener("click", () => {
-    kitCount = 1;
-    updateConfiguration();
-  });
-  kitIncrease?.addEventListener("click", () => {
-    kitCount = 2;
-    updateConfiguration();
-  });
-
   form?.addEventListener("change", (event) => {
     updateConfiguration();
-    const group = (event.target as HTMLElement).closest<HTMLElement>("[data-gallery-target]");
-    if (group) showPanel(Number(group.dataset.galleryTarget));
+    const changed = event.target as HTMLElement;
+    const photo = changed.closest<HTMLElement>("[data-extra-photo]")?.dataset.extraPhoto
+      ?? changed.closest<HTMLElement>("[data-gallery-target]")?.dataset.galleryTarget;
+    if (photo !== undefined) showPanel(Number(photo));
   });
   form?.addEventListener("submit", (event) => event.preventDefault());
   checkoutLinks.forEach((link) => link.addEventListener("click", (event) => {
