@@ -135,8 +135,9 @@ const membershipMonthlyWithGstInr = membershipMonthlyInr + estimateGstInr(member
 
 // Home System I is the default offer whenever its base checkout variant is available.
 const devicePurchase = getEyEagleDevicePurchase();
-// Home System I covers one bathroom. A second one (another Alert Unit) and protection kits are optional extras.
-const secondBathroomPriceInr = getEyEagleDevicePurchase(2).additionalAlertUnitsPriceInr;
+// Optional extras for Home System I, each chosen on its own: a second Alert Unit for any room, and a protection kit
+// for one or two bathrooms.
+const secondAlertUnitPriceInr = getEyEagleDevicePurchase(2).additionalAlertUnitsPriceInr;
 const alertUnitLine = "Alert Unit with SOS button and Door Lock Sensor";
 const installationSteps = `An EyEagle team member reviews the home, positions each Alert Unit (SOS button and Door Lock Sensor) and the Home Hub, ${completeSystemOpen ? "fits any bathroom protection kits" : "fits the bathroom protection kits if you’ve added them"}, connects the Nest and tests the complete alert path before handover.`;
 const deviceOnlyAvailable = Boolean(devicePurchase.variantId);
@@ -196,7 +197,7 @@ const faqItems = [
     question: "What if the home needs a larger setup?",
     answer: completeSystemOpen
       ? "Online orders cover up to three bathrooms and four extra Alert Units. For larger homes, talk to us and we’ll plan the installation with you."
-      : "Online orders cover one or two bathrooms: a Home Hub, an Alert Unit for each bathroom and, if you add them, a protection kit for each. For larger homes, talk to us and we’ll plan the installation with you.",
+      : "Online orders cover a Home Hub, one or two Alert Units and protection kits for up to two bathrooms. For larger homes, talk to us and we’ll plan the installation with you.",
   },
 ] as const;
 ---
@@ -227,7 +228,7 @@ const faqItems = [
             : <p class={styles.introPrice}><span data-device-price data-inr={EYEAGLE_DEVICE_ONLY.devicePriceInr}>{formatInr(EYEAGLE_DEVICE_ONLY.devicePriceInr)}</span> <span>+ GST <small class={styles.inrAlt} data-device-price data-inr-alt={EYEAGLE_DEVICE_ONLY.devicePriceInr} data-suffix=" + GST" hidden></small> · installation included, with a year of membership for <span data-inr={EYEAGLE_MEMBERSHIP_PLANS[12].priceInr}>{formatInr(EYEAGLE_MEMBERSHIP_PLANS[12].priceInr)}</span> + GST</span></p>}
         </div>
         <ul class={styles.introLinks}>
-          {deviceOnlyAvailable && <li data-device-only hidden={!defaultIsDevice}><a href="#optional-extras" data-open-extras><span data-bathroom-count>For 1 bathroom</span> · <span class={styles.introChange}>Change</span></a></li>}
+          {deviceOnlyAvailable && <li data-device-only hidden={!defaultIsDevice}><a href="#optional-extras" data-open-extras><span data-alert-unit-count>With 1 Alert Unit</span> · <span class={styles.introChange}>Change</span></a></li>}
           <li><span class={styles.dot} aria-hidden="true"></span>Professional installation in India</li>
           <li><a href={routes.contact}>Talk to a specialist <StoreArrow name="arrow_outward" /></a></li>
         </ul>
@@ -395,24 +396,36 @@ const faqItems = [
             <summary>
               <span>
                 <strong>Optional extras</strong>
-                <span data-extras-hint>Second bathroom + <span data-inr={secondBathroomPriceInr}>{formatInr(secondBathroomPriceInr)}</span> · Protection kit + <span data-inr={EYEAGLE_PROTECTION_KIT.priceInr}>{formatInr(EYEAGLE_PROTECTION_KIT.priceInr)}</span></span>
+                <span data-extras-hint>Second Alert Unit + <span data-inr={secondAlertUnitPriceInr}>{formatInr(secondAlertUnitPriceInr)}</span> · Protection kit + <span data-inr={EYEAGLE_PROTECTION_KIT.priceInr}>{formatInr(EYEAGLE_PROTECTION_KIT.priceInr)}</span></span>
                 <span data-extras-chosen hidden></span>
               </span>
               <span class={styles.extrasChevron} aria-hidden="true"></span>
             </summary>
             <div class={styles.extrasBody}>
-              <label class={styles.extra}>
-                <input name="alertUnits" type="checkbox" value="2" autocomplete="off" disabled />
-                <span class={styles.extraTitle}>Cover a second bathroom</span>
-                <span class={styles.extraPrice}>+ <span data-inr={secondBathroomPriceInr}>{formatInr(secondBathroomPriceInr)}</span><small class={styles.inrAlt} data-inr-alt={secondBathroomPriceInr} hidden></small></span>
-                <span class={styles.extraText}>Another Alert Unit, with its own SOS button and Door Lock Sensor.</span>
-              </label>
-              <label class={styles.extra}>
-                <input name="protection" type="checkbox" value="1" autocomplete="off" disabled />
-                <span class={styles.extraTitle} data-kit-title>Add a protection kit</span>
-                <span class={styles.extraPrice}>+ <span data-kit-price data-inr={EYEAGLE_PROTECTION_KIT.priceInr}>{formatInr(EYEAGLE_PROTECTION_KIT.priceInr)}</span><small class={styles.inrAlt} data-kit-price data-inr-alt={EYEAGLE_PROTECTION_KIT.priceInr} hidden></small></span>
-                <span class={styles.extraText}><span data-kit-scope>For one bathroom.</span> Chosen to suit the bathroom from grab bars, a toilet support rail, anti-slip mats and transparent anti-slip tape, and fitted by our team.</span>
-              </label>
+              <div class={styles.extra} data-extra-photo={panelIndex("sos")}>
+                <label class={styles.extraMain}>
+                  <input name="alertUnits" type="checkbox" value="2" autocomplete="off" disabled />
+                  <span class={styles.extraTitle}>Second Alert Unit</span>
+                  <span class={styles.extraPrice}>+ <span data-inr={secondAlertUnitPriceInr}>{formatInr(secondAlertUnitPriceInr)}</span><small class={styles.inrAlt} data-inr-alt={secondAlertUnitPriceInr} hidden></small></span>
+                  <span class={styles.extraText}>For the bedroom, the stairs or another bathroom. Has its own SOS button and Door Lock Sensor.</span>
+                </label>
+              </div>
+              <div class={styles.extra}>
+                <label class={styles.extraMain}>
+                  <input name="protection" type="checkbox" value="1" autocomplete="off" disabled />
+                  <span class={styles.extraTitle}>Bathroom protection kit</span>
+                  <span class={styles.extraPrice}>+ <span data-kit-price data-inr={EYEAGLE_PROTECTION_KIT.priceInr}>{formatInr(EYEAGLE_PROTECTION_KIT.priceInr)}</span><small class={styles.inrAlt} data-kit-price data-inr-alt={EYEAGLE_PROTECTION_KIT.priceInr} hidden></small></span>
+                  <span class={styles.extraText}>Chosen to suit the bathroom from grab bars, a toilet support rail, anti-slip mats and transparent anti-slip tape, and fitted by our team.</span>
+                </label>
+                <fieldset class={styles.kitCount} data-kit-count hidden disabled>
+                  <legend>How many bathrooms need a kit?</legend>
+                  <div>
+                    {([1, 2] as const).map((count) => (
+                      <label><input name="kits" type="radio" value={count} checked={count === 1} autocomplete="off" />{plural(count, "bathroom")}</label>
+                    ))}
+                  </div>
+                </fieldset>
+              </div>
               <div class={styles.groupMedia}>
                 <Image src={photos.kit.image} alt={photos.kit.alt} class={styles.groupMediaImage} layout="full-width" sizes="(max-width: 700px) 94vw, 640px" />
               </div>
@@ -514,11 +527,10 @@ const faqItems = [
   const extrasDetails = extras?.querySelector<HTMLDetailsElement>("[data-extras-details]");
   const extrasHint = extras?.querySelector<HTMLElement>("[data-extras-hint]");
   const extrasChosen = extras?.querySelector<HTMLElement>("[data-extras-chosen]");
-  const secondBathroomInput = extras?.querySelector<HTMLInputElement>('input[name="alertUnits"]');
+  const secondAlertUnitInput = extras?.querySelector<HTMLInputElement>('input[name="alertUnits"]');
   const kitInput = extras?.querySelector<HTMLInputElement>('input[name="protection"]');
-  const bathroomCount = document.querySelector<HTMLElement>("[data-bathroom-count]");
-  const kitTitle = extras?.querySelector<HTMLElement>("[data-kit-title]");
-  const kitScope = extras?.querySelector<HTMLElement>("[data-kit-scope]");
+  const kitCountOptions = extras?.querySelector<HTMLFieldSetElement>("[data-kit-count]");
+  const alertUnitCount = document.querySelector<HTMLElement>("[data-alert-unit-count]");
   const kitPrices = Array.from(document.querySelectorAll<HTMLElement>("[data-kit-price]"));
   const bundleStatus = extras?.querySelector<HTMLElement>("[data-bundle-unavailable]");
   const devicePrices = Array.from(document.querySelectorAll<HTMLElement>("[data-device-price]"));
@@ -711,9 +723,16 @@ const faqItems = [
     syncDevicePlan(readSelection().deviceOnly);
     const { deviceOnly, protectionSelected, bathrooms, additionalSos, membershipMonths } = readSelection();
     const includeProtection = deviceOnly && protectionSelected;
-    const alertUnits = secondBathroomInput?.checked ? 2 : 1;
-    // One Alert Unit and, when added, one protection kit for each bathroom.
-    const kitCount = includeProtection ? alertUnits : 0;
+    const alertUnits = secondAlertUnitInput?.checked ? 2 : 1;
+    // Kits don't depend on Alert Units: a second unit may be for the bedroom or stairs. Adding the kit starts at one.
+    if (kitCountOptions) {
+      kitCountOptions.hidden = !includeProtection;
+      kitCountOptions.disabled = !includeProtection;
+      const oneKit = kitCountOptions.querySelector<HTMLInputElement>('input[value="1"]');
+      if (!includeProtection && oneKit) oneKit.checked = true;
+    }
+    const twoKits = kitCountOptions?.querySelector<HTMLInputElement>('input[value="2"]')?.checked;
+    const kitCount = includeProtection ? (twoKits ? 2 : 1) : 0;
     const deviceBundle = deviceOnly ? getEyEagleDevicePurchase(alertUnits, kitCount) : null;
     const purchase = deviceBundle ?? getEyEagleConfiguredPurchase(bathrooms, additionalSos, membershipMonths);
     const product: DiscountProduct = includeProtection ? "protection" : deviceOnly ? "device" : "system";
@@ -722,19 +741,16 @@ const faqItems = [
     deviceOnlyGroups.forEach((group) => { group.hidden = !deviceOnly; });
     if (bundleStatus) bundleStatus.hidden = !deviceOnly || checkoutAvailable;
     if (deviceBundle) {
-      const twoBathrooms = alertUnits === 2;
       showAmount(devicePrices, EYEAGLE_DEVICE_ONLY.devicePriceInr + deviceBundle.additionalAlertUnitsPriceInr, "");
-      showAmount(kitPrices, alertUnits * EYEAGLE_PROTECTION_KIT.priceInr, "");
-      if (alertUnitLine) alertUnitLine.textContent = twoBathrooms ? "2 Alert Units, each with SOS button and Door Lock Sensor" : singleAlertUnitLine;
-      if (kitTitle) kitTitle.textContent = twoBathrooms ? "Add 2 protection kits" : "Add a protection kit";
-      if (bathroomCount) bathroomCount.textContent = `For ${plural(alertUnits, "bathroom")}`;
-      const chosen = [twoBathrooms && "2 bathrooms", kitCount > 0 && plural(kitCount, "protection kit")].filter(Boolean);
+      showAmount(kitPrices, Math.max(kitCount, 1) * EYEAGLE_PROTECTION_KIT.priceInr, "");
+      if (alertUnitLine) alertUnitLine.textContent = alertUnits === 2 ? "2 Alert Units, each with SOS button and Door Lock Sensor" : singleAlertUnitLine;
+      if (alertUnitCount) alertUnitCount.textContent = `With ${plural(alertUnits, "Alert Unit")}`;
+      const chosen = [alertUnits === 2 && "second Alert Unit", kitCount > 0 && plural(kitCount, "protection kit")].filter(Boolean);
       if (extrasHint) extrasHint.hidden = chosen.length > 0;
       if (extrasChosen) {
         extrasChosen.hidden = chosen.length === 0;
         extrasChosen.textContent = `Added: ${chosen.join(" · ")}`;
       }
-      if (kitScope) kitScope.textContent = twoBathrooms ? "One for each bathroom." : "For one bathroom.";
     }
     if (barName) barName.textContent = includeProtection ? EYEAGLE_PROTECTION_KIT.bundleTitle : deviceOnly ? EYEAGLE_DEVICE_ONLY.title : "EyEagle Home System";
     if (configurationError) configurationError.hidden = checkoutAvailable;
@@ -806,7 +822,7 @@ const faqItems = [
     }
     if (deviceOnly && alertUnits === 2) url.searchParams.set("alertUnits", "2");
     else url.searchParams.delete("alertUnits");
-    if (includeProtection) url.searchParams.set("protection", "1");
+    if (includeProtection) url.searchParams.set("protection", String(kitCount));
     else url.searchParams.delete("protection");
     if (discountCode) url.searchParams.set("code", discountCode);
     else url.searchParams.delete("code");
@@ -827,15 +843,18 @@ const faqItems = [
   if (!params.has("system") && ["bathrooms", "sos", "membership"].some((name) => params.has(name)) && completeSystemInput) {
     completeSystemInput.checked = true;
   }
-  // Extras work once the script runs. The kit count follows the bathrooms, so links from when it was chosen
-  // separately (protection=2) just add the kit.
-  if (secondBathroomInput) secondBathroomInput.disabled = false;
+  // Extras work once the script runs. In links, "protection" is the number of kits.
+  if (secondAlertUnitInput) secondAlertUnitInput.disabled = false;
   if (kitInput) {
     kitInput.disabled = false;
-    if (["1", "2"].includes(params.get("protection") ?? "")) kitInput.checked = true;
+    const sharedKits = kitCountOptions?.querySelector<HTMLInputElement>(`input[value="${CSS.escape(params.get("protection") ?? "")}"]`);
+    if (sharedKits) {
+      kitInput.checked = true;
+      sharedKits.checked = true;
+    }
   }
   // A shared setup with extras opens with them in view.
-  if (extrasDetails && (secondBathroomInput?.checked || kitInput?.checked)) extrasDetails.open = true;
+  if (extrasDetails && (secondAlertUnitInput?.checked || kitInput?.checked)) extrasDetails.open = true;
   document.querySelector<HTMLAnchorElement>("[data-open-extras]")?.addEventListener("click", (event) => {
     if (!extras || !extrasDetails) return;
     event.preventDefault();
@@ -850,8 +869,10 @@ const faqItems = [
 
   form?.addEventListener("change", (event) => {
     updateConfiguration();
-    const group = (event.target as HTMLElement).closest<HTMLElement>("[data-gallery-target]");
-    if (group) showPanel(Number(group.dataset.galleryTarget));
+    const changed = event.target as HTMLElement;
+    const photo = changed.closest<HTMLElement>("[data-extra-photo]")?.dataset.extraPhoto
+      ?? changed.closest<HTMLElement>("[data-gallery-target]")?.dataset.galleryTarget;
+    if (photo !== undefined) showPanel(Number(photo));
   });
   form?.addEventListener("submit", (event) => event.preventDefault());
   checkoutLinks.forEach((link) => link.addEventListener("click", (event) => {
