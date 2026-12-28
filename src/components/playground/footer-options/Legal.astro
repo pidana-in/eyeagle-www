@@ -1,0 +1,16 @@
+---
+import { getPolicies } from "./data";
+import { getSiteRoutes } from "../routes";
+import styles from "./footer-options.module.css";
+const { preview = true } = Astro.props;
+const routes = getSiteRoutes(preview);
+const currentPath = Astro.url.pathname.replace(/\/+$/, "");
+const policies = getPolicies(preview).filter(link => currentPath !== routes.store || link.href !== routes.shipping);
+---
+<div class={styles.legal}>
+  <p class={styles.copyright}>© 2026 EyEagle. All rights reserved.</p>
+  <nav class={styles.policies} aria-label="Legal navigation">
+    {policies.map(link => <a href={link.href} aria-current={link.href === currentPath ? "page" : undefined}>{link.label}</a>)}
+  </nav>
+  <p class={styles.disclaimer}>Service availability and applicable conditions may vary.</p>
+</div>

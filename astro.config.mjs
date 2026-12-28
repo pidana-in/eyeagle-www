@@ -4,7 +4,7 @@ import netlify from "@astrojs/netlify";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
-const sitemapExcludedPaths = new Set(["/404"]);
+const sitemapExcludedPaths = new Set(["/404", "/playground/navbar", "/playground/buttons"]);
 
 // Retired pages. Netlify serves these as permanent (301) redirects.
 const retiredToStore = [

@@ -1,0 +1,26 @@
+---
+import styles from "./button-experiment.module.css";
+import ButtonLink from "../homepage/components/HomeV3/ButtonLink.astro";
+
+interface Props {
+  href: string;
+  variant?: "solid" | "soft";
+  class?: string;
+  tabindex?: number;
+  target?: "_blank" | "_self" | "_parent" | "_top";
+  rel?: string;
+}
+
+const {
+  href,
+  variant = "solid",
+  class: className,
+  tabindex,
+  target,
+  rel,
+} = Astro.props;
+---
+
+<ButtonLink class={[styles.button, className].filter(Boolean).join(" ")} variant={variant === "soft" ? "inverse" : "solid"} size="large" href={href} tabindex={tabindex} target={target} rel={rel}>
+  <slot />
+</ButtonLink>
