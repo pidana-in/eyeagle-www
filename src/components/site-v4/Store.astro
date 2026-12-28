@@ -14,6 +14,7 @@ import {
   EYEAGLE_DEFAULT_MEMBERSHIP_MONTHS,
   EYEAGLE_DEVICE_ONLY,
   EYEAGLE_MEMBERSHIP_PLANS,
+  EYEAGLE_PROTECTION_KIT,
   EYEAGLE_ORDERING_OPEN as orderingOpen,
   EYEAGLE_SHOPIFY_CONFIG,
   estimateGstInr,
@@ -132,12 +133,24 @@ const membershipOptions = ([36, 12, 0] as const).map((months) => ({
 // GST applies to the monthly membership too.
 const membershipMonthlyWithGstInr = membershipMonthlyInr + estimateGstInr(membershipMonthlyInr);
 
-// Device only is offered once its Shopify variant exists; while the Complete Home System is hidden, it's all
-// /store sells.
+// Home System I is the default offer whenever its base checkout variant is available.
 const devicePurchase = getEyEagleDevicePurchase();
+const bundleOptions = [
+  {
+    withKit: false,
+    title: "Without protection kit",
+    description: "Alert Unit, Home Hub with Alarm, and one year of EyEagle Membership.",
+    totalInr: devicePurchase.totalInr,
+  },
+  {
+    withKit: true,
+    title: "With protection kit",
+    description: "The same system and membership, plus grab bars, anti-slip mats, and high-visibility tape, fitted for one bathroom.",
+    totalInr: getEyEagleDevicePurchase(true).totalInr,
+  },
+];
 const deviceOnlyAvailable = Boolean(devicePurchase.variantId);
 if (!completeSystemOpen && !deviceOnlyAvailable) throw new Error("The Complete Home System is hidden, but the EyEagle Device has no Shopify variant.");
-// The EyEagle Device comes first and is chosen to start with, whenever it's on sale.
 const defaultIsDevice = deviceOnlyAvailable;
 const defaultMembershipMonths = defaultIsDevice ? EYEAGLE_DEVICE_ONLY.membershipMonths : EYEAGLE_DEFAULT_MEMBERSHIP_MONTHS;
 const defaultPurchase = defaultIsDevice ? devicePurchase : getEyEagleConfiguredPurchase(bathroomMin, additionalSosMin, defaultMembershipMonths);
@@ -150,6 +163,10 @@ const defaultTotalInr = defaultPurchase.totalInr;
 const defaultGstInr = estimateGstInr(defaultTotalInr);
 const defaultWithGstInr = defaultTotalInr + defaultGstInr;
 const defaultTotal = formatInr(defaultTotalInr);
+const defaultBaseLabel = defaultIsDevice ? `${EYEAGLE_DEVICE_ONLY.title} · Home Hub and Alert Unit` : "Complete Home System";
+const defaultBasePriceInr = defaultIsDevice ? EYEAGLE_DEVICE_ONLY.devicePriceInr : basePriceInr;
+const pageTitle = completeSystemOpen ? "Buy EyEagle" : EYEAGLE_DEVICE_ONLY.title;
+const protectionCheckoutUnavailable = "Checkout with the bathroom protection kit is currently unavailable.";
 const defaultGst = formatInr(defaultGstInr);
 const defaultWithGst = formatInr(defaultWithGstInr);
 
@@ -198,7 +215,7 @@ const faqItems = [
   <main class:list={[styles.main, styles.paper, "study-paper-surface"]} id="main-content">
     <div class={styles.bar} data-store-bar data-visible="true">
       <div class={styles.barInner}>
-        <p class={styles.barName} data-bar-name>EyEagle Home System</p>
+        <p class={styles.barName} data-bar-name>{defaultIsDevice ? EYEAGLE_DEVICE_ONLY.title : "EyEagle Home System"}</p>
         <p class={styles.barPrice}><s class={styles.wasPrice} data-total-original data-inr={defaultTotalInr} hidden>{defaultTotal}</s> <strong data-total-price data-inr={defaultTotalInr}>{defaultTotal}</strong> <span>+ GST <small class={styles.inrAlt} data-total-price data-inr-alt={defaultTotalInr} data-suffix=" + GST" hidden></small></span></p>
         {orderingOpen ? (
           <a class={styles.barAction} data-checkout data-analytics-event="continue_to_checkout_click" data-analytics-section="sticky_bar" href={defaultPurchase.checkoutUrl}><span class={styles.barActionLong}>Continue to checkout</span><span class={styles.barActionShort}>Checkout</span></a>
@@ -212,7 +229,7 @@ const faqItems = [
       <header class={styles.intro}>
         <div>
           {!orderingOpen && <p class={styles.eyebrow}><span class={styles.dot} aria-hidden="true"></span> Ordering is currently unavailable</p>}
-          <h1 id="store-title">Buy EyEagle</h1>
+          <h1 id="store-title">{pageTitle}</h1>
           {completeSystemOpen && deviceOnlyAvailable
             ? <p class={styles.introPrice}>From <span data-inr={EYEAGLE_DEVICE_ONLY.devicePriceInr}>{formatInr(EYEAGLE_DEVICE_ONLY.devicePriceInr)}</span> <span>+ GST <small class={styles.inrAlt} data-inr-alt={EYEAGLE_DEVICE_ONLY.devicePriceInr} data-suffix=" + GST" hidden></small> · installation included, plus membership</span></p>
             : completeSystemOpen
@@ -380,6 +397,36 @@ const faqItems = [
             </details>
           </div>
         </fieldset>
+
+        {deviceOnlyAvailable && <fieldset class={styles.group} data-device-only hidden={!defaultIsDevice}>
+          <legend class={styles.groupTitle}><strong>Choose your bundle</strong></legend>
+          <div class={styles.bundleChoices}>
+            {bundleOptions.map(({ withKit, title, description, totalInr }) => {
+              const id = withKit ? "bundle-with-kit" : "bundle-without-kit";
+              return <label class={styles.bundleOption}>
+                <input
+                  class={styles.bundleRadio}
+                  name="protection"
+                  type="radio"
+                  value={withKit ? "1" : "0"}
+                  checked={!withKit}
+                  disabled={withKit}
+                  autocomplete="off"
+                  aria-labelledby={`${id}-title`}
+                  aria-describedby={`${id}-description ${id}-price`}
+                />
+                <span class={styles.bundleTitle} id={`${id}-title`}>{title}</span>
+                <span class={styles.bundlePrice} id={`${id}-price`}>
+                  <strong data-inr={totalInr}>{formatInr(totalInr)}</strong>
+                  <span>+ GST <small class={styles.inrAlt} data-inr-alt={totalInr} data-suffix=" + GST" hidden></small></span>
+                </span>
+                <span class={styles.bundleDescription} id={`${id}-description`}>{description}</span>
+              </label>;
+            })}
+          </div>
+          {orderingOpen && <p class={styles.bundleStatus} data-protection-unavailable role="status" hidden>{protectionCheckoutUnavailable}</p>}
+          <noscript><p class={styles.bundleStatus}>Enable JavaScript to select the bundle with the protection kit.</p></noscript>
+        </fieldset>}
       </form>
     </div>
 
@@ -390,10 +437,11 @@ const faqItems = [
             ? <h2 id="summary-title">Your EyEagle system is ready. <span>Make it theirs.</span></h2>
             : <h2 id="summary-title">Your EyEagle setup. <span>We’ll tell you when ordering opens.</span></h2>}
           <dl class={styles.summaryList}>
-            <div><dt data-summary-base-label>Complete Home System</dt><dd><span data-summary-base-price data-inr={basePriceInr}>{basePrice}</span><small class={styles.inrAlt} data-summary-base-price data-inr-alt={basePriceInr} hidden></small></dd></div>
+            <div><dt data-summary-base-label>{defaultBaseLabel}</dt><dd><span data-summary-base-price data-inr={defaultBasePriceInr}>{formatInr(defaultBasePriceInr)}</span><small class={styles.inrAlt} data-summary-base-price data-inr-alt={defaultBasePriceInr} hidden></small></dd></div>
             <div data-summary-bathrooms hidden><dt data-summary-bathrooms-label></dt><dd><span data-summary-bathrooms-price data-inr="0"></span><small class={styles.inrAlt} data-summary-bathrooms-price data-inr-alt="0" hidden></small></dd></div>
             <div data-summary-sos hidden><dt data-summary-sos-label></dt><dd><span data-summary-sos-price data-inr="0"></span><small class={styles.inrAlt} data-summary-sos-price data-inr-alt="0" hidden></small></dd></div>
             <div><dt data-summary-membership-label>Membership · {EYEAGLE_MEMBERSHIP_PLANS[defaultMembershipMonths].title}</dt><dd><span data-summary-membership-price data-inr={defaultMembershipInr}>{formatInr(defaultMembershipInr)}</span><span data-summary-membership-monthly hidden>/month + GST</span><small class={styles.inrAlt} data-summary-membership-price data-inr-alt={defaultMembershipInr} hidden></small></dd></div>
+            <div data-summary-protection hidden><dt data-summary-protection-label>{EYEAGLE_PROTECTION_KIT.title}</dt><dd><span data-summary-protection-price data-inr={EYEAGLE_PROTECTION_KIT.priceInr}>{formatInr(EYEAGLE_PROTECTION_KIT.priceInr)}</span><small class={styles.inrAlt} data-summary-protection-price data-inr-alt={EYEAGLE_PROTECTION_KIT.priceInr} hidden></small></dd></div>
             <div data-summary-discount hidden><dt data-summary-discount-label>Discount</dt><dd><span class={styles.discountAmount}>− <span data-summary-discount-price data-inr="0"></span></span><small class={styles.inrAlt} data-summary-discount-price data-inr-alt="0" hidden></small></dd></div>
             <div class={styles.summarySubtotal}><dt>Subtotal</dt><dd><span data-total-price data-inr={defaultTotalInr}>{defaultTotal}</span><small class={styles.inrAlt} data-total-price data-inr-alt={defaultTotalInr} hidden></small></dd></div>
             <div><dt>Estimated GST ({gstPercent})</dt><dd><span data-total-gst data-inr={defaultGstInr}>{defaultGst}</span><small class={styles.inrAlt} data-total-gst data-inr-alt={defaultGstInr} hidden></small></dd></div>
@@ -413,7 +461,7 @@ const faqItems = [
                 <p class={styles.formStatus} data-discount-status id="discount-status" role="status"></p>
               </form>
               <a class={styles.primaryAction} data-checkout data-analytics-event="continue_to_checkout_click" data-analytics-section="order_summary" href={defaultPurchase.checkoutUrl}>Continue to checkout <StoreArrow name="arrow_outward" /></a>
-              <p class={styles.checkoutError} data-config-error role="alert" hidden>We couldn’t prepare checkout for this configuration. Please review your choices or contact us.</p>
+              <p class={styles.checkoutError} data-config-error data-protection-error={protectionCheckoutUnavailable} role="alert" hidden>We couldn’t prepare checkout for this configuration. Please review your choices or contact us.</p>
             </>
           ) : (
             <form id="availability" class={styles.notifyForm} data-availability-form novalidate>
@@ -446,6 +494,7 @@ const faqItems = [
     EYEAGLE_DEFAULT_MEMBERSHIP_MONTHS,
     EYEAGLE_DEVICE_ONLY,
     EYEAGLE_MEMBERSHIP_PLANS,
+    EYEAGLE_PROTECTION_KIT,
     EYEAGLE_SHOPIFY_CONFIG,
     estimateGstInr,
     formatInr,
@@ -466,8 +515,12 @@ const faqItems = [
   const totalsWithGst = Array.from(document.querySelectorAll<HTMLElement>("[data-total-with-gst]"));
   const originalTotals = Array.from(document.querySelectorAll<HTMLElement>("[data-total-original]"));
   const completeOnlyGroups = Array.from(document.querySelectorAll<HTMLElement>("[data-complete-only]"));
+  const protectionSection = document.querySelector<HTMLElement>("[data-device-only]");
+  const protectionInput = protectionSection?.querySelector<HTMLInputElement>('input[name="protection"][value="1"]');
+  const protectionStatus = protectionSection?.querySelector<HTMLElement>("[data-protection-unavailable]");
   const barName = document.querySelector<HTMLElement>("[data-bar-name]");
   const configurationError = document.querySelector<HTMLElement>("[data-config-error]");
+  const defaultConfigurationError = configurationError?.textContent ?? "";
   const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-gallery-panel]"));
   const dots = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-gallery-dot]"));
   const caption = document.querySelector<HTMLElement>("[data-gallery-caption]");
@@ -490,8 +543,7 @@ const faqItems = [
   // said it doesn't apply.
   type DiscountCheck = { applicable: boolean; valueType: string | null; value: number | null };
   type DiscountState = "none" | "checking" | "applied" | "invalid" | "error";
-  // "system" is the EyEagle Home System bundle; "device" is device only.
-  type Product = "system" | "device";
+  type DiscountProduct = "system" | "device" | "protection";
   const discountStorageKey = "eyeagle-discount-code";
   const discountChecks = new Map<string, DiscountCheck | "error">(); // keyed "product:CODE"
   const discountRequests = new Set<string>();
@@ -518,7 +570,7 @@ const faqItems = [
   // The rule of the code that applies right now, for the labels.
   let discountRule: { valueType: string; value: number } | null = null;
 
-  const checkDiscount = async (code: string, product: Product) => {
+  const checkDiscount = async (code: string, product: DiscountProduct) => {
     const key = `${product}:${code}`;
     if (discountRequests.has(key)) return;
     discountRequests.add(key);
@@ -536,7 +588,7 @@ const faqItems = [
   };
 
   // As Shopify applies it: a percentage of the total to the paisa, or a fixed amount once per order.
-  const getDiscount = (product: Product, totalInr: number): { state: DiscountState; amountInr: number } => {
+  const getDiscount = (product: DiscountProduct, totalInr: number): { state: DiscountState; amountInr: number } => {
     discountRule = null;
     if (!discountCode) return { state: "none", amountInr: 0 };
     const check = discountChecks.get(`${product}:${discountCode}`);
@@ -560,7 +612,7 @@ const faqItems = [
     if (!discountRule) return "";
     return discountRule.valueType === "percentage" ? `${discountRule.value}% off` : `${formatInr(discountRule.value)} off`;
   };
-  const renderDiscountForm = (state: DiscountState, amountInr: number, product: Product) => {
+  const renderDiscountForm = (state: DiscountState, amountInr: number, product: DiscountProduct) => {
     if (!discountInput || !discountSubmit || !discountStatus) return;
     const active = state === "checking" || state === "applied" || state === "error";
     if (discountCode && document.activeElement !== discountInput) discountInput.value = discountCode;
@@ -616,14 +668,15 @@ const faqItems = [
   const readSelection = () => {
     const data = form ? new FormData(form) : null;
     return {
-      product: (data?.get("system") === "device" ? "device" : "system") as Product,
+      deviceOnly: data?.get("system") === "device",
+      protectionSelected: data?.get("protection") === "1",
       bathrooms: Number(data?.get("bathrooms") ?? EYEAGLE_SHOPIFY_CONFIG.bathroomMin),
       additionalSos: Number(data?.get("sos") ?? EYEAGLE_SHOPIFY_CONFIG.additionalSosMin),
       membershipMonths: Number(data?.get("membership") ?? EYEAGLE_DEFAULT_MEMBERSHIP_MONTHS),
     };
   };
 
-  const setSummaryRow = (key: "bathrooms" | "sos", count: number, label: string, price: number) => {
+  const setSummaryRow = (key: "bathrooms" | "sos" | "protection", count: number, label: string, price: number) => {
     document.querySelector<HTMLElement>(`[data-summary-${key}]`)?.toggleAttribute("hidden", count === 0);
     const labelElement = document.querySelector<HTMLElement>(`[data-summary-${key}-label]`);
     if (labelElement) labelElement.textContent = label;
@@ -648,15 +701,27 @@ const faqItems = [
   };
 
   const updateConfiguration = ({ syncUrl = true } = {}) => {
-    syncDevicePlan(readSelection().product === "device");
-    const { product, bathrooms, additionalSos, membershipMonths } = readSelection();
-    const deviceOnly = product === "device";
-    const purchase = deviceOnly ? getEyEagleDevicePurchase() : getEyEagleConfiguredPurchase(bathrooms, additionalSos, membershipMonths);
-    // Device only has no bathrooms or extra units, and one plan: a year of membership paid ahead.
+    syncDevicePlan(readSelection().deviceOnly);
+    const { deviceOnly, protectionSelected, bathrooms, additionalSos, membershipMonths } = readSelection();
+    const includeProtection = deviceOnly && protectionSelected;
+    const purchase = deviceOnly
+      ? getEyEagleDevicePurchase(includeProtection)
+      : getEyEagleConfiguredPurchase(bathrooms, additionalSos, membershipMonths);
+    const product: DiscountProduct = includeProtection ? "protection" : deviceOnly ? "device" : "system";
+    const checkoutAvailable = Boolean(purchase?.checkoutUrl);
+    const protectionUnavailable = includeProtection && !checkoutAvailable;
     completeOnlyGroups.forEach((group) => { group.hidden = deviceOnly; });
-    if (barName) barName.textContent = deviceOnly ? EYEAGLE_DEVICE_ONLY.title : "EyEagle Home System";
-    if (configurationError) configurationError.hidden = Boolean(purchase?.checkoutUrl);
-    const discount = purchase ? getDiscount(product, purchase.totalInr) : { state: "none" as const, amountInr: 0 };
+    if (protectionSection) protectionSection.hidden = !deviceOnly;
+    if (protectionStatus) protectionStatus.hidden = !protectionUnavailable;
+    if (barName) barName.textContent = includeProtection ? EYEAGLE_PROTECTION_KIT.bundleTitle : deviceOnly ? EYEAGLE_DEVICE_ONLY.title : "EyEagle Home System";
+    if (configurationError) {
+      configurationError.hidden = checkoutAvailable;
+      configurationError.textContent = protectionUnavailable
+        ? configurationError.dataset.protectionError ?? defaultConfigurationError
+        : defaultConfigurationError;
+    }
+    discountForm?.toggleAttribute("hidden", !checkoutAvailable);
+    const discount = purchase?.checkoutUrl ? getDiscount(product, purchase.totalInr) : { state: "none" as const, amountInr: 0 };
     const checkoutCode = discount.state === "none" || discount.state === "invalid" ? null : discountCode;
     checkoutLinks.forEach((link) => {
       if (purchase?.checkoutUrl) {
@@ -688,6 +753,7 @@ const faqItems = [
     const baseLabel = document.querySelector<HTMLElement>("[data-summary-base-label]");
     if (baseLabel) baseLabel.textContent = deviceOnly ? `${EYEAGLE_DEVICE_ONLY.title} · Home Hub and Alert Unit` : "Complete Home System";
     showAmount(Array.from(document.querySelectorAll<HTMLElement>("[data-summary-base-price]")), deviceOnly ? EYEAGLE_DEVICE_ONLY.devicePriceInr : EYEAGLE_SHOPIFY_CONFIG.basePriceInr, "");
+    setSummaryRow("protection", includeProtection ? 1 : 0, EYEAGLE_PROTECTION_KIT.title, EYEAGLE_PROTECTION_KIT.priceInr);
     const extraBathrooms = deviceOnly ? 0 : bathrooms - EYEAGLE_SHOPIFY_CONFIG.bathroomMin;
     const extraSos = deviceOnly ? 0 : additionalSos;
     setSummaryRow("bathrooms", extraBathrooms, plural(extraBathrooms, "additional bathroom"), extraBathrooms * EYEAGLE_SHOPIFY_CONFIG.additionalBathroomPriceInr);
@@ -707,7 +773,7 @@ const faqItems = [
     if (!syncUrl) return purchase;
     const url = new URL(window.location.href);
     if (deviceOnly) {
-      // Device only needs no parameter while it's all /store sells.
+      // Home System I needs no system parameter when the legacy configurator is hidden.
       if (EYEAGLE_COMPLETE_SYSTEM_OPEN) url.searchParams.set("system", "device");
       else url.searchParams.delete("system");
       ["bathrooms", "sos", "membership"].forEach((name) => url.searchParams.delete(name));
@@ -717,6 +783,8 @@ const faqItems = [
       url.searchParams.set("sos", String(additionalSos));
       url.searchParams.set("membership", String(purchase.membershipMonths));
     }
+    if (includeProtection) url.searchParams.set("protection", "1");
+    else url.searchParams.delete("protection");
     if (discountCode) url.searchParams.set("code", discountCode);
     else url.searchParams.delete("code");
     history.replaceState(null, "", url);
@@ -737,7 +805,11 @@ const faqItems = [
     completeSystemInput.checked = true;
   }
   // Starting on the EyEagle Device, switching to the Complete Home System picks its usual plan.
-  if (readSelection().product === "device") {
+  if (protectionInput) {
+    protectionInput.disabled = false;
+    if (params.get("protection") === "1") protectionInput.checked = true;
+  }
+  if (readSelection().deviceOnly) {
     completeSystemPlan = form?.querySelector<HTMLInputElement>(`input[name="membership"][value="${EYEAGLE_DEFAULT_MEMBERSHIP_MONTHS}"]`) ?? null;
   }
 

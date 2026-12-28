@@ -1,7 +1,28 @@
 import storeConfig from "../../config/store.json" with { type: "json" };
 
+const productionStoreDomain = "shop.eyeagle.ai";
+const defaultDeviceCheckoutUrl = `https://${productionStoreDomain}/cart/50815924895937:1`;
+const deviceCheckoutUrl = import.meta.env?.PUBLIC_SHOPIFY_DEVICE_CHECKOUT_URL?.trim() ?? defaultDeviceCheckoutUrl;
+const cartPermalink = /^https:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)\/cart\/([1-9]\d*):1$/i;
+const deviceCheckout = cartPermalink.exec(deviceCheckoutUrl);
+
+if (!deviceCheckout) {
+  throw new Error("PUBLIC_SHOPIFY_DEVICE_CHECKOUT_URL must be an HTTPS Shopify cart permalink for one device.");
+}
+
+const [, checkoutHost, deviceVariantId] = deviceCheckout;
+const storeDomain = checkoutHost.toLowerCase();
+const isProductionStore = storeDomain === productionStoreDomain;
+const defaultProtectionCheckoutUrl = isProductionStore ? `https://${productionStoreDomain}/cart/51060780925121:1` : undefined;
+const protectionCheckoutUrl = import.meta.env?.PUBLIC_SHOPIFY_PROTECTION_BUNDLE_CHECKOUT_URL?.trim() ?? defaultProtectionCheckoutUrl;
+const protectionCheckout = protectionCheckoutUrl ? cartPermalink.exec(protectionCheckoutUrl) : null;
+
+if (protectionCheckoutUrl && (protectionCheckout?.[1]?.toLowerCase() !== storeDomain || protectionCheckout?.[2] === deviceVariantId)) {
+  throw new Error("PUBLIC_SHOPIFY_PROTECTION_BUNDLE_CHECKOUT_URL must be an HTTPS cart permalink for a different variant on the device checkout shop.");
+}
+
 export const EYEAGLE_SHOPIFY_CONFIG = Object.freeze({
-  storeDomain: "shop.eyeagle.ai",
+  storeDomain,
   // Prices exclude GST; Shopify adds GST at checkout.
   // The system for one bathroom, installed, with no membership paid ahead.
   basePriceInr: 29_999,
@@ -36,15 +57,15 @@ export const isEyEagleMembershipMonths = (months: number): months is EyEagleMemb
 // links are rendered. Only an explicit `true` opens ordering.
 export const EYEAGLE_ORDERING_OPEN = storeConfig.orderingOpen === true;
 
-// While false (config/store.json), /store hides the Complete Home System and sells the EyEagle Device only.
-export const EYEAGLE_COMPLETE_SYSTEM_OPEN = storeConfig.completeSystemOpen !== false;
+// Complete Home System variants belong to the production Shopify store.
+export const EYEAGLE_COMPLETE_SYSTEM_OPEN = isProductionStore && storeConfig.completeSystemOpen !== false;
 
 // Shopify variant per configuration, keyed "bathrooms:extraSos:membershipMonths". The EyEagle Home System
 // product (shop.eyeagle.ai/products/eyeagle-home-system) is a Shopify Bundles bundle set up by hand: 1 Home
 // Hub, an "Alert Units" quantity option (bathrooms + extra units), a "Bathroom Protection Kits" quantity
 // option (one per bathroom) and the membership plan. Each variant's price is the sum of its parts. A
 // configuration without an entry is priced on the page but can't be checked out.
-export const EYEAGLE_VARIANT_IDS: Readonly<Record<string, string>> = Object.freeze({
+const productionVariantIds = {
   "1:0:36": "50777552093377",
   "1:0:12": "50777552126145",
   "1:0:0": "50777552158913",
@@ -90,7 +111,11 @@ export const EYEAGLE_VARIANT_IDS: Readonly<Record<string, string>> = Object.free
   "3:4:36": "50777554059457",
   "3:4:12": "50777554092225",
   "3:4:0": "50777554124993",
-});
+};
+
+export const EYEAGLE_VARIANT_IDS: Readonly<Record<string, string>> = Object.freeze(
+  isProductionStore ? productionVariantIds : {},
+);
 
 export interface EyEagleConfiguredPurchase {
   bathrooms: number;
@@ -165,18 +190,27 @@ export const getEyEagleConfiguredPurchase = (
 // (shop.eyeagle.ai/products/eyeagle-device-with-1-yr-subscription: Home Hub + Alert Unit + the membership's
 // "1 year paid ahead" variant), priced as the sum of its parts. /store offers it only while a variant ID is set.
 export const EYEAGLE_DEVICE_ONLY = Object.freeze({
-  title: "EyEagle Device",
+  title: "EyEagle Home System I",
   // Home Hub with Alarm (₹10,000) and Alert Unit (₹8,999), installed.
   devicePriceInr: 18_999,
   membershipMonths: 12 as const,
-  variantId: "50815924895937" as string | null,
+  variantId: deviceVariantId as string | null,
 });
 
-export const getEyEagleDevicePurchase = () => {
-  const { devicePriceInr, membershipMonths, variantId } = EYEAGLE_DEVICE_ONLY;
+export const EYEAGLE_PROTECTION_KIT = Object.freeze({
+  title: "Bathroom protection kit",
+  bundleTitle: `${EYEAGLE_DEVICE_ONLY.title} with Protection Kit`,
+  priceInr: 14_999,
+  variantId: protectionCheckout?.[2] ?? null,
+});
+
+export const getEyEagleDevicePurchase = (includeProtectionKit = false) => {
+  const { devicePriceInr, membershipMonths } = EYEAGLE_DEVICE_ONLY;
+  const protectionPriceInr = includeProtectionKit ? EYEAGLE_PROTECTION_KIT.priceInr : 0;
+  const variantId = includeProtectionKit ? EYEAGLE_PROTECTION_KIT.variantId : EYEAGLE_DEVICE_ONLY.variantId;
   return {
     membershipMonths,
-    totalInr: devicePriceInr + EYEAGLE_MEMBERSHIP_PLANS[membershipMonths].priceInr,
+    totalInr: devicePriceInr + EYEAGLE_MEMBERSHIP_PLANS[membershipMonths].priceInr + protectionPriceInr,
     variantId,
     quantity: 1 as const,
     checkoutUrl: variantId ? `https://${EYEAGLE_SHOPIFY_CONFIG.storeDomain}/cart/${variantId}:1` : null,

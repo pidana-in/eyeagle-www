@@ -73,6 +73,12 @@ assert.equal(getEyEagleDevicePurchase().totalInr, 24_999);
 assert.equal(getEyEagleDevicePurchase().membershipMonths, 12);
 assert.equal(getEyEagleDevicePurchase().checkoutUrl, "https://shop.eyeagle.ai/cart/50815924895937:1");
 
+// The kit is optional. Each selection uses its own Shopify bundle.
+assert.equal(getEyEagleDevicePurchase(true).totalInr, 39_998);
+assert.equal(getEyEagleDevicePurchase(true).membershipMonths, 12);
+assert.equal(getEyEagleDevicePurchase(true).variantId, "51060780925121");
+assert.equal(getEyEagleDevicePurchase(true).checkoutUrl, "https://shop.eyeagle.ai/cart/51060780925121:1");
+
 // Event discount codes from /store?code=… are carried to checkout.
 assert.equal(normalizeDiscountCode(" diwali-2026 "), "DIWALI-2026");
 for (const invalid of [null, undefined, "", "   ", "SAVE 10", "A,B", "10%OFF", "X".repeat(51)]) {

@@ -99,6 +99,66 @@
 .tileText { color:var(--store-muted); font-size:var(--study-meta-size); line-height:var(--study-meta-line); }
 .tilePrice { color:var(--store-muted); font-size:var(--study-meta-size); line-height:var(--study-meta-line); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
 
+/* Bundle choices */
+.bundleChoices { display: grid; gap: 10px; }
+.bundleOption {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  grid-template-areas: "radio title price" ". description description";
+  align-items: start;
+  gap: 6px clamp(9px, 1vw, 14px);
+  min-width: 0;
+  padding: clamp(14px, 1.8vw, 20px);
+  border: 1px solid var(--store-line);
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+@media (hover: hover) {
+  .bundleOption:hover { border-color: #9b918a; }
+}
+.bundleOption:has(.bundleRadio:checked) {
+  border-color: var(--store-red);
+  background: #fff7f6;
+  box-shadow: inset 0 0 0 1px var(--store-red);
+}
+.bundleOption:has(.bundleRadio:focus-visible) { outline: 2px solid var(--store-red); outline-offset: 3px; }
+.bundleOption:has(.bundleRadio:disabled) { cursor: default; }
+.bundleRadio {
+  grid-area: radio;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--store-red);
+}
+.bundleTitle {
+  grid-area: title;
+  min-width: 0;
+  color: var(--store-ink);
+  font-size: var(--study-card-title-size);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.bundlePrice {
+  grid-area: price;
+  display: grid;
+  gap: 2px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bundlePrice strong { font-size: var(--study-card-title-size); font-weight: 500; line-height: 1.35; }
+.bundlePrice > span { color: var(--store-muted); font-size: var(--study-micro-size); }
+.bundlePrice .inrAlt { display: block; }
+.bundleDescription {
+  grid-area: description;
+  color: #55504b;
+  font-size: var(--study-body-sm-size);
+  line-height: var(--study-body-sm-line);
+}
+.bundleStatus { color: #8c2630; font-size: var(--study-body-sm-size); line-height: var(--study-body-sm-line); }
+
 /* The INR price beside a local-currency one, for visitors abroad (src/scripts/local-price.ts). */
 .inrAlt { font-size:inherit; font-weight:400; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .tilePrice .inrAlt, .tilePrice .tileGst { display:block; font-size:var(--study-micro-size); line-height:var(--study-micro-line); text-align:right; }
@@ -164,6 +224,7 @@ a.help:hover .helpMuted { color:var(--store-red); }
 .barPrice .wasPrice { color:rgba(255,255,255,.56); }
 .discountAmount { color:#1f7a3f; }
 .discountForm { display:grid; gap:8px; }
+.discountForm[hidden] { display:none; }
 .discountForm label { color:var(--store-muted); font-size:var(--study-fine-size); line-height:var(--study-fine-line); }
 .discountForm input { text-transform:uppercase; }
 .discountForm input:read-only { color:#1f7a3f; font-weight:600; }

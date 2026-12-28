@@ -1,14 +1,15 @@
 import type { APIRoute } from "astro";
-import { EYEAGLE_DEVICE_ONLY, EYEAGLE_SHOPIFY_CONFIG, EYEAGLE_VARIANT_IDS, normalizeDiscountCode } from "../../data/shopify-configurator";
+import { EYEAGLE_DEVICE_ONLY, EYEAGLE_PROTECTION_KIT, EYEAGLE_SHOPIFY_CONFIG, EYEAGLE_VARIANT_IDS, normalizeDiscountCode } from "../../data/shopify-configurator";
 
 export const prerender = false;
 
 const storeUrl = `https://${EYEAGLE_SHOPIFY_CONFIG.storeDomain}`;
-// The variant each product's codes are checked against: for the EyEagle Home System, the base system (1 bathroom,
-// 3 years paid ahead), so its codes should apply to every variant; device only has just the one.
+// Match the selected device bundle. For the legacy Complete Home System, use its base configuration
+// (one bathroom and three years paid ahead) as the reference variant.
 const referenceVariantIds: Record<string, string | null> = {
   system: EYEAGLE_VARIANT_IDS["1:0:36"],
   device: EYEAGLE_DEVICE_ONLY.variantId,
+  protection: EYEAGLE_PROTECTION_KIT.variantId,
 };
 const CACHE_SECONDS = 300;
 
