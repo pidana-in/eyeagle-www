@@ -178,6 +178,32 @@
 .bundleQuantity { min-width: 0; margin: 0; padding: 0; border: 0; }
 .bundleQuantity legend { margin-bottom: 8px; padding: 0; color: var(--store-muted); font-size: var(--study-meta-size); font-weight: 500; }
 .bundleQuantityOptions { display: flex; flex-wrap: wrap; gap: 8px; }
+.bundleAccordionBody .bundleQuantity { margin-top: 6px; }
+.quantityStepper {
+  display: inline-grid;
+  grid-template-columns: 44px 48px 44px;
+  align-items: center;
+  border: 1px solid var(--store-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--store-ink);
+  text-align: center;
+}
+.quantityStepper button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+}
+.quantityStepper button:enabled:hover { background: var(--store-soft); }
+.quantityStepper button:focus-visible { outline: 2px solid var(--store-ink); outline-offset: -3px; }
+.quantityStepper button:disabled { cursor: default; opacity: .4; }
+.quantityStepper output { font-variant-numeric: tabular-nums; }
 .variantPill {
   position: relative;
   display: inline-flex;
