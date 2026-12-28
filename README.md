@@ -66,7 +66,7 @@ PUBLIC_SHOPIFY_DEVICE_CHECKOUT_URL=https://eyeagle-dev.myshopify.com/cart/464940
 
 Use an HTTPS cart permalink for one bundle, in the form `https://<shop-domain>/cart/<variant-id>:1`. The base URL sets the Shopify domain for checkout and discount lookups. Configure the remaining variants on that same domain. A test store can check out the combinations it has configured. The site displays the prices and marks checkout unavailable for combinations without a configured variant.
 
-The production bundles include one Alert Unit per selected bathroom and up to two optional protection kits. These are the production checkout URLs and the defaults used when the production build leaves them unset.
+The production bundles include one Alert Unit per selected bathroom and, optionally, protection kits. `/store` adds one kit per bathroom, so it links to the 1 Alert Unit + 1 kit and 2 Alert Units + 2 kits variants; the two mixed variants below aren’t offered on the page. These are the production checkout URLs and the defaults used when the production build leaves them unset.
 
 ```dotenv
 PUBLIC_SHOPIFY_DEVICE_CHECKOUT_URL=https://shop.eyeagle.ai/cart/50815924895937:1
