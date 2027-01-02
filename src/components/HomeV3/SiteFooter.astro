@@ -54,7 +54,7 @@ const policies = [
       </nav>
     </div>
     <div class={styles.legal}>
-      <p class={styles.copyright}>© 2026 EyEagle. All rights reserved.</p>
+      <p class={styles.copyright}>© {new Date().getUTCFullYear()} EyEagle. All rights reserved.</p>
       <nav class={styles.policies} aria-label="Legal navigation">
         {policies.map(item => <a href={item.href}>{item.label}</a>)}
       </nav>
